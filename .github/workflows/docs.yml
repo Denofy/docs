@@ -39,3 +39,5 @@ jobs:
             curl -fsS "http://127.0.0.1:8080$page" | grep -q "Denofy Docs"
           done
           [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nothing)" = 404 ]
+          [ "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:8080/guide/theme/)" = "308 http://127.0.0.1:8080/guide/theme" ]
+          [ -z "$(curl -s --path-as-is -D - -o /dev/null http://127.0.0.1:8080//example.org/ | grep -i '^location: *//')" ]
