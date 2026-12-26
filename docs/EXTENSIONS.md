@@ -73,7 +73,7 @@ Three small extensions come with Denofy:
 | `admin(href, label)` | An entry in the menu of the administration, under “From extensions”. Use it for your own pages below `/admin/`. Only full administrators see it. Your page still has to call `c.needAdmin()` |
 | `style(file)`, `script(file)` | Load a file from `public/` on every page. Other scripts, also inside the page, are blocked by the browser |
 | `every(minutes, fn)` | Regular work |
-| `tables(steps)` | Your own tables, as a list of SQL. Every step runs once, so only add new ones at the end |
+| `tables(steps)` | Your own tables, as a list of SQL. Every step runs once, so only add new ones at the end. See [Tables and SQL](#tables-and-sql) |
 | `alert(userId, text, link)` | Tell a member something. `text` is a function, called in their language |
 | `theme(id, theme)` | Bring a [theme](THEMES.md) along |
 | `load(key)`, `save(key, value)` | Remember something that isn't a setting |
@@ -81,6 +81,26 @@ Three small extensions come with Denofy:
 | `stop(fn)` | Clean up when the extension is switched off. Everything registered through `api` ends by itself |
 
 Types of settings: `text`, `long`, `number` (with `min` and `max`), `yesno`, `choice` (with `choices`) and `forum`.
+
+## Tables and SQL
+
+The forum runs with PostgreSQL, MySQL and MariaDB. You write one SQL, and Denofy translates it. It looks like the one of PostgreSQL, with these rules:
+
+- Keywords in capitals, names in small letters. Values are always `?`, never part of the text: `db.all("SELECT name FROM garden WHERE user_id = ?", id)`.
+- Create tables only with `tables`. Then they are part of backups. Types are `ID` for a number the database gives, `INTEGER`, `REAL`, `TEXT`, `BLOB`, and `VARCHAR(100)` for text in an index or a key, which `TEXT` can't be.
+- `INSERT OR IGNORE`, and `ON CONFLICT (…) DO UPDATE SET …` with `excluded.x` for the new value.
+- `LIKE` doesn't care about capitals.
+- Without `ORDER BY`, rows come in any order.
+- Don't read a table in the statement that changes it. In `UPDATE … SET a = …, b = …`, b must not use a.
+
+```ts
+api.tables([
+  "CREATE TABLE garden (id ID, name VARCHAR(100) NOT NULL, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE)",
+  "CREATE INDEX garden_user ON garden(user_id)",
+]);
+```
+
+Steps written for SQLite still work if they are as simple as these. Test yours with both kinds of databases.
 
 ## What you can import
 

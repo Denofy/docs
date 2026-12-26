@@ -48,7 +48,7 @@ Never replace the files of a release. If something is wrong with it, make a new 
 
 | File | |
 | --- | --- |
-| `denofy-1.1.0.tar.gz` | The program. The list of files is `FILES` in `install.sh` |
+| `denofy-1.1.0.tar.gz` | The program with the packages in `node_modules`. The list of files is `FILES` in `install.sh` |
 | `release.json` | Version, date, checksum and size of the archive, the Node.js it needs, the changes, whether it is a security release |
 | `release.json.sig` | The Ed25519 signature of `release.json` |
 | `install.sh` | The installer, to download alone |
@@ -56,6 +56,10 @@ Never replace the files of a release. If something is wrong with it, make a new 
 The description also names the newest Node.js 24 with its checksums. Forums that use the Node.js of the installer get it together with the release.
 
 The same source code always gives the same archive with the same Node.js and time, so anyone can check a release. In the folder with the source code of the tag:
+
+```bash
+npm ci --omit=peer --ignore-scripts
+```
 
 ```bash
 SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) node tools/release.ts build /tmp/denofy-release
@@ -78,4 +82,4 @@ Or change both in the source code: `RELEASES_URL` is in `src/release.ts`, `REPO`
 
 ## Trying the installer
 
-`npm test` runs install, update, a broken update and removal in a folder of its own, with a stand-in for systemd. The workflow does the same with a real systemd, using `tests/server.sh`. That one changes the whole machine, so only run it on one you can throw away.
+On Linux, `npm test` runs install, update, a broken update and removal in a folder of its own, with a stand-in for systemd. The workflow does the same with a real systemd, using `tests/server.sh`. That one changes the whole machine, so only run it on one you can throw away.

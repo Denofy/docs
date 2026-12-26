@@ -1,33 +1,34 @@
-# Speed with one million posts
+# Speed with many posts
 
-Measured in December 2026 with `node tools/measure.ts <folder>`, which fills a new database and times every page. 1,000,000 posts in 80,089 topics by 50,000 members, 25 forums, the longest topic with 91,913 replies, database 1.5 GB. One process with Node 22.24 on one virtual core of an Intel Xeon at 2.1 GHz.
+Measured in December 2026 with `node tools/measure.ts 200000`, which fills an empty database and times every page. 200,000 posts in 16,130 topics by 10,000 members, 25 forums, the longest topic with 18,479 replies. One process with Node 22.24 on an Apple M5 Pro, with PostgreSQL 17 and MySQL 8.4 on the same machine in their standard settings.
 
-Time on the server until the page is complete, median of up to seven calls. "Before" is the state of version 0.8.
+Time on the server until the page is complete, median of up to six calls after the first one.
 
-| Page | Guest | Member | Administrator | Guest, before |
-| --- | ---: | ---: | ---: | ---: |
-| First page | 8.3 ms | 7.0 ms | 7.4 ms | 193 ms |
-| Forum | 15 ms | 14 ms | 15 ms |  |
-| Forum, page 200 | 25 ms | 25 ms | 25 ms |  |
-| Topic | 3.2 ms | 3.1 ms | 3.2 ms |  |
-| Longest topic | 6.3 ms | 15 ms | 13 ms | 117 ms |
-| Longest topic, last page | 9.5 ms | 15 ms | 12 ms | 326 ms |
-| Latest | 14 ms | 44 ms | 45 ms | 251 ms |
-| Members | 14 ms | 14 ms | 15 ms |  |
-| Profile | 58 ms | 57 ms | 57 ms |  |
-| Search, rare word | 7.1 ms | 7.1 ms | 7.3 ms |  |
-| Search, common word | 117 ms | 116 ms | 117 ms | 2558 ms |
-| Search, two common words | 161 ms | 161 ms | 159 ms | 2303 ms |
-| Search, common word, newest | 57 ms | 56 ms | 57 ms | 2275 ms |
-| Search, all filters | 316 ms | 325 ms | 316 ms | 1667 ms |
-| Search, author only | 27 ms | 29 ms | 29 ms | 58 ms |
+| Page | PostgreSQL: Guest | Member | Administrator | MySQL: Guest | Member | Administrator |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First page | 18 ms | 19 ms | 17 ms | 21 ms | 23 ms | 95 ms |
+| Forum | 8.9 ms | 12 ms | 11 ms | 7.2 ms | 9.8 ms | 14 ms |
+| Forum, page 200 | 22 ms | 81 ms | 33 ms | 28 ms | 30 ms | 37 ms |
+| Topic | 15 ms | 18 ms | 19 ms | 13 ms | 11 ms | 19 ms |
+| Longest topic | 46 ms | 81 ms | 46 ms | 40 ms | 40 ms | 59 ms |
+| Longest topic, last page | 50 ms | 73 ms | 46 ms | 42 ms | 43 ms | 53 ms |
+| Latest | 5.4 ms | 35 ms | 29 ms | 15 ms | 20 ms | 24 ms |
+| Members | 13 ms | 18 ms | 18 ms | 14 ms | 20 ms | 20 ms |
+| Profile | 12 ms | 19 ms | 10 ms | 16 ms | 19 ms | 21 ms |
+| Search, rare word | 5.9 ms | 8.9 ms | 7.7 ms | 5.7 ms | 6.6 ms | 8.0 ms |
+| Search, common word | 336 ms | 354 ms | 262 ms | 363 ms | 418 ms | 401 ms |
+| Search, two common words | 182 ms | 201 ms | 153 ms | 311 ms | 341 ms | 354 ms |
+| Search, common word, newest | 25 ms | 297 ms | 228 ms | 319 ms | 365 ms | 440 ms |
+| Search, all filters | 8.1 ms | 16 ms | 19 ms | 542 ms | 607 ms | 703 ms |
+| Search, author only | 24 ms | 18 ms | 16 ms | 54 ms | 67 ms | 76 ms |
 
-The statistics for administrators, measured later on a busier machine: 0.1 seconds for 30 days, 0.4 seconds for 12 months. The result for a long period is kept for ten minutes.
+The statistics for administrators take 5.5 ms with PostgreSQL and 8.9 ms with MySQL. The result for a long period is kept for ten minutes.
 
 ## What to know
 
 - **Artificial texts.** They are made of random syllables. In the measurement the "common word" is in nine of ten posts, which is worse than in real forums. Real texts are longer.
 - **One request at a time.** This is not a test with many visitors at once.
+- **Not measured yet:** MariaDB, a database on another machine, and a million posts with these databases. Every page asks the database dozens of times, one after the other, so a slow network between the two shows on every page.
 - **Very common words** are cut off: the newest 10,000 matches are sorted and counted, and the page says so. Words of one or two letters are only found as whole words.
-- **The first call** after a start can take longer, here up to 0.1 seconds, because the database is read from the disk.
-- The measurement was taken before the latest change of the design. That change adds no query to these pages apart from the pictures and texts of the news tiles.
+- **The first call** after a start can take longer, because the database is read from the disk.
+- **Earlier numbers** in this place, with a million posts, were measured with SQLite, which Denofy no longer uses.
