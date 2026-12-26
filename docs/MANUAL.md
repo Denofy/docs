@@ -127,17 +127,19 @@ The administration asks for your password again, and for the second factor if yo
 
 ### Forums and permissions
 
-Every forum and every category has a table of groups with four rights: read, start topics, reply, moderate. Administrators can always do everything. Each field has four answers:
+Everything about permissions is on one page: **Admin → Forums → Permissions**. Choose at the left **where** something should count, everywhere or in one category or forum, and at the top **for whom**. Below is one line for each permission. It says what counts right now and where that comes from. A blue dot marks places where something is set for the chosen group.
 
-| Answer | What it means |
+| Choice | What it means |
 | --- | --- |
-| empty | Nothing is set here. The field says what counts instead, for example “As in Rooms: No” or “Standard: Yes” |
+| **Not set** | What counts further up decides. The line says what that is, for example “No · as in “Rooms”” or “Yes · standard” |
 | **Yes** | Allowed |
 | **No** | Not allowed through this group. Another group of the same member can still allow it |
 | **Never** | Not allowed, whatever other groups, forums or exceptions say. Only full administrators aren't held back |
 
-- **Take over permissions from the category or forum above** lets a forum follow what is above it: first its own fields count, then those of the forum or category above, then the permissions of the group, then the standard. New forums do this. Forums from before version 1.1 keep standing on their own until you tick it.
-- **Take everything over**, on the page for finer permissions, removes what is set for groups in a forum, so that it follows the one above in everything.
+- **Follow** lets a forum take over what is set above it: first its own settings count, then those of the forum or category above, then what is set everywhere, then the standard. New forums do this. Forums from before version 1.1 stand on their own until you press **Follow**.
+- **Start over here** removes what is set for groups in a forum, so that it follows the one above in everything.
+- **A new forum** asks who can use it: everybody, everybody with topics only from the team, only members, or only the team. Change the details afterwards.
+- The page of a forum lists who can read, write and moderate there.
 - Without any settings, a forum can be read by everyone, and all members can write.
 - If a group can't read a forum, nothing of it appears anywhere: not in search, lists, feeds, notifications or the API.
 - A subforum is only visible to those who see the forum above it.
@@ -145,15 +147,18 @@ Every forum and every category has a table of groups with four rights: read, sta
 - **Questions** for new topics can be a text, a number, a choice, several choices or a box to tick, each required or not. **Change the questions** opens a page of its own for them.
 - **Members can vote for answers** puts the best answers first. Accepted solutions stay on top.
 - **Private topics** suits support and applications: members see only their own topics, guests none. Whoever may moderate the forum sees all, and administrators do. Search, lists, counts, feeds, notifications and the API follow the same rule. If you turn it off, all topics become visible to everyone who can read the forum.
-- **All permissions** shows all groups and rights side by side, everywhere or for one forum. Bold means that it is set exactly there.
-- **Copy permissions** takes the table of one forum over to others, and shows first what will change.
-- **Explain a permission** says whether a member may do something in a forum, and why: which group, which forum, a ban, a missing confirmation.
 
-Finer permissions decide who can edit and delete their own posts and for how long, attach files, create polls, vote, react and start private messages. Without a setting, all members can do that, as before. Set them for a group under **Groups → Permissions**, and differently for one forum on the page of the forum. A setting for the forum counts more than the one for the group.
+The tabs at the top of the page:
+
+- **Compare groups** shows all groups and rights side by side, everywhere or for one forum. Bold means that it is set exactly there.
+- **Check a member** says whether a member may do something in a forum, and why: which group, which forum, a ban, a missing confirmation.
+- **Copy** takes the permissions of one forum over to others, and shows first what will change.
+
+**Own posts, polls and files** decides who can edit and delete their own posts and for how long, attach files, create polls, vote, react and start private messages. Without a setting, all members can do that. A setting for a forum counts more than the one for everywhere.
 
 #### Parts of moderating
 
-“Moderate” is made of single parts. As long as nothing else is set they follow it, so moderators can do what they always could. Change them under **Groups → Permissions**, or for one forum or category under **Finer permissions**:
+“Moderate” is made of single parts. As long as nothing else is set they follow it, so moderators can do what they always could. Change them under **Moderating**, everywhere or for one forum or category:
 
 - change posts of others and see earlier versions
 - remove and restore topics and posts
@@ -168,12 +173,12 @@ Finer permissions decide who can edit and delete their own posts and for how lon
 - write without approval and waiting times
 - delete for good what is in the bin. This one never comes with “Moderate”, it has to be allowed by name
 
-What the team does with members doesn't belong to a forum: warn, ban, remove spammers, write notes and set levels, give badges, handle reports of illegal content, see hidden profiles, change all events, invite at any time, give official answers, write without speed limits. Team groups have all of it at first. Take away single ones, or give them to another group, under **Groups → Permissions → Work of the team**.
+What the team does with members doesn't belong to a forum: warn, ban, remove spammers, write notes and set levels, give badges, handle reports of illegal content, see hidden profiles, change all events, invite at any time, give official answers, write without speed limits. Team groups have all of it at first. Take away single ones, or give them to another group, under **Everywhere → Work of the team**.
 
 #### Exceptions for single members
 
-- **A moderator for one forum:** open the forum, then **Finer permissions, moderators and exceptions**, and add the name at the bottom. In a category, it counts for all forums that take over permissions from above.
-- **Everything else** is on the page of the member under **Exceptions**: any right, everywhere or in one place, as “Yes” or “Never”.
+- **A moderator for one forum:** choose the forum at the left and **Single members** at the top, then add the name. In a category, it counts for all forums that follow it.
+- **Everything else:** press **Change** beside the name, or **Change exceptions** on the page of the member. Any right can be “Yes” or “Never”, everywhere or in one place.
 - Required two-factor login counts for them, too: without it, rights to moderate are on hold.
 - Members find their exceptions in the data they can download.
 
@@ -196,7 +201,7 @@ Two more kinds of areas, made in the same way. What members add there are their 
 - **Downloads:** every topic is something to download. It has versions, each with files, a link, or both, and a text about what is new. The author adds one with **New version**, and everyone who follows the download hears about it. Older versions stay available until somebody deletes them.
 - **Ratings:** everyone except the author can give one to five stars together with a comment, once. Editing the comment changes the stars. Deleted comments don't count.
 - **Counting:** a download counts once a day per person, and not for its author.
-- **Who may download:** everyone who can read the area. Untick **Guests may download** to keep files for members. For single groups, use **Download files of versions** under the finer permissions.
+- **Who may download:** everyone who can read the area. Untick **Guests may download** to keep files for members. For single groups, use **Download files of versions** on the page for permissions.
 - **Support topics:** choose a forum, and every new download gets a topic for questions there. Everybody who reads that forum sees the names of the downloads. In areas with private topics, no support topics are made.
 - Without JavaScript, upload the files under **My files** first, then tick them in the form.
 
@@ -220,7 +225,7 @@ Limits for files and the colour of names are set in the list of groups.
 
 ### Limited administrators
 
-Somebody can look after the design without seeing the members. Create a group, open its **Permissions** and tick the areas: general, looks and pages, forums, members, moderation. Then make it the main group of that person.
+Somebody can look after the design without seeing the members. Create a group, open its **Permissions** and tick the areas under **Administration**: general, looks and pages, forums, members, moderation. Then make it the main group of that person.
 
 - They see only their areas, and nothing else opens, not even with the address.
 - They can't give anyone more than they have themselves, no matter whether through a group, a category, a forum that moves or an exception. They can't change full administrators, their own group or groups that can do more than they can. Forums they can't read don't appear.
