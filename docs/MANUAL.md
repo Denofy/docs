@@ -15,6 +15,8 @@ For everyone who uses, looks after or runs a forum with Denofy. The names in **b
 - The forum remembers how far you have read in a topic, on every device you are logged in with.
 - Above a topic, **View** shows only the posts of its author, or a version for printing.
 - **Follow** a topic, forum, label or member to hear about new things. Forums, labels and members can also be left out: their topics then disappear from your lists.
+- **Categories** on the first page fold up when you click their name, and stay that way in this browser. A small picture of yours in a list marks the topics you replied in.
+- **Light, dark or like the device:** the switch is at the bottom of every page, also for guests.
 - **Bookmark** below a post keeps it for you, with a reminder if you like.
 - The search understands “exact phrases” in quotes and a minus in front of words you don't want. **Filters** limit it to a forum, an author, a label, a time or solved topics.
 - **Filter and order** above the topics of a forum narrows them down by the last post, the author and whether they are answered or solved, and sorts them. The address of the page contains the choice, so you can share or bookmark it.
@@ -29,10 +31,20 @@ For everyone who uses, looks after or runs a forum with Denofy. The names in **b
 - Click a picture to describe it for people who can't see it. Click a table for more rows and columns, or a link to change its address.
 - Type `@` and the start of a name, or `:` and two letters for an emoji, and choose with the arrow keys and Enter.
 - Mention somebody with `@name`. Select text in a post to quote only that part.
-- Images and files can be dragged, pasted or chosen. Place, time and camera are removed from photos.
+- Images, videos (MP4 and WebM) and files can be dragged, pasted or chosen. Place, time and camera are removed from photos, and the place from MP4 videos. A click on a picture in a post shows it large; the arrow keys lead to the next one, Escape closes it.
+- **Without an account** you can write a reply first and sign up afterwards, if the forum allows it. Your text waits for a day and is then in the field for your reply. Nobody else sees it before you post it.
 - What you type is kept as a draft, also for your other devices, for 90 days.
 - In your own topic, **Mark as solution** shows others which reply helped. Some forums also let you vote for answers with the arrow below them. The best ones then come first; **By date** shows the usual order.
-- **Report** tells the team about a post. If a moderator removed something of yours or warned you, you read the reason and can object once within half a year, even while banned.
+- **Polls** can allow several answers up to a number, let people change their vote, show who voted for what, or keep the results back until somebody has voted. The poll says which of these apply before you vote.
+- **Report** tells the team about a post, a private message or an event in the calendar. For a message, the team sees only this one and not the rest of the conversation. If a moderator removed something of yours or warned you, you read the reason and can object once within half a year, even while banned.
+
+### Calendar
+
+If the forum has a calendar, it shows events by month or as a list. Say whether you will be there, and the forum reminds you the day before. Events can repeat, have a limited number of places and belong to a topic. **Save to my calendar** gives you a file that other calendars read. You can change or cancel what you added, also a single day of a repeated event.
+
+### Private messages
+
+**Leave conversation** ends it for you: you can't read it any more and get no new messages. The others keep what you wrote.
 
 ### Levels
 
@@ -71,7 +83,9 @@ Topics from a forum with private topics stay private when you move them to a for
 
 Below each post are **Edit**, **Make wiki**, **Remove** and **Warn**. Every change by the team is kept: earlier versions of a post can be read and brought back.
 
-Removing asks for a reason. The author reads it.
+Removing asks for a reason. The author reads it. What was removed is in the **Bin** under **Moderation**, where you can restore it. Administrators can delete it for good there. Decisions somebody still objects to stay.
+
+**Merge into one post** joins several posts by the same author, for example a double post. **Mark as official** highlights an answer that speaks for the forum, and the top of the topic links to it. **Publish later** works for replies, too.
 
 ### Reports and approval
 
@@ -182,10 +196,13 @@ Somebody can look after the design without seeing the members. Create a group, o
 
 | Page | What it is for |
 | --- | --- |
-| **General** | who can sign up, how long new members are reviewed, after how many reports a post is hidden, how long posts can be changed, search engines and AI crawlers |
+| **General** | who can sign up, whether visitors can write a reply first, when the bin is emptied, how long new members are reviewed, after how many reports a post is hidden, how long posts can be changed, search engines and AI crawlers |
 | **Rules** | words, links, email domains, names and address ranges that are reviewed or refused. They don't apply to the team |
 | **Warnings** | templates with a text and points, and the bans they lead to |
-| **Announcements** | short messages on every page |
+| **Announcements** | short messages at the top: for everyone or some groups, on every page or only some, from a date, in four looks |
+| **Reactions** | signs and names of the reactions, their order, and which are offered |
+| **Calendar** | who sees the calendar and who can add events, and the time zone. Off at first |
+| **Logs** under Technology | actions of the team, failed logins, waiting emails, errors. Failed logins are kept for 30 days, without IP addresses |
 | **Log** under Moderation | everything the team has done |
 
 If spam comes in waves: turn on the question at sign-up, review the links of new members, and use **Remove as spam**. Asking stopforumspam.com helps too, but sends the address of everyone who signs up to another service.
@@ -195,6 +212,8 @@ If spam comes in waves: turn on the question at sign-up, review the links of new
 **Members** finds people by name or email, changes the main group and creates links for new passwords. **Profile fields**, **Labels** and **Badges** shape profiles and topics.
 
 **Change** next to a name gives a member another one. The page also lists earlier names. They stay reserved until you choose **Forget**. Under **General** you decide whether members may change their name themselves (off at first), how long they wait between two changes, and how long profiles show the old name. Every change is in the log.
+
+**Notifications** decides what new members hear about from the start. Everybody can change it for themselves, and members who are already here keep their choice.
 
 If somebody lost their second factor, or you locked yourself out, use the [command line](COMMAND-LINE.md): `member:reset-2fa`, `member:password`.
 
@@ -216,6 +235,12 @@ Normally a topic has the beginning of the entry and a link to the source. Take o
 ### Pictures from other sites
 
 A picture that lies elsewhere is loaded by every reader's browser from there, and the other site learns their IP addresses. **Admin → Pictures** can change that: your server fetches each picture once and shows its own copy. This needs space and traffic, so it is off at first. You set how much space it may use; what nobody looks at goes after 30 days. The copies are in the folder `pictures` next to the database and don't belong in a backup.
+
+### Words and layout
+
+**Admin → Texts of the interface** changes single words of the forum in every language, for example to call topics something else. Only full administrators can do that. Placeholders such as `{0}` have to stay. Your version survives updates, and an empty field brings the original back.
+
+**Admin → Layout** sets what stands beside the forums on the first page: latest posts, next events, the community in numbers, the team, who is online, newest members, in your order. **Admin → Style** sets how wide the pages are.
 
 ### Statistics
 

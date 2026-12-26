@@ -93,6 +93,7 @@ In CSS, the colours are called `var(--bg)`, `var(--panel)` and so on, and fit li
 | `--shadow`, `--lift` | Shadows of boxes and menus |
 | `--cap` | Strips above forums, topics and boxes |
 | `--stuck` | Height of the header that stays while scrolling |
+| `--page` | Greatest width of a page, as chosen under Admin, Style |
 | `--font`, `--heads` | Fonts for text and headings |
 
 These names stay as long as `denofy` is 1. The names of classes can change with updates, so prefer the variables where you can.
