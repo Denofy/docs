@@ -10,19 +10,54 @@ These are set where the forum is started: as environment variables, with the ins
 | `MAIL_FROM` | Sender address, e.g. `forum@example.org` | empty |
 | `MAIL_DIR` | For development: write emails to this folder instead of sending them | empty |
 | `TRUST_PROXY` | `1` if your own proxy sets `X-Forwarded-For` | off |
-| `FORUM_DB` | Path of the database | `data/forum.db` |
-| `FILES_DIR` | Folder for uploaded files | `files/` next to the database |
+| `DATABASE_URL` | Where the database is, see [Database](#database) | none, has to be set |
+| `DATA_DIR` | Folder for uploads, backups and copies of pictures | `data/` |
+| `FILES_DIR` | Folder for uploaded files | `files/` in `DATA_DIR` |
+| `FORUM_DB` | Only for forums from before 1.1: the old database file, which [moves by itself](BACKUPS.md#from-sqlite-to-a-database-server) | `forum.db` in `DATA_DIR` |
 | `FORUM_OWN` | Folder for your own `extensions/`, `themes/` and `languages/`. Updates leave it alone | `own/` |
 | `FORUM_EXTENSIONS` | Folder with extensions | `extensions/` |
 | `FORUM_THEMES` | Folder with themes | `themes/` |
 | `SAFE_MODE` | `1` starts without extensions, themes and own CSS, to repair something | off |
-| `BACKUP_DIR` | Folder for the daily backups, `off` for none | `backups/` next to the database |
+| `BACKUP_DIR` | Folder for the daily backups, `off` for none | `backups/` in `DATA_DIR` |
 | `PRIVATE_NETWORK` | `1` lets webhooks, login services and feeds reach addresses on your internal network | off |
 | `GUEST_LIMIT` | Pages per minute for a visitor without an account, `0` for no limit | `120` |
 | `RELEASES_URL`, `RELEASE_KEY` | For your own releases, see [docs/RELEASING.md](RELEASING.md) | those of Denofy |
 | `NODE_ENV` | `production` disables sample data and enables caching | empty |
 
 For a real server, follow [docs/INSTALL.md](INSTALL.md): with the installer, with Docker, or by hand. Backups and updates are described in [docs/BACKUPS.md](BACKUPS.md).
+
+## Database
+
+Denofy needs an empty database in PostgreSQL 14, MySQL 8.0 or MariaDB 10.6, or anything later. It creates its tables at the first start.
+
+| Database | `DATABASE_URL` |
+| --- | --- |
+| PostgreSQL | `postgres://user:password@host/name` |
+| MySQL | `mysql://user:password@host/name` |
+| MariaDB | `mariadb://user:password@host/name` |
+
+- Special characters in the user name or password must be URL-encoded, for example `%40` for `@`.
+- Another port follows the host: `host:5433`.
+- **On another machine,** encrypt the connection: add `?sslmode=verify-full` for PostgreSQL, or `?ssl=1` for MySQL and MariaDB. Both check the certificate. If your own authority has signed it, name its file in `NODE_EXTRA_CA_CERTS`.
+- **MySQL 8 without encryption** on another machine or in another container needs `?allowPublicKeyRetrieval=true`. Use that only if nobody else can get into the network between the two, for example one of Docker: somebody there could find out the password.
+- **Through a socket** on the same machine: `postgres://user@/name?host=/var/run/postgresql` or `mysql://user@localhost/name?socket=/run/mysqld/mysqld.sock`.
+- The user needs all rights in this one database and none in others. Keep the address secret, it contains the password.
+- Keep the database close to the forum, best on the same machine or in the same network. Every page asks it several times, one after the other.
+
+How to create one, with a password of your own:
+
+```sql
+-- PostgreSQL
+CREATE USER denofy PASSWORD 'your password';
+CREATE DATABASE denofy OWNER denofy ENCODING 'UTF8' TEMPLATE template0;
+```
+
+```sql
+-- MySQL and MariaDB
+CREATE DATABASE denofy CHARACTER SET utf8mb4;
+CREATE USER denofy@localhost IDENTIFIED BY 'your password';
+GRANT ALL ON denofy.* TO denofy@localhost;
+```
 
 ## Email
 

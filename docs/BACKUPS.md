@@ -1,10 +1,10 @@
 # Backups and updates
 
-Two things belong together: the **database**, one file with accounts, posts and settings, and the folder **`files`** next to it with everything members uploaded (or where `FILES_DIR` points). Extensions and server settings are in neither. The folder `pictures` holds copies of pictures from other sites; they are fetched again when needed.
+Two things belong together: the **database** with accounts, posts and settings, and the folder **`files`** with everything members uploaded. It is in `DATA_DIR`, or where `FILES_DIR` points. Extensions and server settings are in neither. The folder `pictures` holds copies of pictures from other sites; they are fetched again when needed.
 
 ## Backups
 
-Denofy makes a backup of the database every day while it is running, and checks that it can be read. You find the files in the folder `backups` next to the database, or where `BACKUP_DIR` points. It keeps everything from the last week and one backup per week for four more weeks.
+Denofy makes a backup of the database every day while it is running, and checks that it can be read. You find the files in the folder `backups` in `DATA_DIR`, or where `BACKUP_DIR` points. It keeps everything from the last week and one backup per week for four more weeks.
 
 **The uploaded files are not in these backups.** Copy the folder `files` yourself, after the database backup. Files never change once they are there, so tools like `rsync` only transfer what is new. Without the folder, everything works after a restore except pictures and attachments.
 
@@ -18,7 +18,9 @@ To make one by hand, use **Admin > System** or the command line. The forum can k
 | Docker | `docker compose exec forum node src/make-backup.ts` |
 | By hand | `npm run backup` |
 
-Don't simply copy `forum.db` while the forum is running. The newest posts may be missing, or the copy may be damaged.
+A backup is one compressed file of plain text, `forum-….jsonl.gz`. It fits every database Denofy supports, so it is also the way from one to another: make a backup, set the new `DATABASE_URL`, restore. It contains the tables of the forum and of its extensions, nothing else that is in the same database. The words for the search are left out and built anew.
+
+Tools of the database such as `pg_dump` and `mysqldump` work as well, but Denofy can't check or restore their files.
 
 ## Restoring
 
@@ -27,7 +29,7 @@ Try this once before you need it, on another machine.
 With the installer. Without a file name, this lists the backups:
 
 ```bash
-sudo denofy restore forum-2026-12-24-030000.db
+sudo denofy restore forum-2026-12-24-030000.jsonl.gz
 ```
 
 With Docker:
@@ -37,7 +39,7 @@ docker compose stop forum
 ```
 
 ```bash
-docker compose run --rm forum node src/restore.ts forum-2026-12-24-030000.db
+docker compose run --rm forum node src/restore.ts forum-2026-12-24-030000.jsonl.gz
 ```
 
 ```bash
@@ -51,7 +53,7 @@ sudo systemctl stop denofy
 ```
 
 ```bash
-sudo systemd-run --pipe --wait --uid=denofy --working-directory=/opt/denofy --property=EnvironmentFile=/etc/denofy.env /usr/bin/env node src/restore.ts forum-2026-12-24-030000.db
+sudo systemd-run --pipe --wait --uid=denofy --working-directory=/opt/denofy --property=EnvironmentFile=/etc/denofy.env /usr/bin/env node src/restore.ts forum-2026-12-24-030000.jsonl.gz
 ```
 
 ```bash
@@ -63,10 +65,12 @@ Without a file name, the command lists the available backups. A path to a file e
 What happens:
 
 1. The backup is checked. If it is damaged, or the forum is still running, nothing changes.
-2. The current database is kept as `forum-…-before-restore.db`.
+2. The current database is kept as `forum-…-before-restore.jsonl.gz`. If it is so broken that this fails, add `--without-copy`.
 3. Everybody is logged out. Password links and emails that were waiting back then are dropped. Messages to members that were being sent are stopped.
 
-If you restore on a new machine, put your copy of the folder `files` next to the database, too. On the same machine nothing has to be done: deleted files stay in `files/trash` for 35 days, as long as the oldest backup, and Denofy brings them back at the next start.
+If you restore on a new machine, put your copy of the folder `files` in `DATA_DIR`, too. On the same machine nothing has to be done: deleted files stay in `files/trash` for 35 days, as long as the oldest backup, and Denofy brings them back at the next start.
+
+Backups from before 1.1, which end in `.db`, can be restored in the same way.
 
 Accounts and posts that were deleted after the backup was made are back. If someone had asked for the deletion, delete them again.
 
@@ -91,11 +95,28 @@ What happens:
 
 ### With Docker or by hand
 
-**Admin → System** shows the commands for your forum. In short: make a backup, get the new source code with `git pull`, then restart with `docker compose up -d --build`, or `sudo systemctl restart denofy`. With Docker and without git, `sh install.sh --docker` gets the newest signed release. Nothing goes back by itself here.
+**Admin → System** shows the commands for your forum. In short: make a backup, get the new source code with `git pull`, then restart with `docker compose up -d --build`, or `npm ci --omit=peer --ignore-scripts` and `sudo systemctl restart denofy`. With Docker and without git, `sh install.sh --docker` gets the newest signed release. Nothing goes back by itself here.
+
+### From SQLite to a database server
+
+Up to 1.0, Denofy kept everything in one file, `forum.db`. Now it needs PostgreSQL, MySQL or MariaDB. The forum moves by itself at the first start of the new version:
+
+- **With the installer:** `git pull`, then `sudo sh install.sh`. It asks for your database, or installs PostgreSQL.
+- **With Docker:** `git pull`, then `sh install.sh --docker`. PostgreSQL runs in a container of its own. If you do it yourself, first add `DB_PASSWORD` to `.env`, see [INSTALL.md](INSTALL.md#with-docker).
+- **By hand, or on a hosting platform:** create an empty [database](SETTINGS.md#database) and set `DATABASE_URL`. Leave the folder with `forum.db` where it is, and `FORUM_DB` if you had set it. Then update and start.
+
+The log says when it begins and when it is done. Until then the forum doesn't answer, with many posts for several minutes. If your platform stops programs that don't answer in time, allow more for this one start. If it is interrupted, it begins again at the next start.
+
+Accounts, passwords, posts, settings and the tables of extensions come along, and everybody stays logged in. Copies of pictures from other sites are fetched again; the old ones in `files/outside` can be deleted.
+
+**The old file isn't changed.** Keep it until you are sure that everything is there. To go back, start the old version again without `DATABASE_URL`: it continues with the file, without what was written since. If you then start the new version once more, it stops and asks which of the two forums is right:
+
+- The one in the file: `restore` it like a backup, with the path to `forum.db`.
+- The one on the database server: rename `forum.db`.
 
 ### Going back
 
-If the database has to change, Denofy makes a copy at the start, named `forum-…-before-update-…db`. An older version refuses a database that a newer one has changed. So put the old source code back, then restore the copy that was made before the update. What was written since then is lost.
+If the database has to change, Denofy makes a copy at the start, named `forum-…-before-update-….jsonl.gz`. An older version refuses a database that a newer one has changed. So put the old source code back, then restore the copy that was made before the update. What was written since then is lost.
 
 The installer keeps the last three versions in `/opt/denofy/releases`. To use an older one, stop the forum, point the link `current` to it, and restore the backup from before the update:
 
@@ -108,5 +129,5 @@ sudo ln -sfn releases/1.0.0 /opt/denofy/current
 ```
 
 ```bash
-sudo denofy restore forum-2026-12-24-120000-before-update.db
+sudo denofy restore forum-2026-12-24-120000-before-update.jsonl.gz
 ```

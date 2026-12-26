@@ -14,7 +14,9 @@ git clone https://github.com/Soup-97/Denofy
 sudo sh Denofy/install.sh
 ```
 
-It asks for the domain, for a mail server if you have one, and whether to set up the web server Caddy, which takes care of HTTPS. Then it shows what it is going to do and waits for your yes. Before the forum starts, it asks for your name, email address and password and creates your account, which administers the forum. So nobody can be faster than you.
+It asks for the domain, for your [database](SETTINGS.md#database) if you have one, for a mail server if you have one, and whether to set up the web server Caddy, which takes care of HTTPS. Then it shows what it is going to do and waits for your yes. Before the forum starts, it asks for your name, email address and password and creates your account, which administers the forum. So nobody can be faster than you.
+
+Without a database of your own, it installs PostgreSQL from the packages of your system and creates the database `denofy` in it. Only the user `denofy` on this server can open it, so there is no password.
 
 What it sets up:
 
@@ -23,20 +25,23 @@ What it sets up:
 | `/opt/denofy` | The program. It belongs to root, so the forum can't change its own code. The last three versions stay |
 | `/opt/denofy/own` | Your own [extensions](EXTENSIONS.md), [themes](THEMES.md) and [languages](TRANSLATING.md). Updates leave this folder alone |
 | `/etc/denofy.env` | The settings. After a change: `sudo systemctl restart denofy` |
-| `/var/lib/denofy` | Database, uploaded files and backups |
+| `/var/lib/denofy` | Uploaded files and backups |
+| PostgreSQL | Accounts, posts and settings, in the database `denofy`, unless you named another one |
 | `denofy` | A command for updates, backups, members and more: `sudo denofy help` |
 
 If there is no Node.js 22.20 or later, the installer gets the official one from nodejs.org, checks it, and keeps it in `/opt/denofy`. It doesn't touch a Node.js that is there already.
 
-Run the installer again to repair something. It never overwrites the database, uploads or settings. A forum you installed [by hand](#by-hand) in `/opt/denofy` is taken over: the old program moves to `/opt/denofy-by-hand`, data and settings stay.
+Run the installer again to repair something. It never overwrites the database, uploads or settings. A forum you installed [by hand](#by-hand) in `/opt/denofy` is taken over: the old program moves to `/opt/denofy-by-hand`, data and settings stay. A forum with SQLite, from before 1.1, [moves to the database server](BACKUPS.md#from-sqlite-to-a-database-server).
 
-**Without questions**, for example in a script. The mail server comes from a variable, because everyone on the server can read options:
+The source code from git doesn't contain the two packages that talk to the databases. The installer gets them from npmjs.org and compares them with the checksums in `package-lock.json`. Signed releases contain them already.
+
+**Without questions**, for example in a script. The mail server and the database come from variables, because everyone on the server can read options:
 
 ```bash
-sudo SMTP_URL='smtp://user:password@mail.example.org:587' sh install.sh --domain forum.example.org --caddy --mail-from forum@example.org --yes
+sudo DATABASE_URL='mysql://denofy:password@localhost/denofy' SMTP_URL='smtp://user:password@mail.example.org:587' sh install.sh --domain forum.example.org --caddy --mail-from forum@example.org --yes
 ```
 
-Your account comes from the variables `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Without them, open `/setup` right after the installation, before somebody else does.
+Without `DATABASE_URL`, PostgreSQL is installed. Your account comes from the variables `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Without them, open `/setup` right after the installation, before somebody else does.
 
 `sh install.sh --help` lists all options, among them `--url` for a network at home without a domain.
 
@@ -56,7 +61,7 @@ sudo sh install.sh
 
 In one line, if you trust the source and don't want to read it: `curl -fsSL https://github.com/Soup-97/Denofy/releases/latest/download/install.sh | sudo sh`
 
-**Removing it:** `sudo sh /opt/denofy/current/uninstall.sh` removes the program and keeps your data and settings. Only with `--delete-data` are they deleted, too.
+**Removing it:** `sudo sh /opt/denofy/current/uninstall.sh` removes the program and keeps your data and settings. Only with `--delete-data` are they deleted, too, together with the database that the installer created. One on another server stays.
 
 ## With Docker
 
@@ -66,15 +71,18 @@ You need Docker with the Compose plugin. In the folder with the source code:
 sh install.sh --docker
 ```
 
-This asks for the domain and the mail server, writes both to the file `.env`, asks for your account, and starts everything. Run it again to update.
+This asks for the domain and the mail server, writes both to the file `.env` with a new password for the database, asks for your account, and starts everything. Run it again to update.
 
 It does what you can also do yourself. Create `.env`:
 
 ```ini
 DOMAIN=forum.example.org
+DB_PASSWORD=a long password of letters and digits
 SMTP_URL=smtp://user:password@mail.example.org:587
 MAIL_FROM=forum@example.org
 ```
+
+`DB_PASSWORD` is for PostgreSQL, which runs in a container of its own that only the forum can reach. Set it once, before the first start. To use another server, add `DATABASE_URL`, see [Database](SETTINGS.md#database).
 
 Leave out the two mail lines if you don't have a mail server yet. Special characters in the password must be URL-encoded, for example `%40` for `@`. If the password then contains a `$`, put the whole value in single quotes. Then:
 
@@ -92,16 +100,20 @@ docker compose up -d
 
 The second command asks for a password and creates the first account, which administers the forum. The third one starts Caddy, and only then can others reach the forum. This order matters: while there is no account, the page `/setup` gives the administration to whoever opens it first.
 
-Caddy gets the HTTPS certificate on its own. The database, uploads and backups are in the volume `forum`. Your own extensions, themes and languages belong in `own/extensions`, `own/themes` and `own/languages`. After adding one, run `docker compose restart forum`.
+Caddy gets the HTTPS certificate on its own. The database is in the volume `database`, uploads and backups are in the volume `forum`. Your own extensions, themes and languages belong in `own/extensions`, `own/themes` and `own/languages`. After adding one, run `docker compose restart forum`.
 
 ## By hand
 
-You need [Node.js](https://nodejs.org) 22.20 or later. These steps are for a Linux server with systemd.
+You need [Node.js](https://nodejs.org) 22.20 or later and an empty [database](SETTINGS.md#database). These steps are for a Linux server with systemd.
 
-1. Create a user and put the source code in `/opt/denofy`:
+1. Create a user and put the source code in `/opt/denofy`. Then get the packages that talk to the databases:
 
    ```bash
    sudo useradd --system --home-dir /var/lib/denofy --create-home denofy
+   ```
+
+   ```bash
+   cd /opt/denofy && sudo npm ci --omit=peer --ignore-scripts
    ```
 
 2. Create `/etc/denofy.env`. Only root should be able to read it (`chmod 600`):
@@ -110,7 +122,8 @@ You need [Node.js](https://nodejs.org) 22.20 or later. These steps are for a Lin
    NODE_ENV=production
    BASE_URL=https://forum.example.org
    TRUST_PROXY=1
-   FORUM_DB=/var/lib/denofy/forum.db
+   DATABASE_URL=postgres://denofy:password@localhost/denofy
+   DATA_DIR=/var/lib/denofy
    SMTP_URL=smtp://user:password@mail.example.org:587
    MAIL_FROM=forum@example.org
    ```
@@ -120,7 +133,7 @@ You need [Node.js](https://nodejs.org) 22.20 or later. These steps are for a Lin
    ```ini
    [Unit]
    Description=Denofy
-   After=network.target
+   After=network.target postgresql.service mysql.service mariadb.service
 
    [Service]
    User=denofy
