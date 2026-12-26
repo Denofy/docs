@@ -67,7 +67,7 @@ Three small extensions come with Denofy:
 | `on(event, fn)` | React to an event, see below |
 | `filterText(fn)` | Change titles, posts, polls and messages before they are saved |
 | `check(fn)` | Refuse a post: return the reason, which the member sees |
-| `get(path, fn)`, `post(path, fn)` | Your own addresses. **Check permissions yourself** with `c.need()`, `c.needAdmin()` or `c.access.can(…)`. Forms are protected against forged requests |
+| `get(path, fn)`, `post(path, fn)` | Your own addresses. **Check permissions yourself** with `c.need()`, `c.needAdmin()`, `c.needTeam(…)` or `c.access.can(…)`. Forms are protected against forged requests |
 | `page(c, title, body)` | Show content as a page of the forum. Below `/admin/`, the menu of the administration stands beside it |
 | `nav(href, label)` | An entry in the main menu |
 | `admin(href, label)` | An entry in the menu of the administration, under “From extensions”. Use it for your own pages below `/admin/`. Only full administrators see it. Your page still has to call `c.needAdmin()` |
