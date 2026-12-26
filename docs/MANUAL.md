@@ -71,7 +71,7 @@ Under **Settings**:
 
 ## Moderators
 
-What you may do depends on the forum: rights are set for each group and forum.
+What you may do depends on the forum: rights are set for each group and forum, and administrators can give single parts of moderating. You only see the buttons for what you may do.
 
 ### In a topic
 
@@ -83,7 +83,7 @@ Topics from a forum with private topics stay private when you move them to a for
 
 Below each post are **Edit**, **Make wiki**, **Remove** and **Warn**. Every change by the team is kept: earlier versions of a post can be read and brought back.
 
-Removing asks for a reason. The author reads it. What was removed is in the **Bin** under **Moderation**, where you can restore it. Administrators can delete it for good there. Decisions somebody still objects to stay.
+Removing asks for a reason. The author reads it. What was removed is in the **Bin** under **Moderation**, where you can restore it. Administrators can delete it for good there, and so can moderators who are allowed to. Decisions somebody still objects to stay.
 
 **Merge into one post** joins several posts by the same author, for example a double post. **Mark as official** highlights an answer that speaks for the forum, and the top of the topic links to it. **Publish later** works for replies, too.
 
@@ -127,19 +127,55 @@ The administration asks for your password again, and for the second factor if yo
 
 ### Forums and permissions
 
-Every forum has a table of groups with four rights: read, start topics, reply, moderate. Administrators can always do everything.
+Every forum and every category has a table of groups with four rights: read, start topics, reply, moderate. Administrators can always do everything. Each field has four answers:
 
-- A forum without own settings can be read by everyone, and all members can write.
+| Answer | What it means |
+| --- | --- |
+| empty | Nothing is set here. The field says what counts instead, for example “As in Rooms: No” or “Standard: Yes” |
+| **Yes** | Allowed |
+| **No** | Not allowed through this group. Another group of the same member can still allow it |
+| **Never** | Not allowed, whatever other groups, forums or exceptions say. Only full administrators aren't held back |
+
+- **Take over permissions from the category or forum above** lets a forum follow what is above it: first its own fields count, then those of the forum or category above, then the permissions of the group, then the standard. New forums do this. Forums from before version 1.1 keep standing on their own until you tick it.
+- **Take everything over**, on the page for finer permissions, removes what is set for groups in a forum, so that it follows the one above in everything.
+- Without any settings, a forum can be read by everyone, and all members can write.
 - If a group can't read a forum, nothing of it appears anywhere: not in search, lists, feeds, notifications or the API.
 - A subforum is only visible to those who see the forum above it.
 - Hints, voting and a symbol are set on the page of the forum as well.
 - **Questions** for new topics can be a text, a number, a choice, several choices or a box to tick, each required or not. **Change the questions** opens a page of its own for them.
 - **Members can vote for answers** puts the best answers first. Accepted solutions stay on top.
 - **Private topics** suits support and applications: members see only their own topics, guests none. Whoever may moderate the forum sees all, and administrators do. Search, lists, counts, feeds, notifications and the API follow the same rule. If you turn it off, all topics become visible to everyone who can read the forum.
+- **All permissions** shows all groups and rights side by side, everywhere or for one forum. Bold means that it is set exactly there.
 - **Copy permissions** takes the table of one forum over to others, and shows first what will change.
 - **Explain a permission** says whether a member may do something in a forum, and why: which group, which forum, a ban, a missing confirmation.
 
-Finer permissions decide who can edit and delete their own posts and for how long, attach files, create polls, vote, react and start private messages. Without a setting, all members can do that, as before. Set them for a group under **Groups → Permissions**, and differently for one forum on the page of the forum. A setting for the forum counts more than the one for the group. Moderators can always change posts in their forums.
+Finer permissions decide who can edit and delete their own posts and for how long, attach files, create polls, vote, react and start private messages. Without a setting, all members can do that, as before. Set them for a group under **Groups → Permissions**, and differently for one forum on the page of the forum. A setting for the forum counts more than the one for the group.
+
+#### Parts of moderating
+
+“Moderate” is made of single parts. As long as nothing else is set they follow it, so moderators can do what they always could. Change them under **Groups → Permissions**, or for one forum or category under **Finer permissions**:
+
+- change posts of others and see earlier versions
+- remove and restore topics and posts
+- lock topics, reply in locked ones, set slow mode
+- pin topics
+- move, split and merge topics
+- approve posts, decide about reports and objections
+- stop a member from replying in a topic
+- choose solutions and labels in topics of others
+- read private topics of others
+- publish topics and replies later
+- write without approval and waiting times
+- delete for good what is in the bin. This one never comes with “Moderate”, it has to be allowed by name
+
+What the team does with members doesn't belong to a forum: warn, ban, remove spammers, write notes and set levels, give badges, handle reports of illegal content, see hidden profiles, change all events, invite at any time, give official answers, write without speed limits. Team groups have all of it at first. Take away single ones, or give them to another group, under **Groups → Permissions → Work of the team**.
+
+#### Exceptions for single members
+
+- **A moderator for one forum:** open the forum, then **Finer permissions, moderators and exceptions**, and add the name at the bottom. In a category, it counts for all forums that take over permissions from above.
+- **Everything else** is on the page of the member under **Exceptions**: any right, everywhere or in one place, as “Yes” or “Never”.
+- Required two-factor login counts for them, too: without it, rights to moderate are on hold.
+- Members find their exceptions in the data they can download.
 
 ### Articles, blogs and databases
 
@@ -176,7 +212,7 @@ Two more kinds of areas, made in the same way. What members add there are their 
 
 Everyone has one main group: Members, Moderators, Administrators or a team group of your own. It is set under **Members**. In addition, members can be in any number of other groups and have the rights of all of them.
 
-On the page of a group you decide how to get in: only through you, on request, freely, or automatically with a number of posts, days and reactions. Nobody becomes a moderator by joining a group on their own.
+On the page of a group you decide how to get in: only through you, on request, freely, or automatically with a number of posts, days and reactions. Nobody becomes a moderator by joining a group on their own, not even in part. Members can leave such groups again, so use an exception on the account if somebody should never do something.
 
 A new group starts with the rights of members, a new team group with those of moderators. Check the forums that should be different.
 
@@ -187,7 +223,7 @@ Limits for files and the colour of names are set in the list of groups.
 Somebody can look after the design without seeing the members. Create a group, open its **Permissions** and tick the areas: general, looks and pages, forums, members, moderation. Then make it the main group of that person.
 
 - They see only their areas, and nothing else opens, not even with the address.
-- They can't give anyone more than they have themselves, and can't change full administrators, their own group or groups that can do more than they can. Forums they can't read don't appear.
+- They can't give anyone more than they have themselves, no matter whether through a group, a category, a forum that moves or an exception. They can't change full administrators, their own group or groups that can do more than they can. Forums they can't read don't appear.
 - Logins, webhooks, extensions and system stay with full administrators, because they lead to everything else.
 - Required two-factor login counts for them, too. API keys never administer.
 - One full administrator always remains.
