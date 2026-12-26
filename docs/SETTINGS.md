@@ -38,7 +38,8 @@ Denofy needs an empty database in PostgreSQL 14, MySQL 8.0 or MariaDB 10.6, or a
 
 - Special characters in the user name or password must be URL-encoded, for example `%40` for `@`.
 - Another port follows the host: `host:5433`.
-- **On another machine,** encrypt the connection: add `?sslmode=verify-full` for PostgreSQL, or `?ssl=1` for MySQL and MariaDB. Both check the certificate.
+- **On another machine,** encrypt the connection: add `?sslmode=verify-full` for PostgreSQL, or `?ssl=1` for MySQL and MariaDB. Both check the certificate. If your own authority has signed it, name its file in `NODE_EXTRA_CA_CERTS`.
+- **MySQL 8 without encryption** on another machine or in another container needs `?allowPublicKeyRetrieval=true`. Use that only if nobody else can get into the network between the two, for example one of Docker: somebody there could find out the password.
 - **Through a socket** on the same machine: `postgres://user@/name?host=/var/run/postgresql` or `mysql://user@localhost/name?socket=/run/mysqld/mysqld.sock`.
 - The user needs all rights in this one database and none in others. Keep the address secret, it contains the password.
 - Keep the database close to the forum, best on the same machine or in the same network. Every page asks it several times, one after the other.
