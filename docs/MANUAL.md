@@ -121,13 +121,15 @@ Choose what happened, and a prepared text, points and days are filled in. You ca
 
 ### Finding your way
 
-The menu on the left is sorted by topic, on a phone it unfolds at the top. Lists come first, and a button above them adds something new. Long pages keep their button for saving in sight and say when something isn't saved yet. Arrows change the order in lists. **Find a setting** searches the names and explanations of all settings and takes you to the field itself.
+The menu on the left is sorted by topic. On phones and small tablets it unfolds at the top. Lists come first, and a button above them adds something new. Long pages keep their button for saving in sight and say when something isn't saved yet. Arrows change the order in lists. **Find a setting** searches the names and explanations of all settings and takes you to the field itself.
 
 The administration asks for your password again, and for the second factor if you use one. It stays open while you work in it and closes after an hour without activity. If that happens while you fill in a form, nothing is lost. Whoever logs in without a password, through another service for example, logs in again instead, and has to fill in such a form once more.
 
 ### Forums and permissions
 
-Everything about permissions is on one page: **Admin → Forums → Permissions**. Choose at the left **where** something should count, everywhere or in one category or forum, and at the top **for whom**. Below is one line for each permission. It says what counts right now and where that comes from. A blue dot marks places where something is set for the chosen group.
+Everything about permissions is on one page: **Admin → Forums → Permissions**. Choose at the left **where** something should count, everywhere or in one category or forum, and at the top **for whom**. Below is one line for each permission. It says what counts right now and where that comes from. That origin is a link to the line that decides. A blue dot marks places where something is set for the chosen group. **Find a permission** above the list shortens it while you type, and **Undo changes** beside the button for saving takes back what isn't saved.
+
+Whoever can't read a forum can't write or moderate there either. The other lines then say that they don't count without “Read”.
 
 | Choice | What it means |
 | --- | --- |
@@ -136,8 +138,8 @@ Everything about permissions is on one page: **Admin → Forums → Permissions*
 | **No** | Not allowed through this group. Another group of the same member can still allow it |
 | **Never** | Not allowed, whatever other groups, forums or exceptions say. Only full administrators aren't held back |
 
-- **Follow** lets a forum take over what is set above it: first its own settings count, then those of the forum or category above, then what is set everywhere, then the standard. New forums do this. Forums from before version 1.1 stand on their own until you press **Follow**.
-- **Start over here** removes what is set for groups in a forum, so that it follows the one above in everything.
+- **Follow** lets a forum take over what is set above it: first its own settings count, then those of the forum or category above, then what is set everywhere, then the standard. New forums do this. Forums from before version 1.1 stand on their own until you press **Follow**. The page of a category lists the forums that don't follow it, and **Let all follow** changes that for all of them. What is set in them stays.
+- **Start over here** removes what is set for groups in a forum and lets you choose again who can use it. With the first choice it follows the one above in everything.
 - **A new forum** asks who can use it: everybody, everybody with topics only from the team, only members, or only the team. Change the details afterwards.
 - The page of a forum lists who can read, write and moderate there.
 - Without any settings, a forum can be read by everyone, and all members can write.
@@ -150,8 +152,8 @@ Everything about permissions is on one page: **Admin → Forums → Permissions*
 
 The tabs at the top of the page:
 
-- **Compare groups** shows all groups and rights side by side, everywhere or for one forum. Bold means that it is set exactly there.
-- **Check a member** says whether a member may do something in a forum, and why: which group, which forum, a ban, a missing confirmation.
+- **Compare** shows all groups side by side in one place, or one group in all forums. Bold means that it is set exactly there, and a click on an answer leads to its line.
+- **Check a member** lists everything a member can and can't do in a forum. Click on a line to see why: which group, which forum, a ban, a missing confirmation.
 - **Copy** takes the permissions of one forum over to others, and shows first what will change.
 
 **Own posts, polls and files** decides who can edit and delete their own posts and for how long, attach files, create polls, vote, react and start private messages. Without a setting, all members can do that. A setting for a forum counts more than the one for everywhere.
