@@ -1,0 +1,34 @@
+/* The colours and the font of the forum's own theme, from themes/modern/theme.json. */
+@font-face { font-family: Geist; src: url("../../../public/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url("../../../public/geist-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+:root {
+  --ifm-font-family-base: Geist, "Segoe UI", system-ui, sans-serif;
+  --ifm-heading-font-weight: 680;
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-code-font-size: 90%;
+  --ifm-global-radius: 8px;
+  --ifm-font-color-base: #14171f;
+  --ifm-color-primary: #2b50cc;
+  --ifm-color-primary-dark: #2748b8;
+  --ifm-color-primary-darker: #2544ad;
+  --ifm-color-primary-darkest: #1e388f;
+  --ifm-color-primary-light: #4063d6;
+  --ifm-color-primary-lighter: #4c6dd9;
+  --ifm-color-primary-lightest: #7089e1;
+}
+[data-theme="dark"] {
+  --ifm-font-color-base: #eceef2;
+  --ifm-background-color: #0f1115;
+  --ifm-background-surface-color: #14171d;
+  --ifm-color-primary: #9db4ff;
+  --ifm-color-primary-dark: #7b99ff;
+  --ifm-color-primary-darker: #6a8cff;
+  --ifm-color-primary-darkest: #3763ff;
+  --ifm-color-primary-light: #bfcfff;
+  --ifm-color-primary-lighter: #d0dcff;
+  --ifm-color-primary-lightest: #ffffff;
+}
+.markdown h1, .markdown h2, .markdown h3 { letter-spacing: -.02em; text-wrap: balance; }
+/* Links in a text are underlined, so that colour is not the only sign. */
+.markdown p a, .markdown li a, .markdown td a { text-decoration: underline; text-underline-offset: 3px; }
