@@ -121,7 +121,7 @@ Choose what happened, and a prepared text, points and days are filled in. You ca
 
 ### Finding your way
 
-The menu on the left is sorted by topic, on a phone it unfolds at the top. **Find a setting** searches the names and explanations of all settings and takes you to the field itself.
+The menu on the left is sorted by topic, on a phone it unfolds at the top. Lists come first, and a button above them adds something new. Long pages keep their button for saving in sight and say when something isn't saved yet. Arrows change the order in lists. **Find a setting** searches the names and explanations of all settings and takes you to the field itself.
 
 The administration asks for your password again, and for the second factor if you use one. It stays open while you work in it and closes after an hour without activity. If that happens while you fill in a form, nothing is lost. Whoever logs in without a password, through another service for example, logs in again instead, and has to fill in such a form once more.
 
