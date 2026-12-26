@@ -2,7 +2,7 @@
 
 A theme sets the look of the whole forum: colours, fonts, corners, layout and CSS. It contains no programs and can't load anything from other sites.
 
-Two come with Denofy, each in blue and in green, both light and dark. Standard has the menu at the left, a plain header and plenty of room. It is in the folder `themes/modern/`. Classic, in `themes/classic/`, has a header in colour, the menu at the top and members in a column beside their posts. Under Admin, Themes you change between them with one click and add other themes. You can try those out first, which only you see. If you allow it there, members can choose their own.
+Two come with Denofy, each in blue and in green, both light and dark. Standard has the menu at the top, a plain header and plenty of room. It is in the folder `themes/modern/`. Classic, in `themes/classic/`, has a header in colour, the menu at the top and members in a column beside their posts. Under Admin, Themes you change between them with one click and add other themes. You can try those out first, which only you see. If you allow it there, members can choose their own.
 
 Small changes don't need a theme. Under Admin, Style you change colours, fonts, corners, logo and icon, and add your own CSS. “Download my style as a theme” makes one file of it for other forums.
 
