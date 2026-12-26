@@ -1,0 +1,41 @@
+# Builds the documentation, which also finds links that lead nowhere. See docs-site/README.md.
+name: Docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docs-site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - run: npm ci
+      - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docs-site/Dockerfile -t denofy-docs .
+      - name: Start it and open some pages
+        run: |
+          docker run -d --name docs -p 8080:8080 denofy-docs
+          for i in $(seq 20); do curl -fs http://127.0.0.1:8080/health && break; sleep 1; done
+          for page in / /guide/install /guide/plugin /guide/theme /reference/manual; do
+            curl -fsS "http://127.0.0.1:8080$page" | grep -q "Denofy Docs"
+          done
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nothing)" = 404 ]
