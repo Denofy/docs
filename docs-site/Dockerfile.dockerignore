@@ -1,0 +1,8 @@
+.git
+.claude
+.env
+data
+own
+**/node_modules
+**/build
+**/.docusaurus
