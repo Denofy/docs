@@ -71,6 +71,7 @@ export default {
         { title: "Guides", items: [{ label: "Install Denofy", to: "/guide/install" }, { label: "Create a plugin", to: "/guide/plugin" }, { label: "Create a theme", to: "/guide/theme" }] },
         { title: "Denofy", items: [{ label: "Website", href: "https://denofy.com" }, { label: "Forum", href: "https://forum.denofy.com" }, { label: "Changes", href: `${REPO}/blob/main/CHANGELOG.md` }] },
         { title: "Help", items: [{ label: "Report a problem", href: `${REPO}/issues` }, { label: "Report a vulnerability", href: `${REPO}/blob/main/SECURITY.md` }] },
+        { title: "Legal", items: [{ label: "Legal notice", href: "https://denofy.com/imprint" }, { label: "Privacy", href: "https://denofy.com/privacy" }] },
       ],
     },
     prism: { theme: themes.github, darkTheme: themes.vsDark, additionalLanguages: ["bash", "ini", "json", "nginx"] },
