@@ -233,6 +233,17 @@ The menu then has an entry **Plugins and themes**, which leads to the list at `/
 - Pictures for banners come from your files. Upload them under **My files** first.
 - **Use as the first page** shows the page to everyone who opens your site. The forums move to `/forums` and get their own entry in the menu. Members of groups that can't see the page still start with the forums.
 
+### Widgets
+
+Widgets are small boxes beside or below the content. **Admin → Widgets → New widget** shows all kinds. Drag one to its place, or press **Add**. Widgets that are there already can be dragged, too, also from beside to below the content. With a finger, take the dots at the left. The arrows do the same without a mouse.
+
+- **Kinds:** latest posts, topics (new, most replies or without a reply), highlights, next events, the community in numbers, team online, who is online, new members, a text of your own, and links. Extensions can add more. You can use a kind several times, for example the latest posts of two forums.
+- **Pages:** the overview of the forums, forums, and topics. Pages you put together yourself have blocks instead.
+- **Place:** beside or below the content. On small screens, and beside articles, galleries and downloads, everything stands below.
+- **Groups:** choose some, and only they see the widget, for example a greeting for guests. Administrators don't see it either unless their group is chosen.
+- Everyone only sees topics they may read. A widget without anything to show stays hidden.
+- Forums from before keep what they had beside the forums.
+
 ### Groups
 
 Everyone has one main group: Members, Moderators, Administrators or a team group of your own. It is set under **Members**. In addition, members can be in any number of other groups and have the rights of all of them.
@@ -301,7 +312,7 @@ A picture that lies elsewhere is loaded by every reader's browser from there, an
 
 **Admin → Texts of the interface** changes single words of the forum in every language, for example to call topics something else. Only full administrators can do that. Placeholders such as `{0}` have to stay. Your version survives updates, and an empty field brings the original back.
 
-**Admin → Layout** sets what stands beside the forums on the first page: latest posts, next events, the community in numbers, the team, who is online, newest members, in your order. **Admin → Style** sets how wide the pages are.
+What stands beside the forums is set under **Admin → Widgets**, see [Widgets](#widgets). **Admin → Style** sets how wide the pages are.
 
 ### Statistics
 
