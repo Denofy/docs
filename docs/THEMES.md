@@ -4,7 +4,7 @@ A theme sets the look of the whole forum: colours, fonts, corners, layout and CS
 
 Two come with Denofy, each in blue and in green, both light and dark. Standard has the menu at the top, a plain header and plenty of room. It is in the folder `themes/modern/`. Classic, in `themes/classic/`, has a header in colour, the menu at the top and members in a column beside their posts. Under Admin, Themes you change between them with one click and add other themes. You can try those out first, which only you see. If you allow it there, members can choose their own.
 
-A third one, of blocks and pixels, comes as an extension: switch on **Minecraft theme** under Admin, Extensions, then choose it under Admin, Themes. It is green like grass, and also comes in the colours of the Nether (red) and of the End (violet). It is not an official Minecraft product, and not approved by or associated with Mojang or Microsoft. Pictures and letters were drawn for Denofy.
+A third one, of blocks and pixels, comes as an extension: switch on **Minecraft** under Admin, Extensions, then choose it under Admin, Themes. It is green like grass, and also comes in the colours of the Nether (red) and of the End (violet). It is not an official Minecraft product, and not approved by or associated with Mojang or Microsoft. Pictures and letters were drawn for Denofy.
 
 Small changes don't need a theme. Under Admin, Style you change colours, fonts, corners, logo and icon, and add your own CSS. “Download my style as a theme” makes one file of it for other forums.
 
