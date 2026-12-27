@@ -81,3 +81,14 @@ SMTP_URL="smtp://user:password@mail.example.org:587" MAIL_FROM="forum@example.or
 - Many mail providers accept every email first and send a message back later if it can't be delivered. Denofy doesn't read those. They go to the sender address, so look into that mailbox now and then.
 - Members have to confirm their address before they can post. This also applies to existing accounts once you turn email on. Administrators are exempt, and you can switch it off in the admin area.
 - To try it without a mail server: `MAIL_DIR=data/mails npm start`. Without `SMTP_URL`, this counts before the administration, so a copy of your forum for trying things out sends nothing to your members.
+
+### How emails look
+
+Emails take their colours, header and corners from your forum. **Admin → Email design** changes that, with a preview in light and dark:
+
+- **Colours:** those of the forum, or two of your own. Colours that would be hard to read are made darker, or lighter in dark mode.
+- **Header:** plain, in colour or none, with your logo or the name. The logo comes from **Admin → Style** and has to be PNG, JPEG or WebP, because mail programs don't show SVG. They load it from your forum, with the same address for everybody, so it doesn't tell you who opened an email.
+- **Text at the end of every email:** for example who runs the forum. Addresses become links.
+- **Only text** sends emails without a design. With a design, the text is always part of the email, too, for programs that show nothing else.
+
+What the emails say is under **Admin → Texts of the interface**.
