@@ -9,7 +9,7 @@ These are set where the forum is started: as environment variables, with the ins
 | `SMTP_URL` | Mail server, if it isn't set up in the administration, see [Email](#email) | empty |
 | `MAIL_FROM` | Sender address, e.g. `forum@example.org` | empty |
 | `MAIL_DIR` | For development: write emails to this folder instead of sending them | empty |
-| `TRUST_PROXY` | `1` if your own proxy sets `X-Forwarded-For` | off |
+| `TRUST_PROXY` | `1` if your own proxy sets `X-Forwarded-For`. Cloudflare in front of it is recognised, see [INSTALL.md](INSTALL.md) | off |
 | `DATABASE_URL` | Where the database is, see [Database](#database) | none, has to be set |
 | `DATA_DIR` | Folder for uploads, backups and copies of pictures | `data/` |
 | `FILES_DIR` | Folder for uploaded files | `files/` in `DATA_DIR` |
