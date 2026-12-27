@@ -118,7 +118,7 @@ Choose what happened, and a prepared text, points and days are filled in. You ca
 1. Install the forum as described in [INSTALL.md](INSTALL.md). The first account you create is the administrator. The installer asks for it. Without the installer, create it right after the start, before you tell anybody the address. **First steps** then asks for the name, tries whether emails arrive, creates your first forums from suggestions and asks who may join. You can skip every step and find the guide in the menu later.
 2. **Admin → System** checks the server and names what is missing, such as the address of the forum or email. It also asks whether to look for new versions once a day.
 3. **Forums:** create a few categories and forums. Few forums with life in them are better than many empty ones.
-4. **Pages:** write rules, privacy policy and imprint. The texts to start with aren't legal advice.
+4. **Pages:** write terms of use, rules, privacy policy and imprint. The texts to start with aren't legal advice. New members agree to terms and rules, and confirm that they have read the privacy policy. If you change one of the three, tick **Ask existing members to agree**: until they do, they can read, but not write. Administrators are never asked.
 5. **Themes**, **Style** and **Layout:** choose a look, your colours and logo, the first page, menu and footer.
 6. **General:** decide who can sign up, and set a question that people in your field can answer and programs can't.
 7. Turn on two-factor login for yourself, then make it required for the team.

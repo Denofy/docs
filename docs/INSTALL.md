@@ -217,7 +217,7 @@ With `BASE_URL` starting with `https://`, Denofy tells browsers to use only HTTP
 
 - **Admin > System** shows what is still missing on the server.
 - **Two-factor login** for yourself, under Settings > Security. Then make it mandatory for the team.
-- **Admin > Pages:** rules, privacy policy and, depending on your country, an imprint. The starting texts help you, but are not legal advice.
+- **Admin > Pages:** terms of use, rules, privacy policy and, depending on your country, an imprint. The starting texts help you, but are not legal advice.
 - **Send a test email** in the admin area.
 - **Restore a backup once** on another machine, see [BACKUPS.md](BACKUPS.md). Only then do you know that it works.
 - **Against spam:** a question at sign-up and the review of links are in the admin area.
