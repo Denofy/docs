@@ -72,7 +72,7 @@ Under **Settings**:
 - **Name:** change it, if the administrators allow that. Your old name stays reserved for you, mentions of it still lead to you, and your profile shows it for a while
 - **Security:** two-factor login, passkeys, and all devices on which you are logged in
 - **API keys** for your own programs, see [CONNECTING.md](CONNECTING.md)
-- **Download data** gives you everything the forum has stored about you. **Delete account** removes your name, address and profile at once. Your posts stay without your name, or you have their text removed too.
+- **Download data** gives you everything the forum has stored about you. **Delete account** removes your name, address and profile at once. Your posts and private messages stay without your name, or you have their text removed too.
 
 ## Moderators
 
@@ -118,7 +118,7 @@ Choose what happened, and a prepared text, points and days are filled in. You ca
 1. Install the forum as described in [INSTALL.md](INSTALL.md). The first account you create is the administrator. The installer asks for it. Without the installer, create it right after the start, before you tell anybody the address. **First steps** then asks for the name, tries whether emails arrive, creates your first forums from suggestions and asks who may join. You can skip every step and find the guide in the menu later.
 2. **Admin → System** checks the server and names what is missing, such as the address of the forum or email. It also asks whether to look for new versions once a day.
 3. **Forums:** create a few categories and forums. Few forums with life in them are better than many empty ones.
-4. **Pages:** write terms of use, rules, privacy policy and imprint. The texts to start with aren't legal advice. New members agree to terms and rules, and confirm that they have read the privacy policy. If you change one of the three, tick **Ask existing members to agree**: until they do, they can read, but not write. Administrators are never asked.
+4. **Pages:** write terms of use, rules, privacy policy and imprint. The texts to start with are in English or German, follow your settings and aren't legal advice. If you change a setting later, check your privacy policy. New members agree to terms and rules, and confirm that they have read the privacy policy. If you change one of the three, tick **Ask existing members to agree**: until they do, they can read, but not write. Administrators are never asked.
 5. **Themes**, **Style** and **Layout:** choose a look, your colours and logo, the first page, menu and footer.
 6. **General:** decide who can sign up, and set a question that people in your field can answer and programs can't.
 7. Turn on two-factor login for yourself, then make it required for the team.
@@ -317,9 +317,21 @@ If somebody lost their second factor, or you locked yourself out, use the [comma
 
 Normally a topic has the beginning of the entry and a link to the source. Take over whole texts only if you may publish them. If a feed fails, the reason is on this page, and the forum tries again less and less often.
 
+### Stored data
+
+**Admin → Settings → Stored data** sets what goes by itself:
+
+- **Accounts nobody uses:** after one to five years without a visit. Members get an email 30 days before, and one visit keeps the account. Off at first
+- **Accounts that were never confirmed,** if nothing was written with them. Off at first
+- **Entries of the log:** after two years in new forums. Older forums keep them until you choose
+
+Both kinds of accounts are only deleted if the forum can send email. **Minimum age,** in the same settings, adds a box at sign-up. The forum keeps the yes, not a date of birth. Nobody checks whether it is true.
+
+Closed reports go after a year. What you should clarify as an operator is in [DATA-PROTECTION.md](DATA-PROTECTION.md).
+
 ### Pictures from other sites
 
-A picture that lies elsewhere is loaded by every reader's browser from there, and the other site learns their IP addresses. **Admin → Pictures** can change that: your server fetches each picture once and shows its own copy. This needs space and traffic, so it is off at first. You set how much space it may use; what nobody looks at goes after 30 days. The copies are in the folder `pictures` next to the database and don't belong in a backup.
+A picture that lies elsewhere is loaded by every reader's browser from there, and the other site learns their IP addresses. **Admin → Pictures** can change that: your server fetches each picture once and shows its own copy. New forums start with it. It needs space and traffic, so older forums have to turn it on themselves. You set how much space it may use; what nobody looks at goes after 30 days. The copies are in the folder `pictures` next to the database and don't belong in a backup.
 
 ### Words and layout
 

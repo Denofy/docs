@@ -32,6 +32,7 @@ You don't need to know anything about Denofy beforehand. For a plugin, some Java
 - [Manual](MANUAL.md) for members, moderators and administrators
 - [Server settings](SETTINGS.md) and [command line](COMMAND-LINE.md)
 - [Backups and updates](BACKUPS.md)
+- [Data protection](DATA-PROTECTION.md)
 - [Moving from another forum](IMPORT.md)
 
 Something is missing or wrong? Ask in the [forum](https://forum.denofy.com), or press **Edit this page** below any page.

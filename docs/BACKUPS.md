@@ -72,7 +72,9 @@ If you restore on a new machine, put your copy of the folder `files` in `DATA_DI
 
 Backups from before 0.10, which end in `.db`, can be restored in the same way.
 
-Accounts and posts that were deleted after the backup was made are back. If someone had asked for the deletion, delete them again.
+**Deleted accounts stay deleted.** Beside the backups lies `deleted-accounts.jsonl`. It says which accounts were deleted in the last year, by number and without names. At the next start, the forum deletes those again that the backup has brought back. Copy this file together with the backups. Without it, for example on a new machine, delete these accounts again yourself.
+
+Single posts and messages that were deleted after the backup was made are back. If someone had asked for the deletion, delete them again.
 
 ## Updating
 
