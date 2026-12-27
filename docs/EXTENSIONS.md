@@ -40,14 +40,14 @@ export default {
 
 `html` escapes every value you put in. Use `raw()` only for text that is safe already.
 
-These extensions come with Denofy:
+These extensions come with Denofy. They are marked **Official**, off until you switch them on, and updated together with the forum:
 
 | Extension | Shows |
 | --- | --- |
 | [word-filter](../extensions/word-filter/index.ts) | Changing texts before they are saved |
 | [info-box](../extensions/info-box/index.ts) | Settings and blocks |
 | [copy-code](../extensions/copy-code/index.ts) | Your own script and style sheet |
-| [plugin-page](../extensions/plugin-page/index.ts) | Pages of its own, tables, uploads and topics. See [Plugins and themes](MANUAL.md#plugins-and-themes) |
+| [plugin-page](../extensions/plugin-page/index.ts) | A large one: pages of its own, tables, uploads, topics, pages for administrators and statistics. It uses more of `src/` than this document promises, so take the small ones as a model. See [Plugins and themes](MANUAL.md#plugins-and-themes) |
 
 ## extension.json
 
@@ -193,6 +193,7 @@ api.widget("plant", {
 | `post.edited`, `topic.solved` | A post was changed, a solution was chosen |
 | `report.created` | A post was reported |
 | `user.registered` | There is a new member |
+| `file.downloaded` | Somebody downloaded a file of a version. Counts once a day per person, and never for its author |
 
 ## Texts
 
