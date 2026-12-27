@@ -8,7 +8,7 @@ import type { Config } from "@docusaurus/types";
 import type { Options, ThemeConfig } from "@docusaurus/preset-classic";
 import { themes } from "prism-react-renderer";
 
-const REPO = "https://github.com/Soup-97/Denofy";
+const REPO = "https://github.com/Denofy/Denofy";
 const root = resolve(__dirname, ".."), docs = join(root, "docs");
 const inDocs = (path: string) => !relative(docs, path).startsWith("..");
 
