@@ -383,4 +383,4 @@ How quickly questions are answered, how many remain without a reply, whether new
 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | What was checked, and what wasn't |
 | [PERFORMANCE.md](PERFORMANCE.md) | Measurements with a million posts |
 | [RELEASING.md](RELEASING.md) | Making new versions, for the owner of the project |
-| [CHANGELOG.md](../CHANGELOG.md) | What changed in each version |
+| [CHANGELOG.md](https://github.com/Denofy/Denofy/blob/main/CHANGELOG.md) | What changed in each version |

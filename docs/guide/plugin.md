@@ -148,5 +148,5 @@ Then switch it on under **Admin → Extensions**. To give it to others, share th
 ## Where to go from here
 
 - [Plugin reference](../EXTENSIONS.md): all functions, places on pages, events and kinds of settings
-- Three small plugins to read: [word-filter](../../extensions/word-filter/index.ts), [info-box](../../extensions/info-box/index.ts) and [copy-code](../../extensions/copy-code/index.ts). A larger one with pages and uploads: [plugin-page](../../extensions/plugin-page/index.ts)
+- Three small plugins to read: [word-filter](https://github.com/Denofy/Denofy/blob/main/extensions/word-filter/index.ts), [info-box](https://github.com/Denofy/Denofy/blob/main/extensions/info-box/index.ts) and [copy-code](https://github.com/Denofy/Denofy/blob/main/extensions/copy-code/index.ts). A larger one with pages and uploads: [plugin-page](https://github.com/Denofy/Denofy/blob/main/extensions/plugin-page/index.ts)
 - [Translating](../TRANSLATING.md) the texts of your plugin

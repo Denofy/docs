@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "description": "The documentation of Denofy as a website. The forum itself needs none of this",
+  "description": "The documentation of Denofy as a website",
   "engines": {
     "node": ">=22.20"
   },

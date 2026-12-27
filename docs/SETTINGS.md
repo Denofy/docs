@@ -21,10 +21,10 @@ These are set where the forum is started: as environment variables, with the ins
 | `BACKUP_DIR` | Folder for the daily backups, `off` for none | `backups/` in `DATA_DIR` |
 | `PRIVATE_NETWORK` | `1` lets webhooks, login services and feeds reach addresses on your internal network | off |
 | `GUEST_LIMIT` | Pages per minute for a visitor without an account, `0` for no limit | `120` |
-| `RELEASES_URL`, `RELEASE_KEY` | For your own releases, see [docs/RELEASING.md](RELEASING.md) | those of Denofy |
+| `RELEASES_URL`, `RELEASE_KEY` | For your own releases, see [RELEASING.md](RELEASING.md) | those of Denofy |
 | `NODE_ENV` | `production` disables sample data and enables caching | empty |
 
-For a real server, follow [docs/INSTALL.md](INSTALL.md): with the installer, with Docker, or by hand. Backups and updates are described in [docs/BACKUPS.md](BACKUPS.md).
+For a real server, follow [INSTALL.md](INSTALL.md): with the installer, with Docker, or by hand. Backups and updates are described in [BACKUPS.md](BACKUPS.md).
 
 ## Database
 

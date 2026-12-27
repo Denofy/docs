@@ -78,7 +78,7 @@ Single posts and messages that were deleted after the backup was made are back. 
 
 ## Updating
 
-Read [what has changed](../CHANGELOG.md) first. You can go from any version since 0.3 directly to the newest one. A test does this with every change: it updates a forum of each version, opens its pages and compares the database with a new one.
+Read [what has changed](https://github.com/Denofy/Denofy/blob/main/CHANGELOG.md) first. You can go from any version since 0.3 directly to the newest one. A test does this with every change: it updates a forum of each version, opens its pages and compares the database with a new one.
 
 ### In the administration
 

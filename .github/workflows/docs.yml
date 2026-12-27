@@ -1,4 +1,4 @@
-# Builds the documentation, which also finds links that lead nowhere. See docs-site/README.md.
+# Builds the documentation, which also finds links that lead nowhere.
 name: Docs
 on:
   push:
@@ -13,24 +13,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: docs-site
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: docs-site/package-lock.json
       - run: npm ci
       - run: npm run build
+      - uses: actions/checkout@v4
+        with:
+          repository: Denofy/Denofy
+          path: build/forum
+      - name: Links to the source code of the forum
+        run: |
+          grep -rhoE 'https://github.com/Denofy/Denofy/blob/main/[^)# ]+' docs | sort -u | sed 's|.*/blob/main/||' | while read -r file; do
+            [ -e "build/forum/$file" ] || { echo "$file doesn't exist in Denofy/Denofy"; exit 1; }
+          done
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f docs-site/Dockerfile -t denofy-docs .
+      - run: docker build -t denofy-docs .
       - name: Start it and open some pages
         run: |
           docker run -d --name docs -p 8080:8080 denofy-docs

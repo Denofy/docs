@@ -1,24 +1,11 @@
-/**
- * The documentation as a website. The texts are the Markdown files in docs/, which can be read on GitHub as well.
- * That is why nothing in them is special to Docusaurus: addresses and links to the source code are worked out here.
- */
-import { existsSync } from "node:fs";
-import { basename, dirname, join, relative, resolve } from "node:path";
+/** The documentation as a website. The texts are the Markdown files in docs/, which can be read on GitHub as well. */
+import { basename, dirname, join } from "node:path";
 import type { Config } from "@docusaurus/types";
 import type { Options, ThemeConfig } from "@docusaurus/preset-classic";
 import { themes } from "prism-react-renderer";
 
-const REPO = "https://github.com/Denofy/Denofy";
-const root = resolve(__dirname, ".."), docs = join(root, "docs");
-const inDocs = (path: string) => !relative(docs, path).startsWith("..");
-
-/** Links that lead out of docs/, such as ../CHANGELOG.md, go to GitHub. A link to a missing file stops the build. */
-const linksOut = (file: string, text: string) => text.replace(/\]\((\.\.\/[^)\s#]+)(#[^)\s]+)?\)/g, (all, to: string, hash = "") => {
-  const path = resolve(dirname(file), to);
-  if (inDocs(path)) return all;
-  if (!existsSync(path)) throw new Error(`${relative(root, file)} links to ${to}, which doesn't exist.`);
-  return `](${REPO}/blob/main/${relative(root, path)}${hash})`;
-});
+const REPO = "https://github.com/Denofy/Denofy", DOCS_REPO = "https://github.com/Denofy/docs";
+const docs = join(__dirname, "docs");
 
 export default {
   title: "Denofy Docs",
@@ -36,7 +23,6 @@ export default {
   markdown: {
     format: "detect", // .md is plain Markdown, so that {0} and <1> in the texts are not taken for code
     hooks: { onBrokenMarkdownLinks: "throw", onBrokenMarkdownImages: "throw" },
-    preprocessor: ({ filePath, fileContent }) => linksOut(filePath, fileContent),
     /** The files with names in capitals are the reference: /reference/install, /reference/themes and so on. */
     parseFrontMatter: async (file) => {
       const result = await file.defaultParseFrontMatter(file), name = basename(file.filePath, ".md");
@@ -45,13 +31,13 @@ export default {
     },
   },
   presets: [["classic", {
-    docs: { path: "../docs", routeBasePath: "/", sidebarPath: "./sidebars.ts", editUrl: ({ docPath }) => `${REPO}/edit/main/docs/${docPath}` },
+    docs: { path: "docs", routeBasePath: "/", sidebarPath: "./sidebars.ts", editUrl: ({ docPath }) => `${DOCS_REPO}/edit/main/docs/${docPath}` },
     blog: false,
     pages: false,
     theme: { customCss: "./src/css/custom.css" },
   } satisfies Options]],
   // The search index is part of the website. Nothing typed there leaves the browser.
-  themes: [["@easyops-cn/docusaurus-search-local", { docsDir: "../docs", docsRouteBasePath: "/", indexBlog: false, hashed: "filename", highlightSearchTermsOnTargetPage: true }]],
+  themes: [["@easyops-cn/docusaurus-search-local", { docsDir: "docs", docsRouteBasePath: "/", indexBlog: false, hashed: "filename", highlightSearchTermsOnTargetPage: true }]],
   themeConfig: {
     colorMode: { respectPrefersColorScheme: true },
     docs: { sidebar: { autoCollapseCategories: false } },

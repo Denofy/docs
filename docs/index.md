@@ -8,7 +8,7 @@ slug: /
 
 Denofy is forum software for communities that want to keep what they know. These pages show you how to run it and how to make it your own.
 
-**Denofy is in beta.** Try it out, but don't rely on it alone yet. The [roadmap](../ROADMAP.md) shows what is missing for 1.0.
+**Denofy is in beta.** Try it out, but don't rely on it alone yet. The [roadmap](https://github.com/Denofy/Denofy/blob/main/ROADMAP.md) shows what is missing for 1.0.
 
 ## Three guides to start with
 

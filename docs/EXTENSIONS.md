@@ -44,11 +44,11 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 
 | Extension | Shows |
 | --- | --- |
-| [word-filter](../extensions/word-filter/index.ts) | Changing texts before they are saved |
-| [info-box](../extensions/info-box/index.ts) | Settings and blocks |
-| [copy-code](../extensions/copy-code/index.ts) | Your own script and style sheet |
-| [minecraft](../extensions/minecraft/index.ts) | Bringing a theme along, with pictures and a font of its own, a widget, and regular work: the status of Minecraft servers |
-| [plugin-page](../extensions/plugin-page/index.ts) | A large one: pages of its own, tables, uploads, topics, pages for administrators and statistics. It uses more of `src/` than this document promises, so take the small ones as a model. See [Plugins and themes](MANUAL.md#plugins-and-themes) |
+| [word-filter](https://github.com/Denofy/Denofy/blob/main/extensions/word-filter/index.ts) | Changing texts before they are saved |
+| [info-box](https://github.com/Denofy/Denofy/blob/main/extensions/info-box/index.ts) | Settings and blocks |
+| [copy-code](https://github.com/Denofy/Denofy/blob/main/extensions/copy-code/index.ts) | Your own script and style sheet |
+| [minecraft](https://github.com/Denofy/Denofy/blob/main/extensions/minecraft/index.ts) | Bringing a theme along, with pictures and a font of its own, a widget, and regular work: the status of Minecraft servers |
+| [plugin-page](https://github.com/Denofy/Denofy/blob/main/extensions/plugin-page/index.ts) | A large one: pages of its own, tables, uploads, topics, pages for administrators and statistics. It uses more of `src/` than this document promises, so take the small ones as a model. See [Plugins and themes](MANUAL.md#plugins-and-themes) |
 
 ## extension.json
 
@@ -209,6 +209,6 @@ Write them in English and add `languages/de.json` with the English text as the k
 
 ## What stays the same
 
-Everything on this page keeps working as long as `denofy` stays at 1. A test compares it with [the list of promises](../tests/contract.json) at every change. New functions can be added at any time. If something has to be removed or work differently, the number goes up, and older extensions are refused with a clear message instead of failing somewhere.
+Everything on this page keeps working as long as `denofy` stays at 1. A test compares it with [the list of promises](https://github.com/Denofy/Denofy/blob/main/tests/contract.json) at every change. New functions can be added at any time. If something has to be removed or work differently, the number goes up, and older extensions are refused with a clear message instead of failing somewhere.
 
 Other files in `src/`, the names of CSS classes and the tables of the forum are not part of this promise.
