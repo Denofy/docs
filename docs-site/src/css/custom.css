@@ -32,3 +32,9 @@
 .markdown h1, .markdown h2, .markdown h3 { letter-spacing: -.02em; text-wrap: balance; }
 /* Links in a text are underlined, so that colour is not the only sign. */
 .markdown p a, .markdown li a, .markdown td a { text-decoration: underline; text-underline-offset: 3px; }
+/* The notice of src/theme/Root.tsx, like the one in the forum. */
+.cookie-notice { position: fixed; inset: auto auto max(16px, env(safe-area-inset-bottom)) 16px; z-index: 150; display: flex; gap: 16px; align-items: center; max-width: min(480px, calc(100vw - 32px)); padding: 14px 16px; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 12px; background: var(--ifm-background-surface-color); box-shadow: var(--ifm-global-shadow-md); font-size: .9rem; line-height: 1.5; }
+.cookie-notice p { margin: 0; }
+.cookie-notice button { flex: none; }
+[data-theme="dark"] .cookie-notice button { color: #0f1115; }
+@media print { .cookie-notice { display: none; } }

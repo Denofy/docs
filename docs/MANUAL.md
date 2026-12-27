@@ -271,7 +271,7 @@ Somebody can look after the design without seeing the members. Create a group, o
 
 | Page | What it is for |
 | --- | --- |
-| **General** | who can sign up, whether visitors can write a reply first, when the bin is emptied, how long new members are reviewed, after how many reports a post is hidden, how long posts can be changed, search engines and AI crawlers |
+| **General** | who can sign up, whether the notice about cookies is shown, whether visitors can write a reply first, when the bin is emptied, how long new members are reviewed, after how many reports a post is hidden, how long posts can be changed, search engines and AI crawlers |
 | **Rules** | words, links, email domains, names and address ranges that are reviewed or refused. They don't apply to the team |
 | **Warnings** | templates with a text and points, and the bans they lead to |
 | **Announcements** | short messages at the top: for everyone or some groups, on every page or only some, from a date, in four looks |
