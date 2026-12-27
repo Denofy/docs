@@ -70,7 +70,7 @@ What happens:
 
 If you restore on a new machine, put your copy of the folder `files` in `DATA_DIR`, too. On the same machine nothing has to be done: deleted files stay in `files/trash` for 35 days, as long as the oldest backup, and Denofy brings them back at the next start.
 
-Backups from before 1.1, which end in `.db`, can be restored in the same way.
+Backups from before 0.10, which end in `.db`, can be restored in the same way.
 
 Accounts and posts that were deleted after the backup was made are back. If someone had asked for the deletion, delete them again.
 

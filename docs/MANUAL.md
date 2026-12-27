@@ -139,7 +139,7 @@ Whoever can't read a forum can't write or moderate there either. The other lines
 | **No** | Not allowed through this group. Another group of the same member can still allow it |
 | **Never** | Not allowed, whatever other groups, forums or exceptions say. Only full administrators aren't held back |
 
-- **Follow** lets a forum take over what is set above it: first its own settings count, then those of the forum or category above, then what is set everywhere, then the standard. New forums do this. Forums from before version 1.1 stand on their own until you press **Follow**. The page of a category lists the forums that don't follow it, and **Let all follow** changes that for all of them. What is set in them stays.
+- **Follow** lets a forum take over what is set above it: first its own settings count, then those of the forum or category above, then what is set everywhere, then the standard. New forums do this. Forums from before version 0.10 stand on their own until you press **Follow**. The page of a category lists the forums that don't follow it, and **Let all follow** changes that for all of them. What is set in them stays.
 - **Start over here** removes what is set for groups in a forum and lets you choose again who can use it. With the first choice it follows the one above in everything.
 - **A new forum** asks who can use it: everybody, everybody with topics only from the team, only members, or only the team. Change the details afterwards.
 - The page of a forum lists who can read, write and moderate there.
