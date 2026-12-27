@@ -203,7 +203,7 @@ Two more kinds of areas, made in the same way. What members add there are their 
 - **Gallery:** every topic is an album with up to 100 pictures. The text is optional. Pictures can have captions, their order can be changed, and the first one stands for the album. Every picture has a page of its own.
 - **Downloads:** every topic is something to download. It has versions, each with files, a link, or both, and a text about what is new. The author adds one with **New version**, and everyone who follows the download hears about it. Older versions stay available until somebody deletes them.
 - **Ratings:** everyone except the author can give one to five stars together with a comment, once. Editing the comment changes the stars. Deleted comments don't count.
-- **Counting:** a download counts once a day per person, and not for its author.
+- **Counting:** a download counts once a day per person, but not for its author and not for known programs such as search engines or `curl`.
 - **Who may download:** everyone who can read the area. Untick **Guests may download** to keep files for members. For single groups, use **Download files of versions** on the page for permissions.
 - **Support topics:** choose a forum, and every new download gets a topic for questions there. Everybody who reads that forum sees the names of the downloads. In areas with private topics, no support topics are made.
 - Without JavaScript, upload the files under **My files** first, then tick them in the form.
@@ -225,7 +225,7 @@ The menu then has an entry **Plugins and themes**, which leads to the catalogue 
 - **Names:** every plugin and every theme exists once. Nobody can offer something else under a name that is taken.
 - **Authors** find everything under **My uploads**: visits, downloads and ratings over time, and buttons to edit, take offline or add a version. Withdrawing a version deletes its file.
 - **You** can recommend entries, take them offline and see the numbers of all of them under **Admin → Plugins and themes**. A theme can be added to your own forum with one click. Plugins never are: somebody has to put them on the server.
-- **Counting:** visits and downloads count once a day per person, without the author. Only the sums of a day are stored.
+- **Counting:** visits and downloads count once a day per person, without the author and known programs such as search engines or `curl`. Only the sums of a day are stored.
 - **Looking first:** with **Look at new plugins and versions before others see them** in the settings, they wait under **Moderation**. This is off at first. Approval for new members works as with every topic.
 - **Moderating:** removing the topic removes the entry, and restoring it brings it back.
 
