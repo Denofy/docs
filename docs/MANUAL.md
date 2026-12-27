@@ -47,7 +47,11 @@ If the forum has a calendar, it shows events by month or as a list. Say whether 
 
 **Leave conversation** ends it for you: you can't read it any more and get no new messages. The others keep what you wrote.
 
-### Levels
+### Levels and XP
+
+You gain XP for posts, new topics, reactions from others and replies that solve a topic of somebody else, and rise from level to level. The bar beside your posts shows how far it is to the next one. Levels are only for fun and allow nothing. Administrators can change the numbers or turn levels off.
+
+### Trust levels
 
 Nobody has to apply for these. They follow from what you do:
 
@@ -289,7 +293,7 @@ If spam comes in waves: turn on the question at sign-up, review the links of new
 
 ### Members
 
-**Members** finds people by name or email, changes the main group and creates links for new passwords. **Profile fields**, **Labels** and **Badges** shape profiles and topics. A badge has an icon, a shape and a colour, or a small picture of your own.
+**Members** finds people by name or email, changes the main group and creates links for new passwords. **Profile fields**, **Labels** and **Badges** shape profiles and topics. A badge has an icon, a shape and a colour, or a small picture of your own. Below the badges you find the ranks, and **Levels** with the XP for each kind of contribution and the switch that turns them off.
 
 **Change** next to a name gives a member another one. The page also lists earlier names. They stay reserved until you choose **Forget**. Under **General** you decide whether members may change their name themselves (off at first), how long they wait between two changes, and how long profiles show the old name. Every change is in the log.
 

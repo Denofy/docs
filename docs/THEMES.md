@@ -44,7 +44,7 @@ To share it, press “Download” in the gallery. That makes a single file, with
 | `denofy` | Version of this format, currently `1` |
 | `layout` | `side`: menu and forums at the side. `top`: menu in the header |
 | `header` | `plain`: like the panels. `color`: in the colour `bar`, with white text |
-| `posts` | Who wrote a post. `flow`: above the text. `column`: in a column beside it, with a large picture and the rank |
+| `posts` | Who wrote a post. `flow`: above the text. `column`: in a column beside it, with cover, large picture, rank and numbers |
 | `scheme` | `both`, or only `light` or `dark` |
 | `corners` | Radius in pixels, 0 to 32 |
 | `font`, `fontHeads` | `standard`, `system`, `classic`, `wide`, `book` or `round`, or empty for the default. Nothing is loaded, the fonts come from the device |
