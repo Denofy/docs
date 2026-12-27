@@ -207,6 +207,8 @@ server {
 
 `TRUST_PROXY=1` tells Denofy to believe the last address in `X-Forwarded-For`. Only set it if requests really go through your own proxy, and never make port 8000 reachable from outside. Otherwise anyone can pretend to have any address.
 
+**Cloudflare** in front of your proxy works without further settings: if the last address in `X-Forwarded-For` belongs to Cloudflare, Denofy takes the visitor's address from `CF-Connecting-IP`. In Cloudflare, set **SSL/TLS** to **Full (strict)** and turn **Email Address Obfuscation** off, because it changes the pages. Name Cloudflare in your privacy policy.
+
 If another service such as a CDN stands in front of your proxy, configure the proxy so that it passes on the visitor's real address. Otherwise all visitors share the CDN's address and its limits.
 
 With `BASE_URL` starting with `https://`, Denofy tells browsers to use only HTTPS for this domain for the next half year. If something else on the same domain still needs plain HTTP, for example on another port, move it first.
