@@ -61,7 +61,7 @@ Nobody has to apply for these. They follow from what you do:
 
 Under **Settings**:
 
-- picture, cover, profile, text size, light or dark, language, and a theme if the forum offers a choice
+- picture, cover, profile, signature, text size, light or dark, language, and a theme if the forum offers a choice
 - **Notifications:** for every kind of news, whether you hear about it here, by email or as a message on your device. There is also an optional weekly letter
 - news from the forum by email, if it offers them. You only get them if you tick the box, and one click in the email ends them
 - **Privacy:** who sees the details on your profile, who sees when you are online, and who may write private messages to you. The team always sees everything, and the page says what else can't be hidden
@@ -255,7 +255,7 @@ On the page of a group you decide how to get in: only through you, on request, f
 
 A new group starts with the rights of members, a new team group with those of moderators. Check the forums that should be different.
 
-Limits for files and the colour of names are set in the list of groups.
+Limits for files, the colour of names and the icon of a team group are set in the list of groups, under **Look and uploads**. Instead of a drawn icon, a team group can have a small picture of its own, such as a favicon.
 
 ### Limited administrators
 
@@ -284,7 +284,7 @@ If spam comes in waves: turn on the question at sign-up, review the links of new
 
 ### Members
 
-**Members** finds people by name or email, changes the main group and creates links for new passwords. **Profile fields**, **Labels** and **Badges** shape profiles and topics.
+**Members** finds people by name or email, changes the main group and creates links for new passwords. **Profile fields**, **Labels** and **Badges** shape profiles and topics. A badge has an icon, a shape and a colour, or a small picture of your own.
 
 **Change** next to a name gives a member another one. The page also lists earlier names. They stay reserved until you choose **Forget**. Under **General** you decide whether members may change their name themselves (off at first), how long they wait between two changes, and how long profiles show the old name. Every change is in the log.
 
