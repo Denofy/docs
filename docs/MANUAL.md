@@ -345,7 +345,7 @@ How quickly questions are answered, how many remain without a reply, whether new
 | --- | --- |
 | The forum doesn't start after an extension was installed | Start with `SAFE_MODE=1`, which leaves out all extensions, and switch it off |
 | Your own CSS hides everything | **Admin → Style** doesn't use it, so you can repair it there |
-| Emails don't arrive | **Admin → General** sends a test and shows the answer of the mail server |
+| Emails don't arrive | **Admin → General** sends a test and shows the answer of the mail server. If only some members get none, choose “Email doesn't arrive” under **Admin → Members**. The page of each one shows what their mail server said |
 | Pages fail | **Admin → System** lists errors with the time and place |
 | Numbers or search are wrong | `npm run denofy -- rebuild` |
 | An update didn't work | The old version is back. **Admin → System** says why and shows the log |

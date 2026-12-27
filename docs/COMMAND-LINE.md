@@ -30,6 +30,6 @@ Run `npm run denofy` without a command for the list. If you used the [installer]
 npm run denofy -- member:password Mara
 ```
 
-Passwords are asked for, never given in the command, because the history of your shell would keep them. In scripts, send them through standard input.
+Passwords are asked for, never given in the command, because the history of your shell would keep them. Nothing appears while you type. In scripts, send them through standard input.
 
 With the installer, there are also `sudo denofy restore [file]`, `log`, `start`, `stop` and `restart`.
