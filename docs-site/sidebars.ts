@@ -9,6 +9,7 @@ export default {
       { type: "doc", id: "INSTALL", label: "Installation in detail" },
       { type: "doc", id: "SETTINGS", label: "Server settings" },
       { type: "doc", id: "BACKUPS", label: "Backups and updates" },
+      { type: "doc", id: "DATA-PROTECTION", label: "Data protection" },
       { type: "doc", id: "COMMAND-LINE", label: "Command line" },
       { type: "doc", id: "IMPORT", label: "Moving from another forum" },
     ] },
