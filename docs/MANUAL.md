@@ -14,6 +14,7 @@ For everyone who uses, looks after or runs a forum with Denofy. The names in **b
 - **New** lists what you haven't read, **Unanswered** the topics without a reply, **Highlights** those in which many different people took part.
 - The forum remembers how far you have read in a topic, on every device you are logged in with.
 - Above a topic, **View** shows only the posts of its author, or a version for printing.
+- **Similar topics** below a topic lead to others about the same thing, and say which are solved.
 - **Follow** a topic, forum, label or member to hear about new things. Forums, labels and members can also be left out: their topics then disappear from your lists.
 - **Categories** on the first page fold up when you click their name, and stay that way in this browser. A small picture of yours in a list marks the topics you replied in.
 - **Light, dark or like the device:** the switch is at the bottom of every page, also for guests.
@@ -237,9 +238,10 @@ The menu then has an entry **Plugins and themes**, which leads to the list at `/
 
 Widgets are small boxes beside or below the content. **Admin → Widgets → New widget** shows all kinds. Drag one to its place, or press **Add**. Widgets that are there already can be dragged, too, also from beside to below the content. With a finger, take the dots at the left. The arrows do the same without a mouse.
 
-- **Kinds:** latest posts, topics (new, most replies or without a reply), trending topics, highlights, next events, the community in numbers, team online, who is online, new members, a text of your own, and links. Extensions can add more. You can use a kind several times, for example the latest posts of two forums.
+- **Kinds:** latest posts, topics (new, most replies or without a reply), trending topics, highlights, similar topics, next events, the community in numbers, team online, who is online, new members, a text of your own, and links. Extensions can add more. You can use a kind several times, for example the latest posts of two forums.
 - **Trending topics** are those in which most different people wrote or reacted in the last days. The fresher, the more it counts, and everyone counts once per topic. Highlights count people, too, but not how long ago it was.
 - **Pages:** the overview of the forums, forums, and topics. Pages you put together yourself have blocks instead.
+- **Similar topics** only appear in topics. Until you change the widgets, they stand below every topic. They are chosen by the words in the titles, and it can take ten minutes until a new topic is among them.
 - **Place:** beside or below the content. On small screens, and beside articles, galleries and downloads, everything stands below.
 - **Groups:** choose some, and only they see the widget, for example a greeting for guests. Administrators don't see it either unless their group is chosen.
 - Everyone only sees topics they may read. A widget without anything to show stays hidden.
