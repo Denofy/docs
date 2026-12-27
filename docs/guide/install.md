@@ -14,7 +14,7 @@ You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.20 or l
 **1. Get Denofy**
 
 ```bash
-git clone https://github.com/Soup-97/Denofy
+git clone https://github.com/Denofy/Denofy
 cd Denofy
 npm ci --omit=peer
 ```
@@ -64,7 +64,7 @@ You need:
 **1. Get Denofy on the server**
 
 ```bash
-git clone https://github.com/Soup-97/Denofy
+git clone https://github.com/Denofy/Denofy
 ```
 
 **2. Start the installer**
@@ -94,7 +94,7 @@ Go to your domain and log in. **First steps** helps you with the name, the first
 You need Docker with the Compose plugin. The questions are the same:
 
 ```bash
-git clone https://github.com/Soup-97/Denofy
+git clone https://github.com/Denofy/Denofy
 cd Denofy
 sh install.sh --docker
 ```

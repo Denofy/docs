@@ -7,7 +7,7 @@ Before you invite anyone, go through the [checklist](#before-you-open).
 ## With the installer
 
 ```bash
-git clone https://github.com/Soup-97/Denofy
+git clone https://github.com/Denofy/Denofy
 ```
 
 ```bash
@@ -48,7 +48,7 @@ Without `DATABASE_URL`, PostgreSQL is installed. Your account comes from the var
 **With a signed release** you don't need the source code. There is none yet. As soon as there is one, download the installer, read it, and run it. It checks the signature of everything it gets:
 
 ```bash
-curl -fsSLO https://github.com/Soup-97/Denofy/releases/latest/download/install.sh
+curl -fsSLO https://github.com/Denofy/Denofy/releases/latest/download/install.sh
 ```
 
 ```bash
@@ -59,7 +59,7 @@ less install.sh
 sudo sh install.sh
 ```
 
-In one line, if you trust the source and don't want to read it: `curl -fsSL https://github.com/Soup-97/Denofy/releases/latest/download/install.sh | sudo sh`
+In one line, if you trust the source and don't want to read it: `curl -fsSL https://github.com/Denofy/Denofy/releases/latest/download/install.sh | sudo sh`
 
 **Removing it:** `sudo sh /opt/denofy/current/uninstall.sh` removes the program and keeps your data and settings. Only with `--delete-data` are they deleted, too, together with the database that the installer created. One on another server stays.
 
