@@ -193,7 +193,7 @@ api.widget("plant", {
 | `post.edited`, `topic.solved` | A post was changed, a solution was chosen |
 | `report.created` | A post was reported |
 | `user.registered` | There is a new member |
-| `file.downloaded` | Somebody downloaded a file of a version. Counts once a day per person, and never for its author |
+| `file.downloaded` | Somebody downloaded a file of a version. Counts once a day per person, and never for its author or known programs |
 
 ## Texts
 
