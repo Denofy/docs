@@ -134,7 +134,7 @@ Copy the folder `my-plugin` to the server:
 | With the installer | `/opt/denofy/own/extensions/` | `sudo denofy restart` |
 | With Docker | `own/extensions/` beside `compose.yaml` | `docker compose restart forum` |
 
-Then switch it on under **Admin → Extensions**. To give it to others, share the folder, for example on GitHub.
+Then switch it on under **Admin → Extensions**. To give it to others, share the folder, for example on GitHub. If a forum has the page **Plugins and themes**, you can upload it there as a ZIP file.
 
 ## If something doesn't work
 
@@ -148,5 +148,5 @@ Then switch it on under **Admin → Extensions**. To give it to others, share th
 ## Where to go from here
 
 - [Plugin reference](../EXTENSIONS.md): all functions, places on pages, events and kinds of settings
-- Three small plugins to read: [word-filter](../../extensions/word-filter/index.ts), [info-box](../../extensions/info-box/index.ts) and [copy-code](../../extensions/copy-code/index.ts)
+- Three small plugins to read: [word-filter](../../extensions/word-filter/index.ts), [info-box](../../extensions/info-box/index.ts) and [copy-code](../../extensions/copy-code/index.ts). A larger one with pages and uploads: [plugin-page](../../extensions/plugin-page/index.ts)
 - [Translating](../TRANSLATING.md) the texts of your plugin

@@ -40,13 +40,14 @@ export default {
 
 `html` escapes every value you put in. Use `raw()` only for text that is safe already.
 
-Three small extensions come with Denofy:
+These extensions come with Denofy:
 
 | Extension | Shows |
 | --- | --- |
 | [word-filter](../extensions/word-filter/index.ts) | Changing texts before they are saved |
 | [info-box](../extensions/info-box/index.ts) | Settings and blocks |
 | [copy-code](../extensions/copy-code/index.ts) | Your own script and style sheet |
+| [plugin-page](../extensions/plugin-page/index.ts) | Pages of its own, tables, uploads and topics. See [Plugins and themes](MANUAL.md#plugins-and-themes) |
 
 ## extension.json
 
@@ -68,6 +69,10 @@ Three small extensions come with Denofy:
 | `filterText(fn)` | Change titles, posts, polls and messages before they are saved |
 | `check(fn)` | Refuse a post: return the reason, which the member sees |
 | `get(path, fn)`, `post(path, fn)` | Your own addresses. **Check permissions yourself** with `c.need()`, `c.needAdmin()`, `c.needTeam(…)` or `c.access.can(…)`. Forms are protected against forged requests |
+| `upload(c)` | Read a form with `enctype="multipart/form-data"`. Gives `text(name)` and `file` with `name` and `data`. See [Files and topics](#files-and-topics) |
+| `topic(c, { forum, title, text })` | Start a topic as the member who is here |
+| `reply(c, topicId, { text })` | Reply as the member who is here |
+| `versions(topicId)` | What can be downloaded in a topic, newest first. Check yourself who may see the topic |
 | `page(c, title, body)` | Show content as a page of the forum. Below `/admin/`, the menu of the administration stands beside it |
 | `nav(href, label)` | An entry in the main menu |
 | `admin(href, label)` | An entry in the menu of the administration, under “From extensions”. Use it for your own pages below `/admin/`. Only full administrators see it. Your page still has to call `c.needAdmin()` |
@@ -81,6 +86,27 @@ Three small extensions come with Denofy:
 | `stop(fn)` | Clean up when the extension is switched off. Everything registered through `api` ends by itself |
 
 Types of settings: `text`, `long`, `number` (with `min` and `max`), `yesno`, `choice` (with `choices`) and `forum`.
+
+## Files and topics
+
+`topic` and `reply` do the same as the forms of the forum: they check permissions, rules against spam and limits, and new members may have to wait for a moderator. If something is wrong, they throw an `HttpError` with the reason, and nothing is stored.
+
+```ts
+api.post("/songs/new", async (c) => {
+  const form = await api.upload(c);
+  if (!form.file) throw new HttpError(422, "Choose a file.");
+  const t = api.topic(c, { forum: Number(api.option("forum")), title: form.text("title"), text: form.text("body"), files: [form.file] });
+  return c.redirect(t.pending ? "/songs" : `/topic/${t.topicId}`);
+});
+```
+
+| Field | Meaning |
+| --- | --- |
+| `files` | List of files with `name` and `data`. They hang below the text, and whoever can read it can open them |
+| `version` | Makes the files a version to download, for example `"1.0"`. Downloads are counted. In a reply, only the author of the topic and moderators may do this |
+| `types` | Endings that are fine although the settings don't allow them, for example `["json"]`. Only for files you have checked. Programs and web pages are always refused |
+
+Both give `topicId`, `postId` and `pending`, which is true if a moderator has to approve it first. Areas for galleries and databases need more than a text, so `topic` refuses them. The questions of a forum are not asked.
 
 ## Tables and SQL
 
@@ -111,12 +137,14 @@ From `../../src/extension.ts`:
 | `html`, `raw` | Text for pages. `html` escapes every value, `raw` marks text that is safe already |
 | `tr` | Translate a text |
 | `render(markdown)` | Turn Markdown into safe HTML |
+| `plain(html)` | The text of finished HTML, for example for a list. `html` escapes it again |
+| `parseTheme(object)`, `themeFile(theme)` | Check a [theme](THEMES.md), or throw an error with the reason, and write it as a file |
 | `HttpError` | Stop with an error page: `throw new HttpError(404, "This doesn't exist.")` |
 | `field`, `select`, `editor`, `problem` | Parts of forms: a line of text, a choice, the editor for posts, the box with an error |
 | `avatar`, `userLink`, `when`, `icon` | A member's picture, a link to a member, a time, a symbol |
 | `API` | The version of this interface as a number |
 
-The types `Extension`, `Api`, `Ctx`, `Events`, `Slots` and `Setting` help your editor.
+The types `Extension`, `Api`, `Ctx`, `Events`, `Slots`, `Setting`, `Writing` and `Upload` help your editor.
 
 ## Places for blocks
 
