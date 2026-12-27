@@ -84,7 +84,7 @@ MAIL_FROM=forum@example.org
 
 `DB_PASSWORD` is for PostgreSQL, which runs in a container of its own that only the forum can reach. Set it once, before the first start. To use another server, add `DATABASE_URL`, see [Database](SETTINGS.md#database).
 
-Leave out the two mail lines if you don't have a mail server yet. Special characters in the password must be URL-encoded, for example `%40` for `@`. If the password then contains a `$`, put the whole value in single quotes. Then:
+Leave out the two mail lines if you don't have a mail server yet, or if you would rather set it up under **Admin → Email** later. Special characters in the password must be URL-encoded, for example `%40` for `@`. If the password then contains a `$`, put the whole value in single quotes. Then:
 
 ```bash
 docker compose up -d --build forum

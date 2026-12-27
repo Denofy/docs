@@ -281,6 +281,7 @@ Somebody can look after the design without seeing the members. Create a group, o
 | Page | What it is for |
 | --- | --- |
 | **General** | who can sign up, whether the notice about cookies is shown, whether visitors can write a reply first, when the bin is emptied, how long new members are reviewed, after how many reports a post is hidden, how long posts can be changed, search engines and AI crawlers |
+| **Email** under General | the mail server and the sender address, with a test. Only for full administrators, see [SETTINGS.md](SETTINGS.md#email) |
 | **Rules** | words, links, email domains, names and address ranges that are reviewed or refused. They don't apply to the team |
 | **Warnings** | templates with a text and points, and the bans they lead to |
 | **Announcements** | short messages at the top: for everyone or some groups, on every page or only some, from a date, in four looks |
@@ -349,7 +350,7 @@ How quickly questions are answered, how many remain without a reply, whether new
 | --- | --- |
 | The forum doesn't start after an extension was installed | Start with `SAFE_MODE=1`, which leaves out all extensions, and switch it off |
 | Your own CSS hides everything | **Admin → Style** doesn't use it, so you can repair it there |
-| Emails don't arrive | **Admin → General** sends a test and shows the answer of the mail server. If only some members get none, choose “Email doesn't arrive” under **Admin → Members**. The page of each one shows what their mail server said |
+| Emails don't arrive | **Admin → Email** sends a test and shows the answer of the mail server. If only some members get none, choose “Email doesn't arrive” under **Admin → Members**. The page of each one shows what their mail server said |
 | Pages fail | **Admin → System** lists errors with the time and place |
 | Numbers or search are wrong | `npm run denofy -- rebuild` |
 | An update didn't work | The old version is back. **Admin → System** says why and shows the log |

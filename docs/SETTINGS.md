@@ -6,7 +6,7 @@ These are set where the forum is started: as environment variables, with the ins
 | --- | --- | --- |
 | `PORT`, `HOST` | Address Denofy listens on | `8000`, `127.0.0.1` |
 | `BASE_URL` | Public address. With `https://`, cookies are only sent encrypted | empty |
-| `SMTP_URL` | Mail server, see [Email](#email) | empty |
+| `SMTP_URL` | Mail server, if it isn't set up in the administration, see [Email](#email) | empty |
 | `MAIL_FROM` | Sender address, e.g. `forum@example.org` | empty |
 | `MAIL_DIR` | For development: write emails to this folder instead of sending them | empty |
 | `TRUST_PROXY` | `1` if your own proxy sets `X-Forwarded-For` | off |
@@ -63,14 +63,21 @@ GRANT ALL ON denofy.* TO denofy@localhost;
 
 Email is optional. Without it, the forum works, but administrators have to hand out password reset links themselves.
 
+Set it up under **Admin → Email**: server name, encryption, user name, password and sender address, as your email provider gives them. **Test and save** sends an email to you first and saves nothing if that fails. It works at once, without a restart. Only full administrators can open this page. `BASE_URL` has to be set, because links in emails start with it.
+
+- The password is saved in the database, so it is in the backups, too. The administration never shows it again.
+- If you no longer get in because emails don't arrive, turn it off where the server runs and restart the forum: `npm run denofy -- settings smtpHost ""`
+
+Or set it where the forum is started. What is saved in the administration counts first:
+
 ```bash
 SMTP_URL="smtp://user:password@mail.example.org:587" MAIL_FROM="forum@example.org" BASE_URL="https://forum.example.org" npm start
 ```
 
 - `smtp://` uses STARTTLS (port 587), `smtps://` is encrypted from the start (port 465). Denofy refuses to send unencrypted, except to a mail server on the same machine.
-- Special characters in the user name or password must be URL-encoded, for example `%40` for `@`.
+- In `SMTP_URL`, special characters in the user name or password must be URL-encoded, for example `%40` for `@`.
 - Check the setup with the test email in the admin area. Emails that can't be delivered are retried for about 15 hours.
 - If a mail server refuses the address of a member, for example because the mailbox doesn't exist, the member sees a note on every page and you see how many there are under **Admin → Overview**. After refusals on three days in a row, the address only gets what its owner asks for, such as a link for a new password. As soon as one email is accepted, everything is as before. Refusals that are about your forum, such as a wrong login or a block list, don't count.
-- Many mail providers accept every email first and send a message back later if it can't be delivered. Denofy doesn't read those. They go to the address in `MAIL_FROM`, so look into that mailbox now and then.
+- Many mail providers accept every email first and send a message back later if it can't be delivered. Denofy doesn't read those. They go to the sender address, so look into that mailbox now and then.
 - Members have to confirm their address before they can post. This also applies to existing accounts once you turn email on. Administrators are exempt, and you can switch it off in the admin area.
-- To try it without a mail server: `MAIL_DIR=data/mails npm start`
+- To try it without a mail server: `MAIL_DIR=data/mails npm start`. Without `SMTP_URL`, this counts before the administration, so a copy of your forum for trying things out sends nothing to your members.
