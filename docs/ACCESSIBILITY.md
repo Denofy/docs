@@ -19,7 +19,7 @@ A script of our own opened 42 pages in the browser: 14 as a guest, 28 as an admi
 
 By hand, with the keyboard, on a topic page, also before the new design: the link that skips to the content, and the way through the buttons.
 
-By design: everything works without JavaScript, passwords and login codes can be pasted (3.3.8), notices and errors are announced (4.1.3), nothing moves on its own.
+By design: everything works without JavaScript, passwords and login codes can be pasted (3.3.8), notices and errors are announced (4.1.3), nothing moves on its own, except for the heading of a banner: it is deciphered once per visit, in about a second, and screen readers get the finished text. Whoever asks their device for reduced motion sees no animations (2.3.3). What can be pushed or dragged has a button, too (2.5.7).
 
 After the new look for 1.1, the tool [axe](https://github.com/dequelabs/axe-core) checked 53 pages, 1280 and 320 pixels wide, in light and dark, in blue and in green. It left one thing: under Moderation, the wide table of the team can be scrolled sideways on phones, but doesn't always get the focus. The walk with the Tab key was not repeated.
 
