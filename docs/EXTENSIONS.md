@@ -65,6 +65,7 @@ These extensions come with Denofy:
 | `settings(list)` | Questions for administrators. The forum builds the page and checks the answers |
 | `option(name)` | The current answer, always as text. Yes is `"1"` |
 | `block(place, fn, order?)` | Show something in a place of a page, see below. A lower `order` comes first |
+| `widget(name, widget)` | A kind of widget that administrators can place themselves, see [Widgets](#widgets) |
 | `on(event, fn)` | React to an event, see below |
 | `filterText(fn)` | Change titles, posts, polls and messages before they are saved |
 | `check(fn)` | Refuse a post: return the reason, which the member sees |
@@ -84,6 +85,8 @@ These extensions come with Denofy:
 | `load(key)`, `save(key, value)` | Remember something that isn't a setting |
 | `db` | The database. Its tables can change with any update; your own don't |
 | `stop(fn)` | Clean up when the extension is switched off. Everything registered through `api` ends by itself |
+
+In a `forum` setting, `none` is what the choice is called if no forum is chosen.
 
 Types of settings: `text`, `long`, `number` (with `min` and `max`), `yesno`, `choice` (with `choices`) and `forum`.
 
@@ -161,6 +164,24 @@ The types `Extension`, `Api`, `Ctx`, `Events`, `Slots`, `Setting`, `Writing` and
 | `member.bottom` | Profile | `member` |
 
 The function gets the request (`c`, with `c.user`) and the data. Return nothing to show nothing. On a page of posts, `post.bottom` runs for each of them, so keep it quick.
+
+## Widgets
+
+A block always stands in the same place. A widget is placed by the administrators, under **Admin → Widgets**: on which pages, in which order, for which groups, and as often as they like.
+
+```ts
+api.widget("plant", {
+  label: "Plant of the day",
+  description: "Shows one plant.",
+  settings: [{ name: "plant", label: "Plant", value: "Fern" }],
+  show: (c, option) => html`<p>${option("plant")}</p>`,
+});
+```
+
+- `settings` works like that of `api.settings`, but every widget has answers of its own. `option` reads them.
+- The forum draws the box and the heading. Return nothing to hide both.
+- Show only what `c.user` may see, for example with `c.access.can("view", forumId)`.
+- Keep the `name`. Widgets that are in use are found by it.
 
 ## Events
 
