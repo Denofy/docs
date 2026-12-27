@@ -11,7 +11,7 @@ function CookieNotice() {
   const close = () => { try { localStorage.setItem(KEY, "closed"); } catch { /* storage blocked */ } setOpen(false); };
   return (
     <section className="cookie-notice" aria-label="Cookies">
-      <p>These pages set no cookies and don't track you. Your browser only remembers your settings here, such as light or dark.</p>
+      <p>These pages set no cookies and don't track you. Your browser only remembers your settings here, such as light or dark. <a href="https://denofy.com/privacy">Privacy</a></p>
       <button type="button" className="button button--primary button--sm" onClick={close}>Got it</button>
     </section>
   );
