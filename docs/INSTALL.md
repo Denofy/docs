@@ -31,7 +31,7 @@ What it sets up:
 
 If there is no Node.js 22.20 or later, the installer gets the official one from nodejs.org, checks it, and keeps it in `/opt/denofy`. It doesn't touch a Node.js that is there already.
 
-Run the installer again to repair something. It never overwrites the database, uploads or settings. A forum you installed [by hand](#by-hand) in `/opt/denofy` is taken over: the old program moves to `/opt/denofy-by-hand`, data and settings stay. A forum with SQLite, from before 1.1, [moves to the database server](BACKUPS.md#from-sqlite-to-a-database-server).
+Run the installer again to repair something. It never overwrites the database, uploads or settings. A forum you installed [by hand](#by-hand) in `/opt/denofy` is taken over: the old program moves to `/opt/denofy-by-hand`, data and settings stay. A forum with SQLite, from before 0.10, [moves to the database server](BACKUPS.md#from-sqlite-to-a-database-server).
 
 The source code from git doesn't contain the two packages that talk to the databases. The installer gets them from npmjs.org and compares them with the checksums in `package-lock.json`. Signed releases contain them already.
 

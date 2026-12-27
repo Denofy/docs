@@ -13,7 +13,7 @@ These are set where the forum is started: as environment variables, with the ins
 | `DATABASE_URL` | Where the database is, see [Database](#database) | none, has to be set |
 | `DATA_DIR` | Folder for uploads, backups and copies of pictures | `data/` |
 | `FILES_DIR` | Folder for uploaded files | `files/` in `DATA_DIR` |
-| `FORUM_DB` | Only for forums from before 1.1: the old database file, which [moves by itself](BACKUPS.md#from-sqlite-to-a-database-server) | `forum.db` in `DATA_DIR` |
+| `FORUM_DB` | Only for forums from before 0.10: the old database file, which [moves by itself](BACKUPS.md#from-sqlite-to-a-database-server) | `forum.db` in `DATA_DIR` |
 | `FORUM_OWN` | Folder for your own `extensions/`, `themes/` and `languages/`. Updates leave it alone | `own/` |
 | `FORUM_EXTENSIONS` | Folder with extensions | `extensions/` |
 | `FORUM_THEMES` | Folder with themes | `themes/` |
