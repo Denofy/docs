@@ -47,6 +47,7 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 | [word-filter](../extensions/word-filter/index.ts) | Changing texts before they are saved |
 | [info-box](../extensions/info-box/index.ts) | Settings and blocks |
 | [copy-code](../extensions/copy-code/index.ts) | Your own script and style sheet |
+| [minecraft](../extensions/minecraft/index.ts) | Bringing a theme along, with pictures and a font of its own, a widget, and regular work: the status of Minecraft servers |
 | [plugin-page](../extensions/plugin-page/index.ts) | A large one: pages of its own, tables, uploads, topics, pages for administrators and statistics. It uses more of `src/` than this document promises, so take the small ones as a model. See [Plugins and themes](MANUAL.md#plugins-and-themes) |
 
 ## extension.json
