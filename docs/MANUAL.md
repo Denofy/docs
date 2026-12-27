@@ -235,7 +235,7 @@ The menu then has an entry **Plugins and themes**, which leads to the list at `/
 
 ### Widgets
 
-Widgets are small boxes beside or below the content. **Admin → Widgets → New widget** adds one, and the arrows or the mouse change the order.
+Widgets are small boxes beside or below the content. **Admin → Widgets → New widget** shows all kinds. Drag one to its place, or press **Add**. Widgets that are there already can be dragged, too, also from beside to below the content. With a finger, take the dots at the left. The arrows do the same without a mouse.
 
 - **Kinds:** latest posts, topics (new, most replies or without a reply), highlights, next events, the community in numbers, team online, who is online, new members, a text of your own, and links. Extensions can add more. You can use a kind several times, for example the latest posts of two forums.
 - **Pages:** the overview of the forums, forums, and topics. Pages you put together yourself have blocks instead.
