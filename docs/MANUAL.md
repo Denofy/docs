@@ -207,6 +207,24 @@ Two more kinds of areas, made in the same way. What members add there are their 
 - **Support topics:** choose a forum, and every new download gets a topic for questions there. Everybody who reads that forum sees the names of the downloads. In areas with private topics, no support topics are made.
 - Without JavaScript, upload the files under **My files** first, then tick them in the form.
 
+### Plugins and themes
+
+For forums about Denofy: a page where members share plugins and themes. It is an extension that comes along and is off at first.
+
+1. Open **Admin → Extensions** and switch on **Plugins and themes**.
+2. Choose a forum for plugins and one for themes. It can be the same one. Areas for articles, galleries or downloads don't work here.
+
+The menu then has an entry **Plugins and themes**, which leads to the list at `/plugins`.
+
+- **Uploading:** members press **Upload** and choose a file. The page reads name, version and description from it, checks it, and starts a topic in the right forum. It never runs any uploaded code.
+- **What fits:** a plugin is its folder as a ZIP file. A theme is a ZIP file, or the file from **Admin → Themes → Download**. Themes are always stored as the single file that every forum can add.
+- **New versions:** the author presses **New version** in the topic. It becomes a post there, and everyone who follows the topic hears about it.
+- **Who may upload:** everyone who may start topics and attach files in that forum. Who can read the forum also sees the list. The size limit is that of the group.
+- **Moderating:** what you remove in the forum also disappears from the page. New members may have to wait for approval, as with every topic.
+- **Names:** every plugin and every theme exists once. Nobody can offer something else under a name that is taken.
+
+> Nobody checks whether a plugin does harm, and the page says so. Remove dangerous ones like any other topic.
+
 ### Own pages
 
 **Admin → Pages → New page** puts a page together from blocks. Add, move and remove them, choose how wide each one is, and save. Until **Published** is ticked, only administrators see the page.
