@@ -3,7 +3,7 @@ import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 export default {
   docs: [
     { type: "doc", id: "index", label: "Start here" },
-    { type: "category", label: "Guides", collapsible: false, items: ["guide/install", "guide/plugin", "guide/theme"] },
+    { type: "category", label: "Guides", collapsible: false, items: ["guide/install", "guide/plugin", "guide/theme", "guide/assistants"] },
     { type: "category", label: "Running a forum", collapsible: false, items: [
       { type: "doc", id: "MANUAL", label: "Manual" },
       { type: "doc", id: "INSTALL", label: "Installation in detail" },

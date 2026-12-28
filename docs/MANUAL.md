@@ -81,6 +81,7 @@ Under **Settings**:
 - **Name:** change it, if the administrators allow that. Your old name stays reserved for you, mentions of it still lead to you, and your profile shows it for a while
 - **Security:** two-factor login, passkeys, and all devices on which you are logged in
 - **API keys** for your own programs, see [CONNECTING.md](CONNECTING.md)
+- **Security** also shows the sites, apps and [AI assistants](guide/assistants.md) that you have connected, and disconnects them
 - **Download data** gives you everything the forum has stored about you. **Delete account** removes your name, address and profile at once. Your posts and private messages stay without your name, or you have their text removed too.
 
 ## Moderators
@@ -369,7 +370,7 @@ How quickly questions are answered, how many remain without a reply, whether new
 
 ### Connecting and extending
 
-- **Logins:** accounts of other services log in here, or your wiki and shop use the accounts of the forum
+- **Logins:** accounts of other services log in here, or your wiki and shop use the accounts of the forum. This is also where you let members [connect AI assistants](guide/assistants.md) and other programs, and block single ones
 - **Webhooks:** tell a chat or your own program what happens
 - **Extensions:** add functions. They can do everything the server can, so only use code from people you trust
 - **Themes:** can't run programs. You can share your own as one file
