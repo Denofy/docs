@@ -1,0 +1,27 @@
+---
+title: Messages and calendar
+description: Private conversations and events.
+---
+
+# Messages and calendar
+
+Private conversations and events.
+
+![The list of conversations, with two unread ones](../images/messages.webp#gh-light-mode-only)![The list of conversations, with two unread ones](../images/messages-dark.webp#gh-dark-mode-only)
+
+## Private messages
+
+The envelope at the top leads to your conversations. In the forum, the team sees a message only if somebody reports it.
+
+- **Search in your messages** finds words in the subjects and messages of your own conversations. Quotes and a minus work as in the search of the forum.
+- **Edit** below your own message changes it, for as long as you can change your posts. Everybody in the conversation then sees “edited”.
+- **Delete** removes your own message for everybody, at any time and for good. “This message was deleted.” stays in its place.
+- **Add people** at the end of a conversation is there if you started it. Up to ten others can take part. They see only what is written from then on, and everybody sees whom you added.
+
+You can't add somebody who has left the conversation or doesn't accept messages from you. Messages from before the forum got these functions can be deleted, but not changed, and it can take a while until the search finds them.
+
+**Leave conversation** ends it for you: you can't read it any more and get no new messages. The others keep what you wrote.
+
+## Calendar
+
+If the forum has a calendar, it shows events by month or as a list. Say whether you will be there, and the forum reminds you the day before. Events can repeat, have a limited number of places and belong to a topic. **Save to my calendar** gives you a file that other calendars read. You can change or cancel what you added, also a single day of a repeated event.

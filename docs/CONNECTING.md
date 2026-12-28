@@ -8,7 +8,7 @@ The API has a version, which is part of its address: `/api/v1`. As long as it st
 
 ### Pictures
 
-Describe pictures for people who can't see them: `![What it shows](…)` in a text, and `captions` for an album, one for each of its `files` in the same order. A minus sign instead of a description marks a picture that is only decoration. If the forum [requires descriptions](MANUAL.md#descriptions-of-pictures), new pictures without one are refused with status 422.
+Describe pictures for people who can't see them: `![What it shows](…)` in a text, and `captions` for an album, one for each of its `files` in the same order. A minus sign instead of a description marks a picture that is only decoration. If the forum [requires descriptions](admin/pictures.md#descriptions-of-pictures), new pictures without one are refused with status 422.
 
 ## Apps that act for members
 
