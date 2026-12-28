@@ -37,13 +37,22 @@ For everyone who uses, looks after or runs a forum with Denofy. The names in **b
 - What you type is kept as a draft, also for your other devices, for 90 days.
 - In your own topic, **Mark as solution** shows others which reply helped. Some forums also let you vote for answers with the arrow below them. The best ones then come first; **By date** shows the usual order.
 - **Polls** can allow several answers up to a number, let people change their vote, show who voted for what, or keep the results back until somebody has voted. The poll says which of these apply before you vote.
-- **Report** tells the team about a post, a private message or an event in the calendar. For a message, the team sees only this one and not the rest of the conversation. If a moderator removed something of yours or warned you, you read the reason and can object once within half a year, even while banned.
+- **Report** tells the team about a post, a private message or an event in the calendar. For a message, the team sees only this one and not the rest of the conversation. It stays there as you reported it until the report is closed, even if the author changes or deletes it. If a moderator removed something of yours or warned you, you read the reason and can object once within half a year, even while banned.
 
 ### Calendar
 
 If the forum has a calendar, it shows events by month or as a list. Say whether you will be there, and the forum reminds you the day before. Events can repeat, have a limited number of places and belong to a topic. **Save to my calendar** gives you a file that other calendars read. You can change or cancel what you added, also a single day of a repeated event.
 
 ### Private messages
+
+The envelope at the top leads to your conversations. In the forum, the team sees a message only if somebody reports it.
+
+- **Search in your messages** finds words in the subjects and messages of your own conversations. Quotes and a minus work as in the search of the forum.
+- **Edit** below your own message changes it, for as long as you can change your posts. Everybody in the conversation then sees “edited”.
+- **Delete** removes your own message for everybody, at any time and for good. “This message was deleted.” stays in its place.
+- **Add people** at the end of a conversation is there if you started it. Up to ten others can take part. They see only what is written from then on, and everybody sees whom you added.
+
+You can't add somebody who has left the conversation or doesn't accept messages from you. Messages from before the forum got these functions can be deleted, but not changed, and it can take a while until the search finds them.
 
 **Leave conversation** ends it for you: you can't read it any more and get no new messages. The others keep what you wrote.
 
