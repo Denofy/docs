@@ -27,6 +27,7 @@ Whoever runs a forum is responsible for the data in it. In the EU, the GDPR appl
 - [ ] **Requests by members** need an answer within a month. Members can do most of it in their settings. Titles, and text in the posts of others such as quotes, have to be changed by hand
 - [ ] **Data breach:** decide beforehand who does what. If there is a risk for people, the authority has to know within 72 hours (Art. 33 GDPR), and with a high risk also the members (Art. 34 GDPR)
 - [ ] **Extensions and webhooks** can send data to others. Look at what they do before you switch them on, and name it in your privacy policy
+- [ ] **AI assistants and other programs:** if you let members connect them under **Admin → Logins**, say so in your privacy policy. What such a program reads, including posts of other members, reaches its provider, see [Connect an AI assistant](guide/assistants.md)
 - [ ] **After changing settings,** read your privacy policy again
 
 ## Reports of illegal content

@@ -10,6 +10,25 @@ The API has a version, which is part of its address: `/api/v1`. As long as it st
 
 Describe pictures for people who can't see them: `![What it shows](…)` in a text, and `captions` for an album, one for each of its `files` in the same order. A minus sign instead of a description marks a picture that is only decoration. If the forum [requires descriptions](MANUAL.md#descriptions-of-pictures), new pictures without one are refused with status 422.
 
+## Apps that act for members
+
+An app doesn't have to ask members for a key. It sends them to a page of the forum where they agree, with OAuth 2: code flow with PKCE (S256). All addresses are at `/.well-known/oauth-authorization-server`.
+
+An administrator adds the app under Admin, Logins and allows access to the API there. That is off for sites that only use the forum for their logins.
+
+- **Scopes** are `read`, `write` and `messages`. Members agree to private messages separately, so look at `scope` in the answer. Moderating needs a key.
+- **`resource`** says what the token is for: `https://forum.example/api/v1`, which is also the standard, or `https://forum.example/mcp`. A token for one doesn't work at the other.
+- **Access tokens** work for an hour. Each refresh token works once and brings a new pair. If a used one comes back, the connection ends. After 60 days without use it ends, too.
+- Apps without a secret ask the member at every new connection.
+
+### Programs nobody has added
+
+If the administration allows it, the client ID can be the https address of a JSON file in which the program describes itself (Client ID Metadata Document). It needs `client_id` with exactly this address, `client_name` and `redirect_uris`, and has to work without a secret (`"token_endpoint_auth_method": "none"`). The forum doesn't follow redirects, reads at most 20 KB and waits 5 seconds. For `http://localhost` and `http://127.0.0.1`, the port may differ from the one in the file.
+
+## AI assistants
+
+The address is `/mcp`. It speaks the Model Context Protocol in the versions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26, answers every request with JSON and keeps no sessions. Every tool uses the API, with the same checks and the same 120 requests a minute. [Connect an AI assistant](guide/assistants.md) shows how members and administrators use it.
+
 ## Webhooks
 
 Admin, Webhooks. Denofy calls an address when something happens, as JSON or as a message for Discord and Slack. Every call is signed:
