@@ -29,7 +29,7 @@ A **Mistake** stops it from working. A **Hint** is worth a look, but can be fine
 | Forms that never ask who is there | |
 | Files with passwords | |
 
-Not everything can be found that way. Try it yourself, too:
+Not everything can be found that way. [Tests](testing.md) find more, and run by themselves. Try it yourself, too:
 
 - as a guest, as an ordinary member, and as an administrator
 - in light and dark, and on a phone

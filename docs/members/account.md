@@ -18,6 +18,7 @@ Under **Settings**:
 - **What you have read:** if you show it, others see in private messages how far you have read, and you see it from those who show it, too. Off at first
 - **Name:** change it, if the administrators allow that. Your old name stays reserved for you, mentions of it still lead to you, and your profile shows it for a while
 - **Security:** two-factor login, passkeys, and all devices on which you are logged in
+- **Extensions:** choices for extra functions of this forum. Only there if an extension asks something
 - **API keys** for your own programs, see [CONNECTING.md](../CONNECTING.md)
 - **Security** also shows the sites, apps and [AI assistants](../guide/assistants.md) that you have connected, and disconnects them
 - **Download data** gives you everything the forum has stored about you. **Delete account** removes your name, address and profile at once. Your posts and private messages stay without your name, or you have their text removed too.

@@ -20,7 +20,8 @@ Run `npm run denofy` without a command for the list. If you used the [installer]
 | `language <code> [name]` | Create or update a translation, see [TRANSLATING.md](TRANSLATING.md) |
 | `extensions` | List all extensions |
 | `extension <folder> on\|off` | Switch an extension on or off with the next start |
-| `extension:new <folder> [--example name]` | Create an extension, see [EXTENSIONS.md](EXTENSIONS.md). Examples: `simple`, `page`, `widget`, `events`, `script` |
+| `extension:new <folder> [--example name]` | Create an extension, see [EXTENSIONS.md](EXTENSIONS.md). Examples: `simple`, `page`, `widget`, `events`, `member`, `script` |
+| `extension:test <folder>` | Run the tests of an extension in an empty forum, see [Test your plugin](guide/testing.md) |
 | `extension:check <folder>`, `theme:check <folder>` | Look for mistakes, see [Check, pack and share](guide/sharing.md) |
 | `extension:pack <folder>`, `theme:pack <folder>` | Make one file to share. With `--to folder`, it goes there |
 | `theme [name]` | List all themes, or choose one |

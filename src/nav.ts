@@ -68,6 +68,8 @@ export const BUILD: Group[] = [
     ["guide/plugin", "Create a plugin", "plug"],
     ["guide/plugin-page", "A page and a form", "pen"],
     ["guide/theme", "Create a theme", "palette"],
+    ["guide/debugging", "Finding mistakes", "search"],
+    ["guide/testing", "Test your plugin", "shield"],
     ["guide/sharing", "Check, pack and share", "check"],
     ["guide/assistants", "Connect an AI assistant", "chat"],
   ] },

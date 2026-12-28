@@ -47,6 +47,18 @@ api.block("home.bottom", () => html`<section class="panel box prose">${raw(rende
 
 `render` turns Markdown into safe HTML. Only because of that is `raw` fine here.
 
+### The newest topics of a forum
+
+```ts
+api.block("home.bottom", (c) => {
+  const list = api.topics(c, { forum: 3, sort: "new", limit: 5 });
+  return list.length > 0 && html`<section class="panel box"><h2>New in the workshop</h2>
+    <ul>${list.map((t) => html`<li><a href="/topic/${t.id}">${t.title}</a> · ${t.replies} replies</li>`)}</ul></section>`;
+});
+```
+
+`topics` only gives what this visitor may see. The number of a forum is in its address. To let administrators place such a box themselves, use a [widget](../EXTENSIONS.md#widgets).
+
 ## Ask administrators
 
 Every type of question in one list. `option` always returns text, so use `Number(…)` for numbers, and compare yes with `"1"`:
@@ -65,7 +77,35 @@ api.block("home.aside", (c) => (c.user || api.option("shown") === "1") && html`<
 
 Call `settings` once, with everything in it.
 
+## Ask members
+
+### A choice of their own
+
+```ts
+api.memberSettings([{ name: "quiet", label: "Hide the tip of the day", type: "yesno" }]);
+api.block("home.top", (c) => {
+  if (c.user && api.memberOption(c.user.id, "quiet") === "1") return;
+  return html`<p class="note">Tip: write the grain direction into your question.</p>`;
+});
+```
+
+Members find it in their settings under **Extensions**. The forum stores the answer, exports it and deletes it with the account.
+
+For something others see, begin with the example: `extension:new my-plugin --example member`.
+
 ## Pages
+
+### Only for some groups
+
+```ts
+api.settings([{ name: "who", label: "Who can open the workshop?", type: "groups", value: "3,4" }]);
+api.get("/workshop", (c) => {
+  if (!api.allowed(c, "who")) throw new HttpError(404, "This page doesn't exist.");
+  return api.page(c, "Workshop", html`<h1>Workshop</h1><p>Welcome!</p>`);
+});
+```
+
+404 instead of 403 also hides that the page exists. An entry from `api.nav` would show it to everybody, so better link to it where only these groups look.
 
 ### Only for the administration
 
@@ -134,6 +174,17 @@ api.on("post.removed", ({ postId, byId }) => {
 If your plugin keeps copies of posts, delete them here. Otherwise they stay readable although they were taken down.
 
 > You want to send new topics to Discord, Slack or a program of yours? That needs no plugin: **Admin → Webhooks** has [webhooks](../CONNECTING.md). They already know which forums are public.
+
+### When somebody is banned
+
+```ts
+api.on("user.banned", ({ userId, until }) => {
+  const u = api.about("member", userId);
+  console.log(`${u?.name} is banned ${until ? `until ${new Date(until).toISOString()}` : "for good"}`);
+});
+```
+
+There are also `user.unbanned`, `user.renamed` and `user.deleted`.
 
 ### Every hour
 

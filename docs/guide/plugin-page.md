@@ -106,7 +106,25 @@ api.post("/guestbook/:id/delete", (c) => {
 
 `:id` in the address becomes `c.id`. Whoever may not delete an entry gets the same answer as if it didn't exist. That way, nobody learns more than they should.
 
-## 7. Translate it
+## 7. Let administrators decide who
+
+Not every forum wants everybody to sign. One setting asks which groups may:
+
+```ts
+api.settings([{ name: "who", label: "Who may sign?", type: "groups", value: "2,3,4" }]);
+```
+
+The numbers are the groups that are ticked at first: 2 are members, 3 moderators, 4 administrators. Ask in both places, for the form and where it arrives:
+
+```ts
+${c.user && api.allowed(c, "who") && html`<form …>`}
+```
+
+```ts
+if (!api.allowed(c, "who")) throw new HttpError(403, "You can't sign here.");
+```
+
+## 8. Translate it
 
 Your texts are in English. `languages/de.json` has the German ones, with the English text as the key:
 
@@ -116,13 +134,15 @@ Your texts are in English. `languages/de.json` has the German ones, with the Eng
 
 Texts directly in `html` and those in `HttpError` and `c.redirect` are found by themselves. Everywhere else, write `tr("…")`.
 
-## 8. Look for mistakes
+## 9. Look for mistakes
 
 ```bash
 npm run denofy -- extension:check my-guestbook
 ```
 
 This names missing translations, forgotten permissions and more. See [Check, pack and share](sharing.md).
+
+The example also has tests, in `page.test.ts`. They sign, delete and look whether the wrong people are stopped. How to run them is in [Test your plugin](testing.md).
 
 ## Make it yours
 

@@ -145,6 +145,8 @@ Then switch it on under **Admin → Extensions**. To give it to others, see [Che
 | A change has no effect | Restart the forum. `npm run dev` does that by itself, `npm start` doesn't |
 | The forum is broken | Start it with `SAFE_MODE=1 npm start`. All plugins are off then, and you can switch yours off |
 
+More about this is in [Finding mistakes](debugging.md).
+
 ## Where to go from here
 
 - [A plugin with a page and a form](plugin-page.md): the next step, with a table and permissions
