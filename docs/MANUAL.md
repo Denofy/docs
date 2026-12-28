@@ -29,7 +29,8 @@ For everyone who uses, looks after or runs a forum with Denofy. The names in **b
 - In a forum with a lock, topics are private: only you and the team see yours.
 - While you write, you see the finished text. Use the buttons above it, or type Markdown: `**bold**`, `*italic*`, `> quote`, `- list`, `# heading` and `` `code` `` turn into the finished form at once. Ctrl+Z gives you the signs back.
 - **Markdown** above the text shows it with all signs, for everyone who prefers that. Your browser remembers the choice. **Preview** then shows the result.
-- Click a picture to describe it for people who can't see it. Click a table for more rows and columns, or a link to change its address.
+- Click a picture to describe it for people who can't see it, or tick **Only decoration** if it adds nothing to the text. In Markdown, the description stands between the brackets: `![What it shows](…)`, or `![-](…)` for decoration. The forum can [require descriptions](#descriptions-of-pictures).
+- Click a table for more rows and columns, or a link to change its address.
 - Type `@` and the start of a name, or `:` and two letters for an emoji, and choose with the arrow keys and Enter.
 - Mention somebody with `@name`. Select text in a post to quote only that part.
 - Images, videos (MP4 and WebM) and files can be dragged, pasted or chosen. Place, time and camera are removed from photos, and the place from MP4 videos. A click on a picture in a post shows it large; the arrow keys lead to the next one, Escape closes it.
@@ -229,7 +230,7 @@ What the team does with members doesn't belong to a forum: warn, ban, remove spa
 
 Two more kinds of areas, made in the same way. What members add there are their own files, so the limits per group count.
 
-- **Gallery:** every topic is an album with up to 100 pictures. The text is optional. Pictures can have captions, their order can be changed, and the first one stands for the album. Every picture has a page of its own.
+- **Gallery:** every topic is an album with up to 100 pictures. The text is optional. Pictures can have captions, which also describe them for people who can't see them, or be marked as **Only decoration**. Their order can be changed, and the first one stands for the album. Every picture has a page of its own.
 - **Downloads:** every topic is something to download. It has versions, each with files, a link, or both, and a text about what is new. The author adds one with **New version**, and everyone who follows the download hears about it. Older versions stay available until somebody deletes them.
 - **Ratings:** everyone except the author can give one to five stars together with a comment, once. Editing the comment changes the stars. Deleted comments don't count.
 - **Counting:** a download counts once a day per person, but not for its author and not for known programs such as search engines or `curl`.
@@ -353,6 +354,17 @@ Normally a topic has the beginning of the entry and a link to the source. Take o
 Both kinds of accounts are only deleted if the forum can send email. **Minimum age,** in the same settings, adds a box at sign-up. The forum keeps the yes, not a date of birth. Nobody checks whether it is true.
 
 Closed reports go after a year. What you should clarify as an operator is in [DATA-PROTECTION.md](DATA-PROTECTION.md).
+
+### Descriptions of pictures
+
+People who can't see a picture have its description read to them. Under **Admin → Settings → Posts** you choose whether descriptions are voluntary, as at first, or required. Whether you have to require them depends on who runs the forum and where.
+
+If they are required:
+
+- New pictures in posts, messages, events, own pages and albums need a description or the tick **Only decoration**. The name of a file, such as `IMG_1.jpg`, doesn't count. Without one, the forum says what is missing and keeps the text.
+- In the editor, a dashed frame marks pictures that still need one.
+- Pictures that are already there stay, also when their post is changed. Pictures in quotes are not checked.
+- Programs that use the [API](CONNECTING.md#api) have to send descriptions, too.
 
 ### Pictures from other sites
 
