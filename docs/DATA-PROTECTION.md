@@ -18,12 +18,13 @@ Whoever runs a forum is responsible for the data in it. In the EU, the GDPR appl
 - [ ] **Logs of the web server and the hosting provider:** they often contain IP addresses. Find out what is logged, set a time after which it is deleted, and write that in your privacy policy
 - [ ] **Records of processing activities** (Art. 30 GDPR): what data you process, why, who gets it and how long you keep it. A short table is often enough
 - [ ] **Minors:** if you rely on consent, younger children need that of their parents. The age is 16, and some countries have lowered it to as little as 13. You can ask for a minimum age at sign-up
+- [ ] **reCAPTCHA:** if you turn it on, data about everyone who signs up goes to Google. Clarify on what basis, and name it in your privacy policy. The calculation in the browser does without that
 - [ ] **Risks:** think about what could go wrong for your members, for example in a forum about health, and whether you need a data protection impact assessment (Art. 35 GDPR) or a data protection officer
 - [ ] **Who has access:** give team members only the rights they need, and ask them to use two-factor login
 
 ## While it is running
 
-- [ ] **Backups** contain personal data. Encrypt copies elsewhere, delete old ones, and copy `deleted-accounts.jsonl` with them, see [BACKUPS.md](BACKUPS.md)
+- [ ] **Backups** contain personal data. Encrypt copies elsewhere, delete old ones, and copy `deleted-accounts.jsonl` with them. Denofy can do [all of this by itself](BACKUPS.md#a-copy-in-another-place). Whoever stores the copies processes data for you
 - [ ] **Requests by members** need an answer within a month. Members can do most of it in their settings. Titles, and text in the posts of others such as quotes, have to be changed by hand
 - [ ] **Data breach:** decide beforehand who does what. If there is a risk for people, the authority has to know within 72 hours (Art. 33 GDPR), and with a high risk also the members (Art. 34 GDPR)
 - [ ] **Extensions and webhooks** can send data to others. Look at what they do before you switch them on, and name it in your privacy policy

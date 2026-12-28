@@ -18,10 +18,10 @@ The administration asks for your password again, and for the second factor if yo
 | Group | Pages | What for |
 | --- | --- | --- |
 | **General** | Overview, Settings, Email, First steps, Statistics | Name, language, who can sign up, mail server |
-| **Looks and pages** | Layout, Widgets, Themes, Style, Email design, Pages, Texts of the interface | Everything visitors see, and the legal texts |
-| **Forums** | Forums, Permissions, Labels, Reactions, Feeds | The structure, and who can do what in it |
-| **Members** | Members, Groups, Profile fields, Notifications, Messages, Badges | People, and what they can earn and join |
-| **Moderation** | Warnings, Rules, Announcements, Calendar | What the team works with. Open cases are under **Moderation** in the forum itself |
+| **Looks and pages** | Layout, Main menu, Widgets, Themes, Style, Email design, Pages, Texts of the interface | Everything visitors see, and the legal texts |
+| **Forums** | Forums, Permissions, Labels, Reactions, Feeds, Comments elsewhere | The structure, and who can do what in it |
+| **Members** | Members, Groups, Profile fields, Bot, Notifications, Messages, Badges | People, and what they can earn and join |
+| **Moderation** | Warnings, Prepared replies, Rules, Announcements, Calendar | What the team works with. Open cases are under **Moderation** in the forum itself |
 | **Technology** | Pictures, Logins, Webhooks, Extensions, Logs, System | Connections, errors, backups and updates. Only for full administrators |
 
 Extensions can add pages of their own at the end. [Limited administrators](groups.md#limited-administrators) only see their areas.

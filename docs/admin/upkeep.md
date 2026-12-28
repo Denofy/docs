@@ -12,7 +12,7 @@ What to do every day, week and month.
 ## Every day, every month
 
 - Daily: look at **Moderation**. Reports that wait drive people away.
-- Weekly: look at **System**, for errors and whether backups are made.
+- Weekly: look at **System**, for errors and whether backups are made and copied.
 - Monthly: update under **Admin → System**, see [BACKUPS.md](../BACKUPS.md#updating), and look at the statistics. Versions that close security holes shouldn't wait.
 
 ## Statistics

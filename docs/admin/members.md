@@ -19,6 +19,20 @@ Accounts, names, badges and messages to everyone.
 
 If somebody lost their second factor, or you locked yourself out, use the [command line](../COMMAND-LINE.md): `member:reset-2fa`, `member:password`.
 
+## The bot
+
+**Admin → Bot** sets up an account that writes by itself. It is off at first, is marked as a bot everywhere, and nobody can log in to it. It follows fixed rules and sends nothing to other companies. Give it a name that doesn't sound like a person, and turn on what you need:
+
+| What | When |
+| --- | --- |
+| **Welcome** | a private message right after somebody signed up, or after the first post |
+| **Tour** | three small steps by private message: quoting, mentioning, formatting. The bot sees whether a step worked. Members start it themselves and end it with the word `stop` |
+| **Reminder** | for members who haven't written after 3 to 30 days |
+| **Trust level** | congratulations on a new one |
+| **Topics without an answer** | a reply after 12 to 72 hours. The topic still counts as unanswered |
+
+You can write every text yourself, with `{name}` and `{forum}` in it. If you leave a field empty, members get the usual text in their own language. What you turn on only counts for new members and topics from then on. Members can turn off the bot's messages.
+
 ## Messages to members
 
 **Admin → Messages** writes to all members or to some: by group, last visit, time since joining and number of posts. After writing you see how many get it, and can send a test to yourself. Nothing leaves before you press **Send**.

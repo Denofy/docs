@@ -15,6 +15,7 @@ Under **Settings**:
 - **Notifications:** for every kind of news, whether you hear about it here, by email or as a message on your device. There is also an optional weekly letter
 - news from the forum by email, if it offers them. You only get them if you tick the box, and one click in the email ends them
 - **Privacy:** who sees the details on your profile, who sees when you are online, and who may write private messages to you. The team always sees everything, and the page says what else can't be hidden
+- **What you have read:** if you show it, others see in private messages how far you have read, and you see it from those who show it, too. Off at first
 - **Name:** change it, if the administrators allow that. Your old name stays reserved for you, mentions of it still lead to you, and your profile shows it for a while
 - **Security:** two-factor login, passkeys, and all devices on which you are logged in
 - **API keys** for your own programs, see [CONNECTING.md](../CONNECTING.md)

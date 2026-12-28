@@ -13,10 +13,22 @@ Settings that keep a forum tidy.
 | **Email** under General | the mail server and the sender address, with a test. Only for full administrators, see [SETTINGS.md](../SETTINGS.md#email) |
 | **Rules** | words, links, email domains, names and address ranges that are reviewed or refused. They don't apply to the team |
 | **Warnings** | templates with a text and points, and the bans they lead to. Moderators can also use the texts when they remove a post |
+| **Prepared replies** | texts the whole team can insert into posts and messages with one click |
 | **Announcements** | short messages at the top: for everyone or some groups, on every page or only some, from a date, in four looks |
 | **Reactions** | signs and names of the reactions, their order, and which are offered |
 | **Calendar** | who sees the calendar and who can add events, and the time zone. Off at first |
 | **Logs** under Technology | actions of the team, failed logins, waiting emails, errors. Failed logins are kept for 30 days, without IP addresses |
 | **Log** under Moderation | everything the team has done |
+
+## At sign-up
+
+**Admin → Settings → Joining** has a question that everybody has to answer. Two things can take its place, both off at first:
+
+- **The browser does a small calculation.** It takes about a second and asks no other company. It slows programs down, but doesn't stop all of them.
+- **reCAPTCHA** by Google, with your own keys. Data about everyone who signs up then goes to Google. It is loaded on no other page.
+
+Both need a question as well, for everyone without JavaScript, and in case the calculation or Google doesn't answer.
+
+## If spam comes in waves
 
 If spam comes in waves: turn on the question at sign-up, review the links of new members, and use **Remove as spam**. Asking stopforumspam.com helps too, but sends the address of everyone who signs up to another service.
