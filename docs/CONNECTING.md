@@ -6,6 +6,10 @@ Every forum has its own documentation at `/developers`, and a description for to
 
 The API has a version, which is part of its address: `/api/v1`. As long as it stays at 1, no call, field or answer goes away or changes its type. New ones can be added at any time, so ignore what you don't know. The same holds for the events and contents of webhooks. A test compares both with [the list of promises](https://github.com/Denofy/Denofy/blob/main/tests/contract.json) at every change.
 
+### Pictures
+
+Describe pictures for people who can't see them: `![What it shows](…)` in a text, and `captions` for an album, one for each of its `files` in the same order. A minus sign instead of a description marks a picture that is only decoration. If the forum [requires descriptions](MANUAL.md#descriptions-of-pictures), new pictures without one are refused with status 422.
+
 ## Webhooks
 
 Admin, Webhooks. Denofy calls an address when something happens, as JSON or as a message for Discord and Slack. Every call is signed:
