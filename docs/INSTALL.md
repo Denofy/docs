@@ -226,6 +226,10 @@ With `BASE_URL` starting with `https://`, Denofy tells browsers to use only HTTP
 
 `/health` answers with status 200 and `{"ok":true}` when the forum and its database work, also during maintenance. Point your monitoring service there.
 
+## The catalogue
+
+Under **Admin → Extensions** and **Admin → Themes**, you can have the forum fetch the list of plugins and themes from [forum.denofy.com](https://forum.denofy.com/plugins), when you press the button or once a day. It then tells administrators about new versions. That server sees the address of yours. Nothing else is sent, not even which extensions you use. `CATALOGUE_URL=off` removes this altogether, and another address uses the catalogue of another forum.
+
 ## Limits for visitors
 
 Visitors without an account can open 120 pages per minute (`GUEST_LIMIT`). IPv6 addresses are counted per /64 network. When the server can't keep up, members are served first, and guests are asked to come back in a minute. Programs that collect text for AI training are refused by name; you can change that and add more names in the admin area. This stops programs that say who they are. Those that pretend to be a normal browser and use many addresses are only slowed down.

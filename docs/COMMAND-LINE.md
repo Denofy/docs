@@ -32,4 +32,4 @@ npm run denofy -- member:password Mara
 
 Passwords are asked for, never given in the command, because the history of your shell would keep them. Nothing appears while you type. In scripts, send them through standard input.
 
-With the installer, there are also `sudo denofy restore [file]`, `log`, `start`, `stop` and `restart`.
+With the installer, there are also `sudo denofy restore [file]`, [`fetch-copy`](BACKUPS.md#a-copy-in-another-place), `log`, `start`, `stop` and `restart`.

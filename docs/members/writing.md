@@ -21,7 +21,7 @@ Topics, replies, pictures, polls and drafts.
 - Click a picture to describe it for people who can't see it, or tick **Only decoration** if it adds nothing to the text. In Markdown, the description stands between the brackets: `![What it shows](…)`, or `![-](…)` for decoration. The forum can [require descriptions](../admin/pictures.md#descriptions-of-pictures).
 - Click a table for more rows and columns, or a link to change its address.
 - Type `@` and the start of a name, or `:` and two letters for an emoji, and choose with the arrow keys and Enter.
-- Mention somebody with `@name`. Select text in a post to quote only that part.
+- Mention somebody with `@name`. Select text in a post to quote only that part. Some groups can be mentioned, too: `@` and the name of the group, with `-` instead of spaces.
 - Images, videos (MP4 and WebM) and files can be dragged, pasted or chosen. Place, time and camera are removed from photos, and the place from MP4 videos. A click on a picture in a post shows it large; the arrow keys lead to the next one, Escape closes it.
 
 ## Without an account, and drafts

@@ -11,11 +11,17 @@ What you may do depends on the forum: rights are set for each group and forum, a
 
 ## Tools for a topic
 
-**Moderate** above a topic lets you pin, lock, move and merge it, set slow mode, or remove it. **Choose posts** marks several posts, to split them off into a topic of their own or remove them together. Lists of topics can be handled the same way.
+**Moderate** above a topic lets you pin, lock, move and merge it, set slow mode, or remove it. **Lock later** locks it at a time you choose, or when nobody has replied for a while. **Choose posts** marks several posts, to split them off into a topic of their own or remove them together. Lists of topics can be handled the same way.
 
 **Stop replies by a member** is for somebody who can't leave one topic alone. They can still read it, write everywhere else and change their old posts there. They get your reason and can object. A note above the topic reminds the team, and you can lift it at any time.
 
 Topics from a forum with private topics stay private when you move them to a forum of the same kind. If others could read them at the new place, you have to tick a box first.
+
+**Notes for the team** stand above a topic, and only moderators of this forum see them. Use them for what the next one should know. Members don't learn about them.
+
+## Prepared replies
+
+For what the team writes again and again, there is a list above the text field: choose a reply, press **Insert**, and change it before sending. Administrators write these texts under **Admin → Prepared replies**.
 
 ## Single posts
 

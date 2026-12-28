@@ -18,7 +18,7 @@ It is in beta. Try it out, but don't rely on it alone yet, and keep [backups](BA
 
 ### Which languages does it speak?
 
-English and German come along. You can [add others](TRANSLATING.md) with one file.
+English, German, French and Spanish come along. You can [add others](TRANSLATING.md) with one file.
 
 ### Is forum.denofy.com the same as Denofy?
 
@@ -36,7 +36,7 @@ PostgreSQL, MySQL and MariaDB, see [Server settings](SETTINGS.md#database).
 
 ### Can I bring my old forum?
 
-Yes, from phpBB, MyBB, Flarum, XenForo and Discourse, with members, topics, posts and most passwords. [Moving from another forum](IMPORT.md) says what comes along and what doesn't.
+Yes, from phpBB, MyBB, Flarum, XenForo, Discourse, WoltLab, Simple Machines and vBulletin, with members, topics, posts, private messages and most passwords. [Moving from another forum](IMPORT.md) says what comes along and what doesn't.
 
 ### Do I need a mail server?
 
@@ -58,7 +58,7 @@ Under **Admin → Members**, change the main group. For a single forum, use an [
 
 ### What helps against spam?
 
-A question at sign-up, a review of links from new members, and **Remove as spam**. All of it is under [Rules against spam and trouble](admin/order.md).
+A question or a small calculation at sign-up, a review of links from new members, and **Remove as spam**. All of it is under [Rules against spam and trouble](admin/order.md).
 
 ### How do I update?
 

@@ -17,6 +17,10 @@ On the page of a group you decide how to get in: only through you, on request, f
 
 A new group starts with the rights of members, a new team group with those of moderators. Check the forums that should be different.
 
+**Who may mention this group** lets nobody, the team, its members or everyone write `@name-of-the-group`. Everybody in it is then notified, if they may read the post. Off at first.
+
+Members who log in with another service can get their groups from there, see [Groups from a login service](extending.md#groups-from-a-login-service).
+
 Limits for files, the colour of names and the icon of a team group are set in the list of groups, under **Look and uploads**. Instead of a drawn icon, a team group can have a small picture of its own, such as a favicon.
 
 ## Limited administrators

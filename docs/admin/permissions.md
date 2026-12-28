@@ -26,6 +26,7 @@ Whoever can't read a forum can't write or moderate there either. The other lines
 - The page of a forum lists who can read, write and moderate there.
 - Without any settings, a forum can be read by everyone, and all members can write.
 - If a group can't read a forum, nothing of it appears anywhere: not in search, lists, feeds, notifications or the API.
+- Forums can stand inside others, up to five levels deep.
 - A subforum is only visible to those who see the forum above it.
 - Hints, voting and a symbol are set on the page of the forum as well.
 - **Questions** for new topics can be a text, a number, a choice, several choices or a box to tick, each required or not. **Change the questions** opens a page of its own for them.

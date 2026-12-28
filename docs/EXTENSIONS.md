@@ -7,7 +7,7 @@ own/extensions/my-extension/
   extension.json     who it is
   index.ts           what it does
   public/            files for browsers: styles, scripts, pictures (optional)
-  languages/de.json  translations of its texts (optional)
+  languages/de.json  translations of its texts (optional), the same for fr.json, es.json …
 ```
 
 Start with `npm run denofy -- extension:new my-extension`, then switch it on under Admin, Extensions. No restart is needed. After changing the code, restart the forum.

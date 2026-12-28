@@ -20,8 +20,14 @@ The envelope at the top leads to your conversations. In the forum, the team sees
 
 You can't add somebody who has left the conversation or doesn't accept messages from you. Messages from before the forum got these functions can be deleted, but not changed, and it can take a while until the search finds them.
 
+**React** below a message works as below posts. If you turn on **Show in private messages what I have read** in your settings, you see who has read the last messages, but only from those who show it, too.
+
+If the forum has a **bot**, it may write to you: a welcome, a short tour, a reminder. It is marked as a bot. You can turn its messages off under **Notifications**.
+
 **Leave conversation** ends it for you: you can't read it any more and get no new messages. The others keep what you wrote.
 
 ## Calendar
 
 If the forum has a calendar, it shows events by month or as a list. Say whether you will be there, and the forum reminds you the day before. Events can repeat, have a limited number of places and belong to a topic. **Save to my calendar** gives you a file that other calendars read. You can change or cancel what you added, also a single day of a repeated event.
+
+**Your calendar address** lets the calendar on your phone or computer follow the one of the forum, so that new events appear there by themselves. Keep the address to yourself: whoever knows it can read the calendar without logging in. You can get a new one at any time, and the old one then stops working.

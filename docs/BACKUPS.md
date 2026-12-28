@@ -8,7 +8,7 @@ Denofy makes a backup of the database every day while it is running, and checks 
 
 **The uploaded files are not in these backups.** Copy the folder `files` yourself, after the database backup. Files never change once they are there, so tools like `rsync` only transfer what is new. Without the folder, everything works after a restore except pictures and attachments.
 
-**Copy both to another machine.** If the disk breaks, backups on the same disk are gone, too. Any tool will do, for example `rsync` once a night. The files contain personal data, email addresses, password hashes and the secrets below, so store them encrypted or in a place only you can reach.
+**Copy both to another machine.** If the disk breaks, backups on the same disk are gone, too. Denofy can do that [by itself](#a-copy-in-another-place). Any other tool will do, for example `rsync` once a night. The files contain personal data, email addresses, password hashes and the secrets below, so store them encrypted or in a place only you can reach.
 
 **Backups contain secrets that can be read.** Passwords, sessions, recovery codes and API keys are only stored as hashes. But the forum has to read some secrets again, so they are in the database and in every backup as they are:
 
@@ -31,6 +31,41 @@ To make one by hand, use **Admin > System** or the command line. The forum can k
 A backup is one compressed file of plain text, `forum-….jsonl.gz`. It fits every database Denofy supports, so it is also the way from one to another: make a backup, set the new `DATABASE_URL`, restore. It contains the tables of the forum and of its extensions, nothing else that is in the same database. The words for the search are left out and built anew.
 
 Tools of the database such as `pg_dump` and `mysqldump` work as well, but Denofy can't check or restore their files.
+
+## A copy in another place
+
+Denofy can copy every backup to another place, together with the uploaded files. Everything is encrypted before it leaves the server. Add two [settings](SETTINGS.md) and restart the forum:
+
+```ini
+BACKUP_COPY=https://name:password@cloud.example/remote.php/dav/files/name/forum/
+BACKUP_COPY_KEY=a long password that you also keep somewhere else
+```
+
+| Place | `BACKUP_COPY` |
+| --- | --- |
+| A folder, for example on another disk | `/mnt/backup/forum`. The user the forum runs as must be allowed to write there |
+| WebDAV, for example Nextcloud | `https://name:password@host/folder/`. The folder has to exist |
+| Storage that speaks S3 | `s3://key:secret@host/bucket/folder?region=eu-central-1` |
+
+Write special characters in names and passwords as in web addresses, for example `%40` for `@` and `%2F` for `/`.
+
+**Keep the password from `BACKUP_COPY_KEY` somewhere else, too.** It needs at least 16 characters. Without it, nobody can read the copies, not even you.
+
+The copy is made after each daily backup. **Admin → System** shows when the last one was made, and has a button to make one now. If it fails, the reason is in the list of errors on the same page, and after two days the checks there warn, too. The other place keeps the same backups as the forum, and older ones are removed there as well.
+
+Not included are your own extensions, themes and languages, the settings of the server, and the copies of pictures from other sites. With S3, a single file can have up to 5 GB.
+
+### Getting it back
+
+On a new machine, install Denofy, set the same `BACKUP_COPY` and `BACKUP_COPY_KEY`, and stop the forum. Without a name, the command lists what is there:
+
+| | |
+| --- | --- |
+| With the installer | `sudo denofy fetch-copy latest` |
+| Docker | `docker compose run --rm forum node src/fetch-copy.ts latest` |
+| By hand | `npm run fetch-copy -- latest`, as the user of the forum and with its settings |
+
+It fetches the backup, the uploaded files and the list of deleted accounts, and puts them where they belong. Then restore the backup as below.
 
 ## Restoring
 

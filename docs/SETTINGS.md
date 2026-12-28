@@ -19,6 +19,9 @@ These are set where the forum is started: as environment variables, with the ins
 | `FORUM_THEMES` | Folder with themes | `themes/` |
 | `SAFE_MODE` | `1` starts without extensions, themes and own CSS, to repair something | off |
 | `BACKUP_DIR` | Folder for the daily backups, `off` for none | `backups/` in `DATA_DIR` |
+| `BACKUP_COPY` | Another place for encrypted copies of the backups and the uploaded files, see [A copy in another place](BACKUPS.md#a-copy-in-another-place) | none |
+| `BACKUP_COPY_KEY` | The password for these copies, at least 16 characters. Keep it somewhere else, too | none |
+| `CATALOGUE_URL` | Where to look for plugins and themes, `off` for nowhere, see [The catalogue](INSTALL.md#the-catalogue) | `https://forum.denofy.com/plugins` |
 | `PRIVATE_NETWORK` | `1` lets webhooks, login services and feeds reach addresses on your internal network | off |
 | `GUEST_LIMIT` | Pages per minute for a visitor without an account, `0` for no limit | `120` |
 | `RELEASES_URL`, `RELEASE_KEY` | For your own releases, see [RELEASING.md](RELEASING.md) | those of Denofy |
@@ -78,9 +81,17 @@ SMTP_URL="smtp://user:password@mail.example.org:587" MAIL_FROM="forum@example.or
 - In `SMTP_URL`, special characters in the user name or password must be URL-encoded, for example `%40` for `@`.
 - Check the setup with the test email in the admin area. Emails that can't be delivered are retried for about 15 hours.
 - If a mail server refuses the address of a member, for example because the mailbox doesn't exist, the member sees a note on every page and you see how many there are under **Admin → Overview**. After refusals on three days in a row, the address only gets what its owner asks for, such as a link for a new password. As soon as one email is accepted, everything is as before. Refusals that are about your forum, such as a wrong login or a block list, don't count.
-- Many mail providers accept every email first and send a message back later if it can't be delivered. Denofy doesn't read those. They go to the sender address, so look into that mailbox now and then.
+- Many mail providers accept every email first and send a message back later if it can't be delivered. They go to the sender address, which Denofy doesn't read. But your provider can also [report them to the forum](#emails-that-come-back-later).
 - Members have to confirm their address before they can post. This also applies to existing accounts once you turn email on. Administrators are exempt, and you can switch it off in the admin area.
 - To try it without a mail server: `MAIL_DIR=data/mails npm start`. Without `SMTP_URL`, this counts before the administration, so a copy of your forum for trying things out sends nothing to your members.
+
+### Emails that come back later
+
+Under **Admin → Email**, press **Turn on** below **Emails that come back later**. You get a secret address. Enter it at your provider as a webhook for bounces and complaints. It works with Amazon SES, Brevo, Mailgun, Mailjet, Postmark and SendGrid.
+
+- An address that doesn't exist only gets what its owner asks for, as with a refusal by the mail server.
+- Whoever marks an email as spam gets no more notifications by email.
+- **New address** makes the old one useless, for example if somebody else has seen it.
 
 ### How emails look
 
