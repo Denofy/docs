@@ -97,18 +97,33 @@ Topics from a forum with private topics stay private when you move them to a for
 
 Below each post are **Edit**, **Make wiki**, **Remove** and **Warn**. Every change by the team is kept: earlier versions of a post can be read and brought back.
 
-Removing asks for a reason. The author reads it. What was removed is in the **Bin** under **Moderation**, where you can restore it. Administrators can delete it for good there, and so can moderators who are allowed to. Decisions somebody still objects to stay.
+Removing asks for a reason. The author reads it. If the administrators prepared texts, you can choose one instead of writing. What was removed is in the **Bin** under **Moderation**, where you can restore it. Administrators can delete it for good there, and so can moderators who are allowed to. Decisions somebody still objects to stay.
 
 **Merge into one post** joins several posts by the same author, for example a double post. **Mark as official** highlights an answer that speaks for the forum, and the top of the topic links to it. **Publish later** works for replies, too.
 
 ### Reports and approval
 
-**Moderation** in the menu shows everything that waits for the team: reports, posts of new members, objections, and messages through the contact form.
+**Moderation** in the menu shows everything that waits for the team. Each kind has a tab with the number of open cases:
 
-- **I'll look after this** tells the others that you are on it. It ends by itself after three days.
-- Below each case, the team can discuss it. Nobody else sees that.
-- **In the team** shows how the work was shared in the last 30 days.
-- **Log** lists what was done, by whom and when.
+| Tab | What is there |
+| --- | --- |
+| **Everything** | all open cases on one page |
+| **Reports** | reported posts, messages and events, and reports of illegal content. Posts hidden after reports come first, then those reported most often |
+| **Approval** | posts of new members and others that wait to be looked at |
+| **Objections** | members who disagree with a decision |
+| **Messages** | the contact form, only for administrators |
+| **Unanswered** | first topics of new members that nobody has answered for 12 hours |
+| **Log** | what was done, by whom and when, with a search. Below it, **In the team** shows how the work was shared in the last 30 days |
+
+Beside a case you see when its author joined and how many posts they have. If you may warn members, you also see their warning points and how many of their posts were removed before.
+
+**To decide about a reported post,** choose **Leave the post online** or **Remove the post**. Tick **Also warn** if the author should get a warning, too. Then choose what happened and give a reason, which the author reads. If the post stays, you can add a note for those who reported it. **Decide** closes the report and tells them.
+
+**To approve posts,** press **Approve** or **Reject** at each one. For several at once, tick them and use **With the chosen posts** at the end of the list. Rejecting needs a reason.
+
+**To share the work,** press **I'll look after this**. The others see that you are on it, and it ends by itself after three days. **Mine** and **Nobody looks after it** above the list show only those cases. In every case, the team can discuss it. Nobody else sees that.
+
+You don't see reports about your own posts. Somebody else in the team decides about them. Only administrators see reports about themselves, because there may be only one. If the author deletes a reported post, the report is closed.
 
 An objection should be decided by somebody other than the person it is about.
 
@@ -292,7 +307,7 @@ Somebody can look after the design without seeing the members. Create a group, o
 | **General** | who can sign up, whether the notice about cookies is shown, whether visitors can write a reply first, when the bin is emptied, how long new members are reviewed, after how many reports a post is hidden, how long posts can be changed, search engines and AI crawlers |
 | **Email** under General | the mail server and the sender address, with a test. Only for full administrators, see [SETTINGS.md](SETTINGS.md#email) |
 | **Rules** | words, links, email domains, names and address ranges that are reviewed or refused. They don't apply to the team |
-| **Warnings** | templates with a text and points, and the bans they lead to |
+| **Warnings** | templates with a text and points, and the bans they lead to. Moderators can also use the texts when they remove a post |
 | **Announcements** | short messages at the top: for everyone or some groups, on every page or only some, from a date, in four looks |
 | **Reactions** | signs and names of the reactions, their order, and which are offered |
 | **Calendar** | who sees the calendar and who can add events, and the time zone. Off at first |
