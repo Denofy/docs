@@ -58,6 +58,7 @@ export const MANUAL: Group[] = [
     ["admin/pages", "Pages, widgets and texts", "house"],
     ["admin/pictures", "Pictures", "camera"],
     ["admin/feeds-and-data", "Feeds and stored data", "feed"],
+    ["admin/services", "Analytics and ads", "eye"],
     ["admin/extending", "Connecting and extending", "plug"],
     ["admin/catalogue", "Catalogue of plugins", "download"],
   ] },

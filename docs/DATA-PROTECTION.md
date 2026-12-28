@@ -5,7 +5,7 @@ Whoever runs a forum is responsible for the data in it. In the EU, the GDPR appl
 ## What the forum does for you
 
 - Members download their data and delete their account themselves, under **Settings**
-- No tracking and only necessary cookies. The IP addresses of visitors are not written to the database, except those you block yourself
+- No tracking and only necessary cookies, unless you turn on [analytics or ads](admin/services.md). Then visitors are asked first. The IP addresses of visitors are not written to the database, except those you block yourself
 - Videos from other sites load after a click. Pictures can come through your server, see **Admin → Pictures**
 - News by email only with consent, and the time of it is stored
 - Members learn why something was decided and can object
@@ -18,7 +18,8 @@ Whoever runs a forum is responsible for the data in it. In the EU, the GDPR appl
 - [ ] **Logs of the web server and the hosting provider:** they often contain IP addresses. Find out what is logged, set a time after which it is deleted, and write that in your privacy policy
 - [ ] **Records of processing activities** (Art. 30 GDPR): what data you process, why, who gets it and how long you keep it. A short table is often enough
 - [ ] **Minors:** if you rely on consent, younger children need that of their parents. The age is 16, and some countries have lowered it to as little as 13. You can ask for a minimum age at sign-up
-- [ ] **reCAPTCHA:** if you turn it on, data about everyone who signs up goes to Google. Clarify on what basis, and name it in your privacy policy. The calculation in the browser does without that
+- [ ] **Analytics and ads:** if you turn them on, clarify the contract with each service, how long it keeps data, and whether data leaves the EU. Name each one in your privacy policy
+- [ ] **reCAPTCHA or Turnstile:** if you turn one on, data about everyone who signs up goes to Google or Cloudflare. Clarify on what basis, and name it in your privacy policy. The calculation in the browser does without that
 - [ ] **Risks:** think about what could go wrong for your members, for example in a forum about health, and whether you need a data protection impact assessment (Art. 35 GDPR) or a data protection officer
 - [ ] **Who has access:** give team members only the rights they need, and ask them to use two-factor login
 

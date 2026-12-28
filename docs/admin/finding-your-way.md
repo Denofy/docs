@@ -22,6 +22,6 @@ The administration asks for your password again, and for the second factor if yo
 | **Forums** | Forums, Permissions, Labels, Reactions, Feeds, Comments elsewhere | The structure, and who can do what in it |
 | **Members** | Members, Groups, Profile fields, Bot, Notifications, Messages, Badges | People, and what they can earn and join |
 | **Moderation** | Warnings, Prepared replies, Rules, Announcements, Calendar | What the team works with. Open cases are under **Moderation** in the forum itself |
-| **Technology** | Pictures, Logins, Webhooks, Extensions, Logs, System | Connections, errors, backups and updates. Only for full administrators |
+| **Technology** | Pictures, Logins, Analytics and ads, Webhooks, Extensions, Logs, System | Connections, errors, backups and updates. Only for full administrators |
 
 Extensions can add pages of their own at the end. [Limited administrators](groups.md#limited-administrators) only see their areas.
