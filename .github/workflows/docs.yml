@@ -40,7 +40,7 @@ jobs:
         run: |
           docker run -d --name docs -p 8080:8080 denofy-docs
           for i in $(seq 20); do curl -fs http://127.0.0.1:8080/health && break; sleep 1; done
-          for page in / /guide/install /guide/plugin /guide/theme /reference/manual; do
+          for page in / /guide/install /guide/plugin /guide/theme /reference/manual /members/writing /admin/permissions /faq; do
             curl -fsS "http://127.0.0.1:8080$page" | grep -q "Denofy Docs"
           done
           [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nothing)" = 404 ]

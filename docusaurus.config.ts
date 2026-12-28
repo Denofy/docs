@@ -33,7 +33,6 @@ export default {
   presets: [["classic", {
     docs: { path: "docs", routeBasePath: "/", sidebarPath: "./sidebars.ts", editUrl: ({ docPath }) => `${DOCS_REPO}/edit/main/docs/${docPath}` },
     blog: false,
-    pages: false,
     theme: { customCss: "./src/css/custom.css" },
   } satisfies Options]],
   // The search index is part of the website. Nothing typed there leaves the browser.
@@ -45,16 +44,17 @@ export default {
       title: "Denofy Docs",
       logo: { alt: "", src: "img/icon.svg" },
       items: [
-        { to: "/guide/install", label: "Install", position: "left" },
-        { to: "/guide/plugin", label: "Plugins", position: "left" },
-        { to: "/guide/theme", label: "Themes", position: "left" },
+        { type: "docSidebar", sidebarId: "start", label: "Install and run", position: "left" },
+        { type: "docSidebar", sidebarId: "manual", label: "Manual", position: "left" },
+        { type: "docSidebar", sidebarId: "build", label: "Build", position: "left" },
+        { href: "https://denofy.com", label: "Website", position: "right" },
         { href: "https://forum.denofy.com", label: "Forum", position: "right" },
         { href: REPO, label: "GitHub", position: "right" },
       ],
     },
     footer: {
       links: [
-        { title: "Guides", items: [{ label: "Install Denofy", to: "/guide/install" }, { label: "Create a plugin", to: "/guide/plugin" }, { label: "Create a theme", to: "/guide/theme" }] },
+        { title: "Guides", items: [{ label: "Install Denofy", to: "/guide/install" }, { label: "Manual", to: "/reference/manual" }, { label: "Create a plugin", to: "/guide/plugin" }, { label: "Create a theme", to: "/guide/theme" }, { label: "Questions and answers", to: "/faq" }] },
         { title: "Denofy", items: [{ label: "Website", href: "https://denofy.com" }, { label: "Forum", href: "https://forum.denofy.com" }, { label: "Changes", href: `${REPO}/blob/main/CHANGELOG.md` }] },
         { title: "Help", items: [{ label: "Report a problem", href: `${REPO}/issues` }, { label: "Report a vulnerability", href: `${REPO}/blob/main/SECURITY.md` }] },
         { title: "Legal", items: [{ label: "Legal notice", href: "https://denofy.com/imprint" }, { label: "Privacy", href: "https://denofy.com/privacy" }] },

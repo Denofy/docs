@@ -38,6 +38,6 @@ After the new look for 0.10, the tool [axe](https://github.com/dequelabs/axe-cor
 - With people who depend on assistive technology
 - Voice control, increased text spacing, Windows contrast themes
 - The editor that shows the finished text works with the keyboard alone, and Tab leaves it except in tables and lists. We haven't tried it with a screen reader. **Markdown** above it switches to an ordinary text field
-- Content: members write their own posts. Pictures need a description, which the editor asks for. The administration can [require one](MANUAL.md#descriptions-of-pictures), but nobody checks whether it fits
+- Content: members write their own posts. Pictures need a description, which the editor asks for. The administration can [require one](admin/pictures.md#descriptions-of-pictures), but nobody checks whether it fits
 
 If something doesn't work for you, please open an issue. Tell us the page, your browser and the tools you use.
