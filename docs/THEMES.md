@@ -10,7 +10,7 @@ Small changes don't need a theme. Under Admin, Style you change colours, fonts, 
 
 ## Your own theme
 
-`npm run denofy -- theme:new my-theme` copies the theme in use to `own/themes/my-theme/`, or to `themes/my-theme/` if there is no folder `own/`. Then open Admin, Themes and try it out. Reload that page after every change.
+`npm run denofy -- theme:new my-theme` copies the theme in use to `own/themes/my-theme/`, or to `themes/my-theme/` if there is no folder `own/`. Then open Admin, Themes and try it out. Reload that page after every change, or start the forum with `npm run dev`, which notices changes by itself.
 
 ```
 themes/my-theme/
@@ -37,7 +37,9 @@ themes/my-theme/
 }
 ```
 
-To share it, press “Download” in the gallery. That makes a single file, with the CSS in the field `css`, which others add under Admin, Themes.
+`npm run denofy -- theme:check my-theme` finds what the forum silently ignores, for example a colour with a typing error, and text that is hard to read. Pieces to copy are in [Theme recipes](guide/theme-recipes.md).
+
+To share it, press “Download” in the gallery, or use `npm run denofy -- theme:pack my-theme`. That makes a single file, with the CSS in the field `css`, which others add under Admin, Themes.
 
 | Field | Values |
 | --- | --- |

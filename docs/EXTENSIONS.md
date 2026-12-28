@@ -10,9 +10,26 @@ own/extensions/my-extension/
   languages/de.json  translations of its texts (optional), the same for fr.json, es.json …
 ```
 
-Start with `npm run denofy -- extension:new my-extension`, then switch it on under Admin, Extensions. No restart is needed. After changing the code, restart the forum.
+Start with `npm run denofy -- extension:new my-extension`, then switch it on under Admin, Extensions. No restart is needed. After changing the code, restart the forum. With `npm run dev`, it does that by itself.
+
+With `--example` you begin with more than a greeting. All of them are complete, small and yours to change:
+
+| Example | What it is | Shows |
+| --- | --- | --- |
+| `simple` | A text above the forums | Settings and blocks. This is the usual one |
+| `page` | A guestbook | Pages, forms, tables, limits, permissions, personal data and tests |
+| `widget` | Days until a date | A widget with settings |
+| `member` | A favourite tool beside posts | Settings for members, and who sees them |
+| `events` | Thanks for solved topics | Events, reading topics and posts, telling members something |
+| `script` | A button back to the top | Your own script and style sheet |
+
+`npm run denofy -- extension:check my-extension` looks for the usual mistakes without running the code: missing files, wrong imports, texts without translation, forgotten permissions. `extension:pack` makes a ZIP file for others.
+
+`npm run denofy -- extension:test my-extension` runs its files `*.test.ts` in an empty forum of their own. See [Testing](guide/testing.md).
 
 > Extensions have full access to the server and the database. Only switch on code from a source you trust. The code of extensions that are off is never read.
+
+If this is your first one, begin with [Create a plugin](guide/plugin.md). Short pieces to copy are in [Plugin recipes](guide/plugin-recipes.md).
 
 If you only want to change how the forum looks, write a [theme](THEMES.md). Themes contain no programs.
 
@@ -81,6 +98,14 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 | `style(file)`, `script(file)` | Load a file from `public/` on every page. Other scripts, also inside the page, are blocked by the browser |
 | `every(minutes, fn)` | Regular work |
 | `tables(steps)` | Your own tables, as a list of SQL. Every step runs once, so only add new ones at the end. See [Tables and SQL](#tables-and-sql) |
+| `topics(c, wanted)` | Topics that whoever is here may see. See [Reading what is there](#reading-what-is-there) |
+| `sees(c, kind, id)` | Whether whoever is here may see a `"topic"`, `"post"` or `"forum"` |
+| `allowed(c, name)` | Whether whoever is here belongs to a group chosen in a setting of the type `groups`. See [Who may do what](#who-may-do-what) |
+| `memberSettings(list)` | Questions for every member, in their own settings. See [Settings for members](#settings-for-members) |
+| `memberOption(userId, name)` | What this member has chosen there |
+| `about(kind, id)` | A `"member"`, `"topic"`, `"post"` or `"forum"` by its number, or nothing. See [Reading what is there](#reading-what-is-there) |
+| `personal({ export, erase })` | What you store about members. **Needed as soon as you do**, see [Personal data](#personal-data) |
+| `tooOften(what, who, times, minutes)` | True if somebody did this too often. Otherwise this time counts. See [Limits](#limits) |
 | `alert(userId, text, link)` | Tell a member something. `text` is a function, called in their language |
 | `theme(id, theme)` | Bring a [theme](THEMES.md) along |
 | `load(key)`, `save(key, value)` | Remember something that isn't a setting |
@@ -89,7 +114,39 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 
 In a `forum` setting, `none` is what the choice is called if no forum is chosen.
 
-Types of settings: `text`, `long`, `number` (with `min` and `max`), `yesno`, `choice` (with `choices`) and `forum`.
+Types of settings: `text`, `long`, `number` (with `min` and `max`), `yesno`, `choice` (with `choices`), `forum` and `groups`.
+
+## Who may do what
+
+Let the administrators decide, with a setting of the type `groups`:
+
+```ts
+api.settings([{ name: "who", label: "Who may sign?", type: "groups", value: "2,3,4" }]);
+api.post("/guestbook", async (c) => {
+  c.needConfirmed();
+  if (!api.allowed(c, "who")) throw new HttpError(403, "You can't sign here.");
+  // …
+});
+```
+
+- The value is a list of group numbers. Four are the same in every forum: 1 guests, 2 members, 3 moderators, 4 administrators.
+- Every group of a member counts, not only the main one. Groups that administrators create themselves have to be ticked.
+- Full administrators are always allowed. If no group is ticked, only they are.
+- Hiding a button isn't enough. Ask again where the form arrives.
+
+## Settings for members
+
+```ts
+api.memberSettings([{ name: "tool", label: "Your favourite tool", max: 40 }]);
+api.block("post.author", (c, { post }) => {
+  const tool = api.memberOption(post.user_id, "tool");
+  return tool && html`<p class="hint">${tool}</p>`;
+});
+```
+
+Members find them in their settings, under **Extensions**. The page is only there if an extension asks something. The forum builds the form, checks the answers and stores them. They are part of the export of a member and are deleted with the account, so you don't need `personal` for them.
+
+All types except `forum` and `groups` are possible. Keep the names: answers are found by them.
 
 ## Files and topics
 
@@ -130,7 +187,61 @@ api.tables([
 ]);
 ```
 
+A table with `user_id` also needs `personal`, see below.
+
 Steps written for SQLite still work if they are as simple as these. Test yours with both kinds of databases.
+
+## Personal data
+
+Members can download everything the forum knows about them, and delete their account. Your extension has to take part in that, as soon as it stores anything with the number of a member:
+
+```ts
+api.personal({
+  export: (userId) => api.db.all("SELECT name FROM garden WHERE user_id = ?", userId),
+  erase: (userId) => { api.db.run("DELETE FROM garden WHERE user_id = ?", userId); },
+});
+```
+
+- Call it once, after `tables`.
+- What `export` returns becomes part of the file, under the folder of your extension. Return nothing if there is nothing.
+- `erase` can be called again for the same member. If it fails, the account is deleted anyway, and it is tried again when your extension starts.
+- Accounts that were deleted while your extension was off are caught up on at its next start.
+- `ON DELETE CASCADE` alone is not enough. The forum keeps an empty account without a name, so that posts stay where they are.
+
+## Reading what is there
+
+The tables of the forum can change with any update. `about` doesn't: it returns the same as the [API](CONNECTING.md), so everything promised there also holds here.
+
+```ts
+api.on("topic.published", ({ topicId }) => {
+  const t = api.about("topic", topicId);
+  if (t) console.log(t.title, t.author.name, t.url);
+});
+```
+
+It doesn't check who may see it. Before you show something to somebody, ask `api.sees(c, "topic", id)`. That also knows about private topics, and about those that were removed or still wait for approval.
+
+For lists, there is `topics`. It leaves out everything whoever is here may not see, or has muted:
+
+```ts
+api.block("home.bottom", (c) => html`<ul>${api.topics(c, { forum: 3, sort: "new", limit: 5 }).map((t) => html`<li><a href="/topic/${t.id}">${t.title}</a></li>`)}</ul>`);
+```
+
+| Field | Meaning |
+| --- | --- |
+| `forum`, `author`, `label` | Only from this forum, by this member, or with this label, by their numbers |
+| `sort` | `active` for the latest replies, `new` or `votes`. Without it, `active` |
+| `limit` | How many, up to 50. Without it, 10 |
+
+## Limits
+
+`api.topic` and `api.reply` already know the limits of the forum. For your own forms, `tooOften` does it:
+
+```ts
+if (api.tooOften("sign", c.user.id, 5, 60)) throw new HttpError(429, "That was a lot at once. Try again later.");
+```
+
+That allows five in 60 minutes. `what` is a name of your choice, one for each thing you limit. For guests, use `c.net` instead of the number of the member. It counts in memory, so a restart begins again.
 
 ## What you can import
 
@@ -148,7 +259,7 @@ From `../../src/extension.ts`:
 | `avatar`, `userLink`, `when`, `icon` | A member's picture, a link to a member, a time, a symbol |
 | `API` | The version of this interface as a number |
 
-The types `Extension`, `Api`, `Ctx`, `Events`, `Slots`, `Setting`, `Writing` and `Upload` help your editor.
+The types `Extension`, `Api`, `Ctx`, `Events`, `Personal`, `Slots`, `Setting`, `MemberSetting`, `Wanted`, `Writing` and `Upload` help your editor.
 
 ## Places for blocks
 
@@ -159,10 +270,10 @@ The types `Extension`, `Api`, `Ctx`, `Events`, `Slots`, `Setting`, `Writing` and
 | `menu` | In the member's own menu | |
 | `footer` | Among the links at the bottom | |
 | `home.top`, `home.aside`, `home.bottom` | First page | |
-| `forum.top` | Forum | `forum` |
+| `forum.top`, `forum.bottom` | Forum | `forum` |
 | `topic.top`, `topic.bottom` | Topic | `topic` |
 | `post.author`, `post.bottom` | Beside the author, below the text | `post`, `topic` |
-| `member.bottom` | Profile | `member` |
+| `member.top`, `member.bottom` | Profile | `member` |
 
 The function gets the request (`c`, with `c.user`) and the data. Return nothing to show nothing. On a page of posts, `post.bottom` runs for each of them, so keep it quick.
 
@@ -180,21 +291,31 @@ api.widget("plant", {
 ```
 
 - `settings` works like that of `api.settings`, but every widget has answers of its own. `option` reads them.
-- In a topic, `show` gets that topic as its fourth value: `show: (c, option, others, topic) => …`. With `pages: ["topics"]`, administrators can only choose topics for the widget. `place: "below"` is where a new one stands at first.
+- In a topic, `show` gets that topic as its fourth value: `show: (c, option, others, topic) => …`. With `pages: ["topics"]`, administrators can only choose topics for the widget. `place` is where a new one stands at first: `"top"`, `"left"`, `"side"` (at the right, also without an answer) or `"below"`.
 - The forum draws the box and the heading. Return nothing to hide both.
 - Show only what `c.user` may see, for example with `c.access.can("view", forumId)`.
 - Keep the `name`. Widgets that are in use are found by it.
 
 ## Events
 
-| Event | When |
-| --- | --- |
-| `topic.created`, `post.created` | Somebody wrote a topic or a reply, perhaps still waiting for approval |
-| `topic.published`, `post.published` | Others can see it now |
-| `post.edited`, `topic.solved` | A post was changed, a solution was chosen |
-| `report.created` | A post was reported |
-| `user.registered` | There is a new member |
-| `file.downloaded` | Somebody downloaded a file of a version. Counts once a day per person, and never for its author or known programs |
+| Event | When | Data |
+| --- | --- | --- |
+| `topic.created`, `post.created` | Somebody wrote a topic or a reply, perhaps still waiting for approval | `topicId`, `postId`, `userId`, `pending` |
+| `topic.published`, `post.published` | Others can see it now | `topicId`, `postId` |
+| `topic.removed`, `post.removed` | Others can't see it any more: removed, or hidden after reports | `topicId`, `postId`, `byId`, which is `null` if nobody decided it |
+| `topic.restored`, `post.restored` | It is back after that | `topicId`, `postId` |
+| `topic.moved` | A topic is in another forum | `topicId`, `from`, `to` |
+| `topic.merged` | All posts of a topic went into another one | `topicId`, `into` |
+| `post.reacted` | Somebody reacted, or took it back | `topicId`, `postId`, `userId`, `type`, which is empty if it was taken back |
+| `post.edited`, `topic.solved` | A post that can be read was changed, a solution was chosen | `topicId`, `postId`, and `byId` for `post.edited` |
+| `report.created` | A post was reported | `postId` |
+| `user.registered` | There is a new member | `userId` |
+| `user.renamed` | A member has another name | `userId`, `from`, `to` |
+| `user.banned`, `user.unbanned` | A member was banned, or somebody lifted the ban. Nothing is told when a ban ends by itself | `userId`, `byId`, and `until` for `user.banned`, which is `null` if it has no end |
+| `user.deleted` | An account was deleted, its name is gone already. To delete what you store, use [`personal`](#personal-data) | `userId` |
+| `file.downloaded` | Somebody downloaded a file of a version. Counts once a day per person, and never for its author or known programs | `fileId`, `postId` |
+
+Events come after saving, and nobody waits for them. A copy of posts somewhere else, for example in a chat, should also follow `removed` and `post.edited`, or it keeps what was taken down here.
 
 ## Texts
 
@@ -211,4 +332,4 @@ Write them in English and add `languages/de.json` with the English text as the k
 
 Everything on this page keeps working as long as `denofy` stays at 1. A test compares it with [the list of promises](https://github.com/Denofy/Denofy/blob/main/tests/contract.json) at every change. New functions can be added at any time. If something has to be removed or work differently, the number goes up, and older extensions are refused with a clear message instead of failing somewhere.
 
-Other files in `src/`, the names of CSS classes and the tables of the forum are not part of this promise.
+`src/testing.ts` is for your tests. It grows with the forum, but can change a little. Other files in `src/`, the names of CSS classes and the tables of the forum are not part of this promise.

@@ -66,8 +66,16 @@ export const MANUAL: Group[] = [
 export const BUILD: Group[] = [
   { title: "Step by step", color: "blue", image: "extensions", text: "Begin here. No knowledge of Denofy needed.", entries: [
     ["guide/plugin", "Create a plugin", "plug"],
+    ["guide/plugin-page", "A page and a form", "pen"],
     ["guide/theme", "Create a theme", "palette"],
+    ["guide/debugging", "Finding mistakes", "search"],
+    ["guide/testing", "Test your plugin", "shield"],
+    ["guide/sharing", "Check, pack and share", "check"],
     ["guide/assistants", "Connect an AI assistant", "chat"],
+  ] },
+  { title: "Recipes", color: "orange", image: "widgets", text: "Short pieces to copy.", entries: [
+    ["guide/plugin-recipes", "Plugin recipes", "book"],
+    ["guide/theme-recipes", "Theme recipes", "book"],
   ] },
   { title: "Reference", color: "purple", image: "themes", text: "Everything there is, to look up.", entries: [
     ["EXTENSIONS", "Plugin reference", "code"],

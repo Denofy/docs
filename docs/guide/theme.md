@@ -59,7 +59,7 @@ Open `theme.json`. The colours for the light look are under `light`, those for t
 }
 ```
 
-Then reload **Admin → Themes**. That page reads the file again. You have to do this after every change.
+Then reload **Admin → Themes**. That page reads the file again. You have to do this after every change, unless you started the forum with `npm run dev`: then it notices changes by itself, and you only reload the page you look at.
 
 Do you also see `my-theme: Green`? The theme you copied comes in two colours, and the second one is under `variants` at the end of the file. Delete that part if you don't need it, together with the comma before it.
 
@@ -129,5 +129,7 @@ Open **Admin → Themes** and press **Use**. Now everybody sees it.
 
 ## Where to go from here
 
+- [Theme recipes](theme-recipes.md): headers, boxes, backgrounds and more to copy
+- [Check, pack and share](sharing.md)
 - [Theme reference](../THEMES.md): all colours, fields and CSS variables, and variants in other colours
 - [Create a plugin](plugin.md), if your forum should also do something new
