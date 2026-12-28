@@ -129,5 +129,7 @@ Open **Admin → Themes** and press **Use**. Now everybody sees it.
 
 ## Where to go from here
 
+- [Theme recipes](theme-recipes.md): headers, boxes, backgrounds and more to copy
+- [Check, pack and share](sharing.md)
 - [Theme reference](../THEMES.md): all colours, fields and CSS variables, and variants in other colours
 - [Create a plugin](plugin.md), if your forum should also do something new

@@ -37,7 +37,9 @@ themes/my-theme/
 }
 ```
 
-To share it, press “Download” in the gallery. That makes a single file, with the CSS in the field `css`, which others add under Admin, Themes.
+`npm run denofy -- theme:check my-theme` finds what the forum silently ignores, for example a colour with a typing error, and text that is hard to read. Pieces to copy are in [Theme recipes](guide/theme-recipes.md).
+
+To share it, press “Download” in the gallery, or use `npm run denofy -- theme:pack my-theme`. That makes a single file, with the CSS in the field `css`, which others add under Admin, Themes.
 
 | Field | Values |
 | --- | --- |

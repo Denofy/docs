@@ -12,7 +12,21 @@ own/extensions/my-extension/
 
 Start with `npm run denofy -- extension:new my-extension`, then switch it on under Admin, Extensions. No restart is needed. After changing the code, restart the forum.
 
+With `--example` you begin with more than a greeting. All of them are complete, small and yours to change:
+
+| Example | What it is | Shows |
+| --- | --- | --- |
+| `simple` | A text above the forums | Settings and blocks. This is the usual one |
+| `page` | A guestbook | Pages, forms, tables, limits, permissions and personal data |
+| `widget` | Days until a date | A widget with settings |
+| `events` | Thanks for solved topics | Events, reading topics and posts, telling members something |
+| `script` | A button back to the top | Your own script and style sheet |
+
+`npm run denofy -- extension:check my-extension` looks for the usual mistakes without running the code: missing files, wrong imports, texts without translation, forgotten permissions. `extension:pack` makes a ZIP file for others.
+
 > Extensions have full access to the server and the database. Only switch on code from a source you trust. The code of extensions that are off is never read.
+
+If this is your first one, begin with [Create a plugin](guide/plugin.md). Short pieces to copy are in [Plugin recipes](guide/plugin-recipes.md).
 
 If you only want to change how the forum looks, write a [theme](THEMES.md). Themes contain no programs.
 
@@ -81,6 +95,9 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 | `style(file)`, `script(file)` | Load a file from `public/` on every page. Other scripts, also inside the page, are blocked by the browser |
 | `every(minutes, fn)` | Regular work |
 | `tables(steps)` | Your own tables, as a list of SQL. Every step runs once, so only add new ones at the end. See [Tables and SQL](#tables-and-sql) |
+| `about(kind, id)` | A `"member"`, `"topic"`, `"post"` or `"forum"` by its number, or nothing. See [Reading what is there](#reading-what-is-there) |
+| `personal({ export, erase })` | What you store about members. **Needed as soon as you do**, see [Personal data](#personal-data) |
+| `tooOften(what, who, times, minutes)` | True if somebody did this too often. Otherwise this time counts. See [Limits](#limits) |
 | `alert(userId, text, link)` | Tell a member something. `text` is a function, called in their language |
 | `theme(id, theme)` | Bring a [theme](THEMES.md) along |
 | `load(key)`, `save(key, value)` | Remember something that isn't a setting |
@@ -130,7 +147,49 @@ api.tables([
 ]);
 ```
 
+A table with `user_id` also needs `personal`, see below.
+
 Steps written for SQLite still work if they are as simple as these. Test yours with both kinds of databases.
+
+## Personal data
+
+Members can download everything the forum knows about them, and delete their account. Your extension has to take part in that, as soon as it stores anything with the number of a member:
+
+```ts
+api.personal({
+  export: (userId) => api.db.all("SELECT name FROM garden WHERE user_id = ?", userId),
+  erase: (userId) => { api.db.run("DELETE FROM garden WHERE user_id = ?", userId); },
+});
+```
+
+- Call it once, after `tables`.
+- What `export` returns becomes part of the file, under the folder of your extension. Return nothing if there is nothing.
+- `erase` can be called again for the same member. If it fails, the account is deleted anyway, and it is tried again when your extension starts.
+- Accounts that were deleted while your extension was off are caught up on at its next start.
+- `ON DELETE CASCADE` alone is not enough. The forum keeps an empty account without a name, so that posts stay where they are.
+
+## Reading what is there
+
+The tables of the forum can change with any update. `about` doesn't: it returns the same as the [API](CONNECTING.md), so everything promised there also holds here.
+
+```ts
+api.on("topic.published", ({ topicId }) => {
+  const t = api.about("topic", topicId);
+  if (t) console.log(t.title, t.author.name, t.url);
+});
+```
+
+It doesn't check who may see it. Before you show something to `c.user`, ask `c.access.can("view", t.forum_id)`, and leave out topics whose `state` isn't `visible`. In forums with private topics (`private_topics` of the forum), even that isn't enough: only show topics from there to their author.
+
+## Limits
+
+`api.topic` and `api.reply` already know the limits of the forum. For your own forms, `tooOften` does it:
+
+```ts
+if (api.tooOften("sign", c.user.id, 5, 60)) throw new HttpError(429, "That was a lot at once. Try again later.");
+```
+
+That allows five in 60 minutes. `what` is a name of your choice, one for each thing you limit. For guests, use `c.net` instead of the number of the member. It counts in memory, so a restart begins again.
 
 ## What you can import
 
@@ -148,7 +207,7 @@ From `../../src/extension.ts`:
 | `avatar`, `userLink`, `when`, `icon` | A member's picture, a link to a member, a time, a symbol |
 | `API` | The version of this interface as a number |
 
-The types `Extension`, `Api`, `Ctx`, `Events`, `Slots`, `Setting`, `Writing` and `Upload` help your editor.
+The types `Extension`, `Api`, `Ctx`, `Events`, `Personal`, `Slots`, `Setting`, `Writing` and `Upload` help your editor.
 
 ## Places for blocks
 
@@ -159,10 +218,10 @@ The types `Extension`, `Api`, `Ctx`, `Events`, `Slots`, `Setting`, `Writing` and
 | `menu` | In the member's own menu | |
 | `footer` | Among the links at the bottom | |
 | `home.top`, `home.aside`, `home.bottom` | First page | |
-| `forum.top` | Forum | `forum` |
+| `forum.top`, `forum.bottom` | Forum | `forum` |
 | `topic.top`, `topic.bottom` | Topic | `topic` |
 | `post.author`, `post.bottom` | Beside the author, below the text | `post`, `topic` |
-| `member.bottom` | Profile | `member` |
+| `member.top`, `member.bottom` | Profile | `member` |
 
 The function gets the request (`c`, with `c.user`) and the data. Return nothing to show nothing. On a page of posts, `post.bottom` runs for each of them, so keep it quick.
 
@@ -187,14 +246,21 @@ api.widget("plant", {
 
 ## Events
 
-| Event | When |
-| --- | --- |
-| `topic.created`, `post.created` | Somebody wrote a topic or a reply, perhaps still waiting for approval |
-| `topic.published`, `post.published` | Others can see it now |
-| `post.edited`, `topic.solved` | A post was changed, a solution was chosen |
-| `report.created` | A post was reported |
-| `user.registered` | There is a new member |
-| `file.downloaded` | Somebody downloaded a file of a version. Counts once a day per person, and never for its author or known programs |
+| Event | When | Data |
+| --- | --- | --- |
+| `topic.created`, `post.created` | Somebody wrote a topic or a reply, perhaps still waiting for approval | `topicId`, `postId`, `userId`, `pending` |
+| `topic.published`, `post.published` | Others can see it now | `topicId`, `postId` |
+| `topic.removed`, `post.removed` | Others can't see it any more: removed, or hidden after reports | `topicId`, `postId`, `byId`, which is `null` if nobody decided it |
+| `topic.restored`, `post.restored` | It is back after that | `topicId`, `postId` |
+| `topic.moved` | A topic is in another forum | `topicId`, `from`, `to` |
+| `topic.merged` | All posts of a topic went into another one | `topicId`, `into` |
+| `post.reacted` | Somebody reacted, or took it back | `topicId`, `postId`, `userId`, `type`, which is empty if it was taken back |
+| `post.edited`, `topic.solved` | A post that can be read was changed, a solution was chosen | `topicId`, `postId`, and `byId` for `post.edited` |
+| `report.created` | A post was reported | `postId` |
+| `user.registered` | There is a new member | `userId` |
+| `file.downloaded` | Somebody downloaded a file of a version. Counts once a day per person, and never for its author or known programs | `fileId`, `postId` |
+
+Events come after saving, and nobody waits for them. A copy of posts somewhere else, for example in a chat, should also follow `removed` and `post.edited`, or it keeps what was taken down here.
 
 ## Texts
 
