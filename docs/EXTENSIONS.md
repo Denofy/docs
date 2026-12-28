@@ -291,7 +291,7 @@ api.widget("plant", {
 ```
 
 - `settings` works like that of `api.settings`, but every widget has answers of its own. `option` reads them.
-- In a topic, `show` gets that topic as its fourth value: `show: (c, option, others, topic) => …`. With `pages: ["topics"]`, administrators can only choose topics for the widget. `place: "below"` is where a new one stands at first.
+- In a topic, `show` gets that topic as its fourth value: `show: (c, option, others, topic) => …`. With `pages: ["topics"]`, administrators can only choose topics for the widget. `place` is where a new one stands at first: `"top"`, `"left"`, `"side"` (at the right, also without an answer) or `"below"`.
 - The forum draws the box and the heading. Return nothing to hide both.
 - Show only what `c.user` may see, for example with `c.access.can("view", forumId)`.
 - Keep the `name`. Widgets that are in use are found by it.
