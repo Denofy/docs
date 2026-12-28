@@ -8,7 +8,17 @@ Denofy makes a backup of the database every day while it is running, and checks 
 
 **The uploaded files are not in these backups.** Copy the folder `files` yourself, after the database backup. Files never change once they are there, so tools like `rsync` only transfer what is new. Without the folder, everything works after a restore except pictures and attachments.
 
-**Copy both to another machine.** If the disk breaks, backups on the same disk are gone, too. Any tool will do, for example `rsync` once a night. The files contain personal data, email addresses and password hashes, so store them encrypted or in a place only you can reach.
+**Copy both to another machine.** If the disk breaks, backups on the same disk are gone, too. Any tool will do, for example `rsync` once a night. The files contain personal data, email addresses, password hashes and the secrets below, so store them encrypted or in a place only you can reach.
+
+**Backups contain secrets that can be read.** Passwords, sessions, recovery codes and API keys are only stored as hashes. But the forum has to read some secrets again, so they are in the database and in every backup as they are:
+
+- the keys of the authenticator apps of your members. With them, anybody can make valid codes for the second step of the login. The password is still needed
+- the password of the mail server, if you entered it in the administration. What is in `SMTP_URL` is not in the database
+- the secrets for logging in with other services, such as Google or Microsoft
+- the secrets and addresses of webhooks. For some services, such as Discord, whoever knows the address can write there
+- the keys the forum made for itself: for signing logins to other sites, for push messages, and for pictures from other sites
+
+If a backup gets into the wrong hands, change the password of the mail server and the secrets of the login services where they come from, set up the webhooks again with new addresses, and ask everybody with two-factor login to turn it off and on again. The administration can't renew the keys of the forum itself yet.
 
 To make one by hand, use **Admin > System** or the command line. The forum can keep running:
 
