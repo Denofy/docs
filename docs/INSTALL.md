@@ -207,7 +207,7 @@ server {
 
 `TRUST_PROXY=1` tells Denofy to believe the last address in `X-Forwarded-For`. Only set it if requests really go through your own proxy, and never make port 8000 reachable from outside. Otherwise anyone can pretend to have any address.
 
-**Cloudflare** in front of your proxy works without further settings: if the last address in `X-Forwarded-For` belongs to Cloudflare, Denofy takes the visitor's address from `CF-Connecting-IP`. In Cloudflare, set **SSL/TLS** to **Full (strict)** and turn **Email Address Obfuscation** off, because it changes the pages. Name Cloudflare in your privacy policy.
+**Cloudflare** in front of your proxy works without further settings: if the last address in `X-Forwarded-For` belongs to Cloudflare, Denofy takes the visitor's address from `CF-Connecting-IP`. In Cloudflare, set **SSL/TLS** to **Full (strict)** and turn **Email Address Obfuscation** off, because it changes the pages. Leave **Rocket Loader** off, too: it puts scripts into the pages that Denofy doesn't allow. **Web Analytics** by Cloudflare is turned on in **Admin → Technology → Analytics and ads** with its token, not with the automatic setup, and **Turnstile** under **Admin → General → Settings → Protection**. Name Cloudflare in your privacy policy.
 
 If another service such as a CDN stands in front of your proxy, configure the proxy so that it passes on the visitor's real address. Otherwise all visitors share the CDN's address and its limits.
 

@@ -22,12 +22,13 @@ Settings that keep a forum tidy.
 
 ## At sign-up
 
-**Admin → Settings → Joining** has a question that everybody has to answer. Two things can take its place, both off at first:
+**Admin → Settings → Protection** has a question that everybody has to answer. One of three things can take its place, all off at first:
 
 - **The browser does a small calculation.** It takes about a second and asks no other company. It slows programs down, but doesn't stop all of them.
 - **reCAPTCHA** by Google, with your own keys. Data about everyone who signs up then goes to Google. It is loaded on no other page.
+- **Turnstile** by Cloudflare, also with your own keys. It works the same way, with Cloudflare in the place of Google. Your website doesn't have to run through Cloudflare for it.
 
-Both need a question as well, for everyone without JavaScript, and in case the calculation or Google doesn't answer.
+All of them need a question as well, for everyone without JavaScript, and in case the calculation, Google or Cloudflare doesn't answer.
 
 ## If spam comes in waves
 

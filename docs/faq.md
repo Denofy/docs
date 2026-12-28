@@ -72,7 +72,7 @@ On the server, `sudo denofy member:password YOUR-NAME` sets a new password, and 
 
 ### Does Denofy track anybody?
 
-No. The forum only sets cookies it needs, for example for the login. Its statistics count views as totals per day, without names.
+No. The forum only sets cookies it needs, for example for the login. Its statistics count views as totals per day, without names. Operators can turn on [analytics or ads](admin/services.md) by others. Then you are asked first.
 
 ### Is a forum with Denofy legal in my country?
 
