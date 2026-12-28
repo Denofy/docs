@@ -7,6 +7,8 @@ description: Google Analytics, Matomo, Plausible, Umami, Cloudflare, Google Ads 
 
 Google Analytics, Matomo, Plausible, Umami, Cloudflare, Google Ads and AdSense, each with its own switch.
 
+![The settings for analytics, with Matomo turned on](../images/services.webp#gh-light-mode-only)![The settings for analytics, with Matomo turned on](../images/services-dark.webp#gh-dark-mode-only)
+
 Everything here is off at first, and you may not need it: under **Admin → General → Statistics**, the forum counts views by itself, without names and without any other company.
 
 ## Turn a service on
