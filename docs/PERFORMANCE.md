@@ -24,11 +24,23 @@ Time on the server until the page is complete, median of up to six calls after t
 
 The statistics for administrators take 5.5 ms with PostgreSQL and 8.9 ms with MySQL. The result for a long period is kept for ten minutes.
 
+## Many visitors at once
+
+Measured later in December 2026, on the same computer with PostgreSQL 17 and the same 200,000 posts, after pages were changed to ask the database fewer questions. Everybody opens the next page as soon as the last one is there. People who read take much longer, so 50 here are many more in a real forum. Half of them are members, and nobody searches.
+
+| At once | Pages a second | Median | 95 of 100 within |
+| ---: | ---: | ---: | ---: |
+| 20 | 186 | 95 ms | 198 ms |
+| 50 | 215 | 243 ms | 292 ms |
+
+The table further up is from before that change. In a direct comparison with PostgreSQL, a topic then took about 6 ms instead of 11 ms, and the first page 7 ms instead of 11 ms.
+
 ## What to know
 
+- **One after the other.** The forum answers one page at a time, so everybody waits while the database works on a slow question. That is why everybody can search 20 times a minute at most, and why a search is stopped after five seconds.
+
 - **Artificial texts.** They are made of random syllables. In the measurement the "common word" is in nine of ten posts, which is worse than in real forums. Real texts are longer.
-- **One request at a time.** This is not a test with many visitors at once.
-- **Not measured yet:** MariaDB, a database on another machine, and a million posts with these databases. Every page asks the database dozens of times, one after the other, so a slow network between the two shows on every page.
+- **Not measured yet:** MariaDB, a database on another machine, and a million posts with these databases. Pages ask the database about 10 to 60 times, one after the other, so a slow network between the two shows on every page.
 - **Very common words** are cut off: the newest 10,000 matches are sorted and counted, and the page says so. Words of one or two letters are only found as whole words.
 - **The first call** after a start can take longer, because the database is read from the disk.
 - **Earlier numbers** in this place, with a million posts, were measured with SQLite, which Denofy no longer uses.
