@@ -58,7 +58,7 @@ Under **Admin → Members**, change the main group. For a single forum, use an [
 
 ### What helps against spam?
 
-A question or a small calculation at sign-up, a review of links from new members, and **Remove as spam**. All of it is under [Rules against spam and trouble](admin/order.md).
+A small calculation or a question at sign-up, a review of first posts and of links from new members, and **Remove as spam**. All of it is under [Rules against spam and trouble](admin/order.md).
 
 ### How do I update?
 

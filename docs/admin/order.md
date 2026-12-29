@@ -22,13 +22,19 @@ Settings that keep a forum tidy.
 
 ## At sign-up
 
-**Admin → Settings → Protection** has a question that everybody has to answer. One of three things can take its place, all off at first:
+**Admin → Settings → Protection** can ask a question that everybody has to answer. One of three things can take its place:
 
-- **The browser does a small calculation.** It takes about a second and asks no other company. It slows programs down, but doesn't stop all of them.
+- **The browser does a small calculation.** New forums start with this, and it also works without a question. It takes about a second and asks no other company. It slows programs down, but doesn't stop all of them.
 - **reCAPTCHA** by Google, with your own keys. Data about everyone who signs up then goes to Google. It is loaded on no other page.
 - **Turnstile** by Cloudflare, also with your own keys. It works the same way, with Cloudflare in the place of Google. Your website doesn't have to run through Cloudflare for it.
 
-All of them need a question as well, for everyone without JavaScript, and in case the calculation, Google or Cloudflare doesn't answer.
+reCAPTCHA and Turnstile need a question as well, for everyone without JavaScript, and in case Google or Cloudflare doesn't answer. With the calculation alone, whoever can't do it may still sign up, but their posts wait until a moderator approves one.
+
+## The first posts
+
+In a new forum, a moderator approves the first post of every member, and posts with links from members with less than three posts. They wait under **Moderation**, and the menu shows how many there are. Look there regularly, or new members wait for nothing. You can change both under **Protection**.
+
+Forums that were set up before this change keep what they had: no review of first posts, and no calculation. Turning both on is a good idea.
 
 ## If spam comes in waves
 

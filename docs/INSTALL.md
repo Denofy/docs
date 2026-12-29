@@ -220,7 +220,7 @@ With `BASE_URL` starting with `https://`, Denofy tells browsers to use only HTTP
 - **Admin > Pages:** terms of use, rules, privacy policy and, depending on your country, an imprint. The starting texts help you, but are not legal advice.
 - **Send a test email** in the admin area.
 - **Restore a backup once** on another machine, see [BACKUPS.md](BACKUPS.md). Only then do you know that it works.
-- **Against spam:** a question at sign-up and the review of links are in the admin area.
+- **Against spam:** a new forum lets the browser do a small calculation at sign-up, and a moderator approves the first post of every member and links in the first three. Look into **Moderation** regularly, or change this under **Admin > General > Settings > Protection**. A question at sign-up that only people in your field can answer helps, too.
 
 ## Monitoring
 
