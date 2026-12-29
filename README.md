@@ -1,5 +1,11 @@
 # Denofy Docs
 
+[![Docs](https://github.com/Denofy/docs/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/Denofy/docs/actions/workflows/docs.yml)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fdocs.denofy.com&label=docs.denofy.com)](https://docs.denofy.com)
+[![License: MIT](https://img.shields.io/github/license/Denofy/docs)](LICENSE)
+[![Docusaurus](https://img.shields.io/github/package-json/dependency-version/Denofy/docs/@docusaurus/core?label=Docusaurus&logo=docusaurus&logoColor=white&color=3ECC5F)](https://docusaurus.io)
+[![Node.js 22.20 or later](https://img.shields.io/badge/Node.js-22.20%2B-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+
 The documentation of [Denofy](https://github.com/Denofy/Denofy), online at [docs.denofy.com](https://docs.denofy.com). [Docusaurus](https://docusaurus.io) makes a website from the Markdown files in [`docs/`](docs/MANUAL.md). It is in English only.
 
 ```bash
