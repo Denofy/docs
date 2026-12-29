@@ -232,4 +232,4 @@ Under **Admin → Extensions** and **Admin → Themes**, you can have the forum 
 
 ## Limits for visitors
 
-Visitors without an account can open 120 pages per minute (`GUEST_LIMIT`). IPv6 addresses are counted per /64 network. When the server can't keep up, members are served first, and guests are asked to come back in a minute. Programs that collect text for AI training are refused by name; you can change that and add more names in the admin area. This stops programs that say who they are. Those that pretend to be a normal browser and use many addresses are only slowed down.
+Visitors without an account can open 120 pages per minute (`GUEST_LIMIT`). Everybody can search 20 times per minute, because a search is the most work for the database. IPv6 addresses are counted per /64 network. When the server can't keep up, members are served first, and guests are asked to come back in a minute. Programs that collect text for AI training are refused by name; you can change that and add more names in the admin area. This stops programs that say who they are. Those that pretend to be a normal browser and use many addresses are only slowed down.
