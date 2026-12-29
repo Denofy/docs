@@ -20,6 +20,8 @@ The envelope at the top leads to your conversations. In the forum, the team sees
 
 You can't add somebody who has left the conversation or doesn't accept messages from you. Messages from before the forum got these functions can be deleted, but not changed, and it can take a while until the search finds them.
 
+**New messages appear in the open conversation** without loading the page again, as long as you can see its end. They count as read then. If you are reading further up, the number at the envelope goes up instead, and the messages come when you scroll down. What was changed or deleted in the meantime, and new reactions, only show after loading the page again. Administrators can turn this off under **Admin → General → Settings → Posts**.
+
 **React** below a message works as below posts. If you turn on **Show in private messages what I have read** in your settings, you see who has read the last messages, but only from those who show it, too.
 
 If the forum has a **bot**, it may write to you: a welcome, a short tour, a reminder. It is marked as a bot. You can turn its messages off under **Notifications**.
