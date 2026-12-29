@@ -11,7 +11,7 @@ const picture = (name: string): string => require(`../../docs/images/${name}.web
 const FACTS: [number: string, text: string, to: string][] = [
   ["15 min", "to a forum of your own", "/guide/install"],
   ["3", "databases to choose from", "/reference/settings#database"],
-  ["5", "forums you can move from", "/reference/import"],
+  ["8", "forums you can move from", "/reference/import"],
   ["5", "extensions included", "/admin/extending#extensions-that-come-along"],
 ];
 
