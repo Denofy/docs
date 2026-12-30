@@ -39,6 +39,8 @@ Denofy-Signature: t=1735000000,v1=<HMAC-SHA256 of "t.body" with the secret, in h
 
 Compare the signature and refuse old times. Failed calls are repeated five times within about fifteen hours. A webhook only hears about public forums unless you choose otherwise.
 
+If you keep copies elsewhere, follow `topic.removed`, `topic.restored`, `post.removed` and `post.restored`, so that what is taken down here also disappears there.
+
 ## Logging in here with other accounts
 
 Admin, Logins. Works with any OpenID Connect service: enter its issuer, client ID and secret, and give the service the address shown afterwards. An existing account is never joined just because the email address is the same. Members connect it themselves, with their password.

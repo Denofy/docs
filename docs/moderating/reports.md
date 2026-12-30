@@ -19,7 +19,7 @@ Everything that waits for the team, and how to decide.
 | **Objections** | members who disagree with a decision |
 | **Messages** | the contact form, only for administrators |
 | **Unanswered** | first topics of new members that nobody has answered for 12 hours |
-| **Log** | what was done, by whom and when, with a search. Below it, **In the team** shows how the work was shared in the last 30 days |
+| **Log** | what was done, by whom and when, with a search. You can narrow it down to one kind of action, and to a day. Below it, **In the team** shows how the work was shared in the last 30 days |
 
 Beside a case you see when its author joined and how many posts they have. If you may warn members, you also see their warning points and how many of their posts were removed before.
 
@@ -27,7 +27,7 @@ Beside a case you see when its author joined and how many posts they have. If yo
 
 **To decide about a reported post,** choose **Leave the post online** or **Remove the post**. Tick **Also warn** if the author should get a warning, too. Then choose what happened and give a reason, which the author reads. If the post stays, you can add a note for those who reported it. **Decide** closes the report and tells them.
 
-**To approve posts,** press **Approve** or **Reject** at each one. For several at once, tick them and use **With the chosen posts** at the end of the list. Rejecting needs a reason.
+**To approve posts,** press **Approve** or **Reject** at each one. For several at once, tick them and use **With the chosen posts** at the end of the list. Rejecting needs a reason. Everybody who may approve is told about waiting posts, here and by email, once a day at most until they look. **Settings → Notifications** turns that off.
 
 ## Working as a team
 

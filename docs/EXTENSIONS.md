@@ -74,6 +74,7 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 | `denofy` | Version of this interface, currently `1` |
 | `name`, `description` | Shown in the admin area |
 | `version`, `author`, `homepage` | Optional. `homepage` has to begin with `https://` |
+| `since` | Optional. The oldest Denofy it works with, e.g. `"0.11.0"`. Older forums from 0.11.0 on say so instead of starting it |
 | `needs` | Folders of other extensions that have to run first, e.g. `["word-filter"]` |
 
 ## What `api` offers
@@ -85,9 +86,9 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 | `block(place, fn, order?)` | Show something in a place of a page, see below. A lower `order` comes first |
 | `widget(name, widget)` | A kind of widget that administrators can place themselves, see [Widgets](#widgets) |
 | `on(event, fn)` | React to an event, see below |
-| `filterText(fn)` | Change titles, posts, polls and messages before they are saved |
-| `check(fn)` | Refuse a post: return the reason, which the member sees |
-| `get(path, fn)`, `post(path, fn)` | Your own addresses. **Check permissions yourself** with `c.need()`, `c.needAdmin()`, `c.needTeam(…)` or `c.access.can(…)`. Forms are protected against forged requests |
+| `filterText(fn)` | Change titles, posts, polls and messages before they are saved. Return the whole text, also if nothing changes. `fn` has to answer at once, so it can't be `async` |
+| `check(fn)` | Refuse a post: return the reason, which the member sees. Can't be `async` either. `fn` gets the text, the member, and `{ forum, topic }` with the numbers of the place. `topic` is missing for a new topic, whose text also contains the title and the poll. It isn't asked about private messages |
+| `get(path, fn)`, `post(path, fn)` | Your own addresses. **Check permissions yourself** with `c.need()`, `c.needAdmin()`, `c.needTeam(…)` or `c.access.can(…)`. Forms are protected against forged requests. If another server has to send something, for example a payment service, use `post(path, fn, { crossSite: true })` and **check its signature or a secret yourself**: anybody can call that address |
 | `upload(c)` | Read a form with `enctype="multipart/form-data"`. Gives `text(name)` and `file` with `name` and `data`. See [Files and topics](#files-and-topics) |
 | `topic(c, { forum, title, text })` | Start a topic as the member who is here |
 | `reply(c, topicId, { text })` | Reply as the member who is here |
@@ -106,9 +107,10 @@ These extensions come with Denofy. They are marked **Official**, off until you s
 | `about(kind, id)` | A `"member"`, `"topic"`, `"post"` or `"forum"` by its number, or nothing. See [Reading what is there](#reading-what-is-there) |
 | `personal({ export, erase })` | What you store about members. **Needed as soon as you do**, see [Personal data](#personal-data) |
 | `tooOften(what, who, times, minutes)` | True if somebody did this too often. Otherwise this time counts. See [Limits](#limits) |
+| `group(userId, groupId, on)` | Put a member into a group, or take them out. Tells whether they are in it now. Only an administrator can give groups of the team |
 | `alert(userId, text, link)` | Tell a member something. `text` is a function, called in their language |
 | `theme(id, theme)` | Bring a [theme](THEMES.md) along |
-| `load(key)`, `save(key, value)` | Remember something that isn't a setting |
+| `load(key)`, `save(key, value)` | Remember something that isn't a setting. The names `tables` and `personal.erased` are taken |
 | `db` | The database. Its tables can change with any update; your own don't |
 | `stop(fn)` | Clean up when the extension is switched off. Everything registered through `api` ends by itself |
 
@@ -206,6 +208,7 @@ api.personal({
 - What `export` returns becomes part of the file, under the folder of your extension. Return nothing if there is nothing.
 - `erase` can be called again for the same member. If it fails, the account is deleted anyway, and it is tried again when your extension starts.
 - Accounts that were deleted while your extension was off are caught up on at its next start.
+- While your extension is off, the export only says that it is off and may know more. Administrators can delete everything it has stored under **Admin → Extensions**: its tables, settings, and what members have chosen.
 - `ON DELETE CASCADE` alone is not enough. The forum keeps an empty account without a name, so that posts stay where they are.
 
 ## Reading what is there
@@ -319,7 +322,7 @@ Events come after saving, and nobody waits for them. A copy of posts somewhere e
 
 ## Texts
 
-Write them in English and add `languages/de.json` with the English text as the key. Texts directly in `html` and all names of settings are translated by themselves, others through `tr("…")`. See [TRANSLATING.md](TRANSLATING.md).
+Write them in English and add `languages/de.json` with the English text as the key. Texts directly in `html` and all names of settings are translated by themselves, others through `tr("…")`. See [Translating](TRANSLATING.md).
 
 ## When something goes wrong
 

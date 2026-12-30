@@ -26,6 +26,10 @@ They are part of Denofy and off at first. Switch them on under **Admin → Exten
 | **Minecraft** | The status of your servers (Java Edition), levels, and the theme Pixel Meadow. Not an official Minecraft product |
 | **Plugins and themes** | A [catalogue](catalogue.md) where members share their work |
 
+## What an extension leaves behind
+
+An extension that is off keeps its data, so that nothing is missing when you switch it on again. If you no longer need it, **Admin → Extensions** shows it under **What is left of extensions that are off**. **Delete the data** removes its tables, settings and what members have chosen. Only a backup brings them back. Until then, the export of personal data says that this extension may know more.
+
 ## Themes that come along
 
 **Standard** and **Classic**, each in blue and green, light and dark. **Admin → Themes** changes them with one click, and **Try out** shows a theme only to you.
