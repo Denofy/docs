@@ -13,4 +13,8 @@ On a profile you can warn, ban, write notes for the team and set the level. Note
 
 Choose what happened, and a prepared text, points and days are filled in. You can change all three before you send. Warnings carry points that expire. The administrators set how many points lead to a ban and for how long.
 
-**Remove as spam** removes all posts, topics and unanswered messages of an account and bans it, in one step.
+**A warning by mistake** can be taken back: **Withdraw** next to it on the profile. Its points no longer count, a ban that followed from it ends, and the member is told.
+
+If a member is banned already and you choose a ban that ends earlier, you are asked first.
+
+**Remove as spam** removes all posts, topics and unanswered messages of an account and bans it, in one step. If it was a mistake, the profile leads to what is in the bin from this member. Press **Choose all** there to bring everything back.

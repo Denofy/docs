@@ -27,6 +27,6 @@ For what the team writes again and again, there is a list above the text field: 
 
 Below each post are **Edit**, **Make wiki**, **Remove** and **Warn**. Every change by the team is kept: earlier versions of a post can be read and brought back.
 
-Removing asks for a reason. The author reads it. If the administrators prepared texts, you can choose one instead of writing. What was removed is in the **Bin** under **Moderation**, where you can restore it. Administrators can delete it for good there, and so can moderators who are allowed to. Decisions somebody still objects to stay.
+Removing asks for a reason. The author reads it. If the administrators prepared texts, you can choose one instead of writing. What was removed is in the **Bin** under **Moderation**, where you can restore it, also narrowed down to what one member wrote. Administrators can delete it for good there, and so can moderators who are allowed to. Decisions somebody still objects to stay.
 
 **Merge into one post** joins several posts by the same author, for example a double post. **Mark as official** highlights an answer that speaks for the forum, and the top of the topic links to it. **Publish later** works for replies, too.

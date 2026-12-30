@@ -7,6 +7,8 @@ description: Try Denofy on your own computer, then put it online with the instal
 
 There are two ways to begin. To look around or to write a plugin, [try it on your computer](#try-it-on-your-computer). To open a forum for others, [put it online](#put-it-online).
 
+**Denofy is in beta.** Try it out, but don't rely on it for a forum you depend on yet. The installer is tested automatically with every change, but nobody has reported yet how it does on a public server. Make a copy of a server that already does other work before you run it there.
+
 ## Try it on your computer
 
 You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.20 or later. `node --version` shows which one you have. The easiest way to a database is [Docker](https://docs.docker.com/get-docker/).

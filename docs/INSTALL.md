@@ -2,6 +2,8 @@
 
 You need a server, a domain that points to it, and about 15 minutes. The [installer](#with-the-installer) does the work on Linux with systemd, such as Debian, Ubuntu or Fedora. It can also use [Docker](#with-docker). Or you do everything [by hand](#by-hand).
 
+**Denofy is in beta.** Try it out, but don't rely on it for a forum you depend on yet. The installer is tested automatically with every change, but nobody has reported yet how it does on a public server. Make a copy of a server that already does other work before you run it there.
+
 Before you invite anyone, go through the [checklist](#before-you-open).
 
 ## With the installer

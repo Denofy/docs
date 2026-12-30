@@ -6,6 +6,7 @@ Run `npm run denofy` without a command for the list. If you used the [installer]
 | --- | --- |
 | `status`, `check` | Numbers about the forum; look for damage in the database |
 | `members [search] [--group name]` | List members |
+| `members:alike` | List names that look alike or mix alphabets, for example Latin and Cyrillic |
 | `member:add <name> <email> [--group name]` | Create an account. The first one administers the forum |
 | `member:rename <name> <new name>` | Give a member another name. The old one stays reserved |
 | `member:password <name>` | Set a new password |
@@ -27,7 +28,7 @@ Run `npm run denofy` without a command for the list. If you used the [installer]
 | `theme [name]` | List all themes, or choose one |
 | `theme:new <folder> [name]` | Copy the theme in use or another one, see [THEMES.md](THEMES.md) |
 | `keys` | List API keys |
-| `import …` | See [IMPORT.md](IMPORT.md) |
+| `import …` | Bring another forum here, or only try it with `--dry-run`, see [IMPORT.md](IMPORT.md) |
 
 ```bash
 npm run denofy -- member:password Mara

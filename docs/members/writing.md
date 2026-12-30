@@ -27,7 +27,9 @@ Topics, replies, pictures, polls and drafts.
 ## Without an account, and drafts
 
 - **Without an account** you can write a reply first and sign up afterwards, if the forum allows it. Your text waits for a day and is then in the field for your reply. Nobody else sees it before you post it.
-- What you type is kept as a draft, also for your other devices, for 90 days.
+- What you type is kept as a draft, also for your other devices, for 90 days. This also holds while you change a post.
+- If somebody else changed the same post while you were writing, nothing is overwritten. You keep your text and are told to look at the other version first.
+- If your post waits for approval, you find it in the list of the forum, and you hear when it is approved.
 
 ## Solutions, polls and reports
 
