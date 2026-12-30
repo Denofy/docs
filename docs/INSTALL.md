@@ -1,6 +1,6 @@
 # Running Denofy on a server
 
-You need a server, a domain that points to it, and about 15 minutes. The [installer](#with-the-installer) does the work on Linux with systemd, such as Debian, Ubuntu or Fedora. It can also use [Docker](#with-docker). Or you do everything [by hand](#by-hand).
+You need a server, a domain that points to it, and about 15 minutes. The [installer](#with-the-installer) does the work on Linux with systemd, such as Debian, Ubuntu or Fedora. It can also use [Docker](#with-docker). If Denofy runs already but has no database yet, you set up the rest [in the browser](#in-the-browser). Or you do everything [by hand](#by-hand).
 
 **Denofy is in beta.** Try it out, but don't rely on it for a forum you depend on yet. The installer is tested automatically with every change, but nobody has reported yet how it does on a public server. Make a copy of a server that already does other work before you run it there.
 
@@ -104,6 +104,34 @@ The second command asks for a password and creates the first account, which admi
 
 Caddy gets the HTTPS certificate on its own. The database is in the volume `database`, uploads and backups are in the volume `forum`. Your own extensions, themes and languages belong in `own/extensions`, `own/themes` and `own/languages`. After adding one, run `docker compose restart forum`.
 
+## In the browser
+
+Denofy that starts without a `DATABASE_URL` shows an installer instead of the forum. This suits your own computer, a hosting platform that builds the `Dockerfile`, and an installation by hand. `install.sh` and `compose.yaml` choose the database themselves, so there you don't see it.
+
+**Open the page right after the start.** Until the first account exists, whoever opens it first can set up the forum. On a public server, let your web server pass on only your own address until then.
+
+1. **Check.** The page says whether Denofy can store files, how much space is free, and whether something is missing.
+
+![The first page of the installer: four checks of the server with a tick, and a button to continue](images/installer-check.webp#gh-light-mode-only)![The first page of the installer: four checks of the server with a tick, and a button to continue](images/installer-check-dark.webp#gh-dark-mode-only)
+
+2. **Database.** Choose PostgreSQL, MySQL or MariaDB and enter the data of an empty [database](SETTINGS.md#database), or its complete address. Denofy tries it out first and says what is wrong if it doesn't fit. A database that belongs to another program is refused. If there is a Denofy forum in it, you are asked whether to go on with it.
+
+   Below that, enter the address that visitors use. If your own web server stands in front, a checkbox appears that takes the addresses of visitors from it.
+
+![The form for the database: system, server, port, name, user, password, and the address of the forum](images/installer-database.webp#gh-light-mode-only)![The form for the database: system, server, port, name, user, password, and the address of the forum](images/installer-database-dark.webp#gh-dark-mode-only)
+
+3. **Your account.** It administers the forum.
+
+![The form for the first account: name, email and password](images/installer-account.webp#gh-light-mode-only)![The form for the first account: name, email and password](images/installer-account-dark.webp#gh-dark-mode-only)
+
+4. **First steps** help with the name, email, the first forums and who may join.
+
+Your entries are in the file `server.json` in the data folder (`DATA_DIR`). It contains the password of the database, so only the user of the forum can read it. Environment variables come first: if `DATABASE_URL`, `BASE_URL` or `TRUST_PROXY` is set, it counts instead of the entry. To change an entry, change the file and restart the forum.
+
+In a container, the data folder needs a permanent volume, otherwise uploads and this file are gone with the next update. The installer warns you if there is none.
+
+If the data folder already holds files or backups of a forum, the installer doesn't open. The forum then says that `DATABASE_URL` is missing, so that nobody can set up a new forum in place of yours.
+
 ## By hand
 
 You need [Node.js](https://nodejs.org) 22.20 or later and an empty [database](SETTINGS.md#database). These steps are for a Linux server with systemd.
@@ -129,6 +157,8 @@ You need [Node.js](https://nodejs.org) 22.20 or later and an empty [database](SE
    SMTP_URL=smtp://user:password@mail.example.org:587
    MAIL_FROM=forum@example.org
    ```
+
+   Leave out `BASE_URL`, `TRUST_PROXY` and `DATABASE_URL` to enter them [in the browser](#in-the-browser) instead.
 
 3. Create `/etc/systemd/system/denofy.service`:
 

@@ -2,6 +2,8 @@
 
 These are set where the forum is started: as environment variables, with the installer in `/etc/denofy.env`. Everything else is in the administration.
 
+Without `DATABASE_URL`, a new forum asks for the database and its address [in the browser](INSTALL.md#in-the-browser) and keeps both in `server.json` in `DATA_DIR`. A variable that is set comes first.
+
 | Variable | Meaning | Default |
 | --- | --- | --- |
 | `PORT`, `HOST` | Address Denofy listens on | `8000`, `127.0.0.1` |
@@ -10,7 +12,7 @@ These are set where the forum is started: as environment variables, with the ins
 | `MAIL_FROM` | Sender address, e.g. `forum@example.org` | empty |
 | `MAIL_DIR` | For development: write emails to this folder instead of sending them | empty |
 | `TRUST_PROXY` | `1` if your own proxy sets `X-Forwarded-For`. Cloudflare in front of it is recognised, see [INSTALL.md](INSTALL.md) | off |
-| `DATABASE_URL` | Where the database is, see [Database](#database) | none, has to be set |
+| `DATABASE_URL` | Where the database is, see [Database](#database) | what was entered in the browser |
 | `DATA_DIR` | Folder for uploads, backups and copies of pictures | `data/` |
 | `FILES_DIR` | Folder for uploaded files | `files/` in `DATA_DIR` |
 | `FORUM_DB` | Only for forums from before 0.10: the old database file, which [moves by itself](BACKUPS.md#from-sqlite-to-a-database-server) | `forum.db` in `DATA_DIR` |
