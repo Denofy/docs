@@ -41,23 +41,23 @@ Open <http://localhost:8000>. An installer in the browser leads you through the 
 
 **4. Check**
 
-![The first page of the installer: four checks of the server with a tick, and a button to continue](../images/installer-check.webp#gh-light-mode-only)![The first page of the installer: four checks of the server with a tick, and a button to continue](../images/installer-check-dark.webp#gh-dark-mode-only)
+![The first page of the installer: four checks of the server with a tick, and a button to continue](../images/setup-check.webp#gh-light-mode-only)![The first page of the installer: four checks of the server with a tick, and a button to continue](../images/setup-check-dark.webp#gh-dark-mode-only)
 
 If something is missing, the page says what to do. Otherwise, press **Continue**.
 
 **5. Enter the database**
 
-![The form for the database: system, server, port, name, user, password, and the address of the forum](../images/installer-database.webp#gh-light-mode-only)![The form for the database: system, server, port, name, user, password, and the address of the forum](../images/installer-database-dark.webp#gh-dark-mode-only)
+![The form for the database: system, server, port, name, user, password, and the address of the forum](../images/setup-database.webp#gh-light-mode-only)![The form for the database: system, server, port, name, user, password, and the address of the forum](../images/setup-database-dark.webp#gh-dark-mode-only)
 
 With the database from step 2, everything is filled in already except the password, which is `try`. Denofy tries the connection out and says what is wrong if it doesn't work.
 
 **6. Create your account**
 
-![The form for the first account: name, email and password](../images/installer-account.webp#gh-light-mode-only)![The form for the first account: name, email and password](../images/installer-account-dark.webp#gh-dark-mode-only)
+![The form for the first account: name, email and password](../images/setup-account.webp#gh-light-mode-only)![The form for the first account: name, email and password](../images/setup-account-dark.webp#gh-dark-mode-only)
 
 This account is the administrator. After that, **First steps** asks for the name of the forum, its language, the first forums and who may join:
 
-![First steps in the administration: name, description and language of the forum](../images/installer-steps.webp#gh-light-mode-only)![First steps in the administration: name, description and language of the forum](../images/installer-steps-dark.webp#gh-dark-mode-only)
+![First steps in the administration: name, description and language of the forum](../images/setup-steps.webp#gh-light-mode-only)![First steps in the administration: name, description and language of the forum](../images/setup-steps-dark.webp#gh-dark-mode-only)
 
 To stop the forum, press <kbd>Ctrl</kbd> + <kbd>C</kbd>. Everything you wrote is kept in the database, and uploads in the folder `data`. To start from nothing, stop the forum, delete that folder and the database with `docker rm -fv denofy-try`, then begin again with step 2.
 

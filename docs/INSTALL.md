@@ -112,17 +112,17 @@ Denofy that starts without a `DATABASE_URL` shows an installer instead of the fo
 
 1. **Check.** The page says whether Denofy can store files, how much space is free, and whether something is missing.
 
-![The first page of the installer: four checks of the server with a tick, and a button to continue](images/installer-check.webp#gh-light-mode-only)![The first page of the installer: four checks of the server with a tick, and a button to continue](images/installer-check-dark.webp#gh-dark-mode-only)
+![The first page of the installer: four checks of the server with a tick, and a button to continue](images/setup-check.webp#gh-light-mode-only)![The first page of the installer: four checks of the server with a tick, and a button to continue](images/setup-check-dark.webp#gh-dark-mode-only)
 
 2. **Database.** Choose PostgreSQL, MySQL or MariaDB and enter the data of an empty [database](SETTINGS.md#database), or its complete address. Denofy tries it out first and says what is wrong if it doesn't fit. A database that belongs to another program is refused. If there is a Denofy forum in it, you are asked whether to go on with it.
 
    Below that, enter the address that visitors use. If your own web server stands in front, a checkbox appears that takes the addresses of visitors from it.
 
-![The form for the database: system, server, port, name, user, password, and the address of the forum](images/installer-database.webp#gh-light-mode-only)![The form for the database: system, server, port, name, user, password, and the address of the forum](images/installer-database-dark.webp#gh-dark-mode-only)
+![The form for the database: system, server, port, name, user, password, and the address of the forum](images/setup-database.webp#gh-light-mode-only)![The form for the database: system, server, port, name, user, password, and the address of the forum](images/setup-database-dark.webp#gh-dark-mode-only)
 
 3. **Your account.** It administers the forum.
 
-![The form for the first account: name, email and password](images/installer-account.webp#gh-light-mode-only)![The form for the first account: name, email and password](images/installer-account-dark.webp#gh-dark-mode-only)
+![The form for the first account: name, email and password](images/setup-account.webp#gh-light-mode-only)![The form for the first account: name, email and password](images/setup-account-dark.webp#gh-dark-mode-only)
 
 4. **First steps** help with the name, email, the first forums and who may join.
 
